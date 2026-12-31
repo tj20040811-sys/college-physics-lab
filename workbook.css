@@ -6,7 +6,9 @@
 .cover-link{position:absolute;inset:0;display:grid;align-items:end;justify-items:center;padding:22px}
 .cover-link span{padding:12px 20px;background:#194d40;color:white;border-radius:24px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
 #catalog{padding:0;list-style:none}
-#catalog li{display:flex;justify-content:space-between;border-bottom:1px solid #ddd8cb;padding:9px 0;color:#696e66}
+#catalog li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid #ddd8cb;padding:9px 0;color:#696e66;font-size:14px}
+#catalog li>span:first-child{flex:0 0 auto;color:#4a5a53}
+#catalog li>a,#catalog li>span:last-child{text-align:right}
 #catalog li a{font-weight:bold}
 .apparatus-gallery{display:block!important}
 .apparatus-gallery details,.principle-step{border-top:1px solid #ccd5cc;padding:12px 0}

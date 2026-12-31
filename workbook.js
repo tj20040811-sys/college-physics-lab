@@ -3,16 +3,27 @@ const prepPanels=[...document.querySelectorAll("[data-panel]")];
 const el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text||""});
 const action=(text,fn)=>{const button=el("button",text);button.onclick=fn;return button;};
 
-const catalogTitles=[
-  "长度与密度测量","单摆法测重力加速度","拉伸法测杨氏模量","示波器的使用",
-  "惠斯登电桥测电阻","分光计的调节","迈克耳孙干涉仪","用牛顿环测透镜的曲率半径","衍射光栅及其特性"
+const catalogItems=[
+  ["实验一","长度的测量",1],
+  ["实验二","金属弹性模量的测量",11],
+  ["实验三","用扭摆法测定物体的转动惯量",19],
+  ["实验四","惠斯通电桥测中值电阻和开尔文电桥测低值电阻",27],
+  ["实验五","示波器的原理和使用",35],
+  ["实验六","非均匀磁场的测量",41],
+  ["实验七","分光计的调节和使用",47],
+  ["实验八","用牛顿环测透镜的曲率半径",55],
+  ["实验九","弗兰克-赫兹实验",63]
 ];
-for(let i=1;i<=9;i++){
-  const li=el("li","实验"+["一","二","三","四","五","六","七","八","九"][i-1]);
-  const item=el(i===8?"a":"span",i===8?catalogTitles[i-1]+" →":catalogTitles[i-1]+" · 未开放");
-  if(i===8)item.href="#learn";
-  li.append(item);by("catalog").append(li);
-}
+catalogItems.forEach(([num,title,page],i)=>{
+  const li=el("li");
+  li.append(el("span",num));
+  const open=i===7;
+  const item=el(open?"a":"span",open?title+" →":title+" · 未开放");
+  if(open)item.href="#learn";
+  item.title="教材第 "+page+" 页";
+  li.append(item);
+  by("catalog").append(li);
+});
 
 const spectrum=document.querySelector(".spectrum");
 if(spectrum){
