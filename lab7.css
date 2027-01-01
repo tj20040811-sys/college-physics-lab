@@ -1,0 +1,302 @@
+/* 实验七 · 分光计的调节和使用 专用补充样式（复用 classroom.css 与 workbook.css） */
+.spec-hero-demo{
+  position:relative;
+  margin:14px 0;
+  padding:14px;
+  border-radius:10px;
+  background:radial-gradient(circle at 50% 45%,#123d35 0%,#0b2422 72%,#081918 100%);
+  border:2px solid #3c605c;
+  overflow:hidden;
+  min-height:132px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.spec-hero-svg{
+  position:relative;
+  width:100%;
+  height:112px;
+  display:block;
+}
+.spec-hero-beam{
+  stroke-dasharray:6 6;
+  animation:spec-beam-flow 2.8s linear infinite;
+}
+.spec-hero-label{
+  position:absolute;
+  right:10px;
+  bottom:7px;
+  font-size:11.5px;
+  color:#b6ebd0;
+  background:rgba(8,25,24,.74);
+  padding:2px 8px;
+  border-radius:999px;
+  font-variant-numeric:tabular-nums;
+}
+.spectrum.paused .spec-hero-beam{animation-play-state:paused}
+@keyframes spec-beam-flow{
+  0%{stroke-dashoffset:24}
+  100%{stroke-dashoffset:0}
+}
+@media(prefers-reduced-motion:reduce){.spec-hero-beam{animation:none}}
+
+.panel-ref-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0;
+  font-size:13.5px;
+}
+.panel-ref-table th,.panel-ref-table td{
+  border:1px solid #cbd7cb;
+  padding:6px 10px;
+  text-align:left;
+  vertical-align:top;
+}
+.panel-ref-table th{
+  background:#eef4ea;
+  color:#1f483b;
+  font-weight:600;
+}
+.panel-ref-table code{
+  background:#e6ede2;
+  padding:1px 5px;
+  border-radius:4px;
+  font-size:12.5px;
+}
+
+.rule-box{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+  margin:14px 0;
+}
+.rule-card{
+  background:#f4f7f1;
+  border:1px solid #d4ded3;
+  border-radius:10px;
+  padding:14px 16px;
+}
+.rule-card h4{margin:0 0 6px;color:#1b4d3e;font-size:15px}
+.rule-card p{margin:.35em 0;font-size:14px}
+.rule-card code{
+  background:#e6ede2;
+  padding:1px 5px;
+  border-radius:4px;
+  font-size:13px;
+}
+
+.lab7-table{
+  border-collapse:collapse;
+  width:100%;
+  margin:8px 0;
+}
+.lab7-table th,.lab7-table td{
+  text-align:center;
+  padding:6px 5px;
+  border:1px solid #cdd8ce;
+  font-size:13px;
+  vertical-align:middle;
+}
+.lab7-table thead th{
+  background:#edf3ea;
+  color:#1f483b;
+  font-weight:600;
+}
+.lab7-table th.row-label,.lab7-table td.row-label{
+  text-align:center;
+  font-weight:600;
+  color:#24453a;
+  background:#f4f8f1;
+  white-space:nowrap;
+}
+.lab7-table td.computed{
+  font-variant-numeric:tabular-nums;
+  color:#1b4d3e;
+  font-weight:600;
+  background:#f7fbf4;
+  white-space:nowrap;
+}
+.lab7-table tr.summary-row td,.lab7-table tr.summary-row th{
+  background:#eef5e8;
+  font-weight:700;
+  color:#174738;
+}
+.lab7-table tr.summary-row td.diag-dash{
+  color:#8ca197;
+  background:#f3f6f0;
+  font-weight:500;
+}
+.dms-input{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  white-space:nowrap;
+}
+#measure .dms-input input{
+  font-variant-numeric:tabular-nums;
+  padding:4px 3px;
+  text-align:center;
+  font-size:13px;
+}
+#measure .dms-input input.deg{width:3.1rem}
+#measure .dms-input input.min{width:2.5rem}
+.dms-unit{
+  font-size:12.5px;
+  font-weight:600;
+  color:#2d5246;
+}
+.zero-flag{
+  display:inline-block;
+  margin-left:4px;
+  padding:1px 5px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:600;
+  background:#f8e8c8;
+  color:#8a5314;
+  vertical-align:middle;
+}
+.warn-flag{
+  display:block;
+  margin-top:2px;
+  font-size:11px;
+  color:#b3472c;
+}
+.table-meta{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px 16px;
+  margin:8px 0 4px;
+  font-size:13.5px;
+  color:#254239;
+}
+.table-meta code{
+  background:#e8f0e4;
+  padding:2px 6px;
+  border-radius:4px;
+  font-size:12.5px;
+}
+
+.check-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px 18px;
+  margin:12px 0;
+}
+.check-grid label{
+  display:block!important;
+  margin:0!important;
+  font-size:14px;
+}
+.check-grid .dms-pair{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  margin-top:4px;
+}
+.check-grid .dms-pair input{
+  width:4.4rem!important;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.check-grid input[type=number]{
+  width:100%!important;
+  max-width:220px!important;
+}
+
+.coming-soon{
+  text-align:center;
+  padding:clamp(32px,5vw,60px) 24px;
+}
+.coming-soon .badge{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:999px;
+  background:#ebe8d9;
+  color:#5b5336;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.coming-soon h2{margin:8px 0 12px}
+.coming-soon p{max-width:560px;margin:8px auto}
+
+#journey button.muted-step{
+  color:#607069;
+  background:#eceee8;
+  border-style:dashed;
+}
+#journey button.muted-step[aria-current=step]{
+  color:white;
+  background:#46625b;
+  border-style:solid;
+}
+
+.lab7-stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:14px;
+  margin:10px 0;
+}
+.lab7-stat-card{
+  background:#f4f7f1;
+  border:1px solid #d4ded3;
+  border-radius:10px;
+  padding:12px 16px;
+}
+.lab7-stat-card h4{margin:0 0 6px;color:#1b4d3e}
+.lab7-stat-card p{margin:.3em 0;font-size:14px;font-variant-numeric:tabular-nums}
+
+.sim-tool-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 14px;
+  margin:10px 0;
+  padding:10px 12px;
+  border-radius:8px;
+  background:#17363c;
+  border:1px solid #35585e;
+  color:#d8ece2;
+  font-size:13px;
+}
+.sim-tool-row label{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin:0;
+}
+.sim-tool-row input[type=range]{width:128px}
+.sim-tool-row input[type=checkbox]{width:auto;margin:0}
+.sim-tool-row button{
+  padding:4px 10px;
+  font-size:12.5px;
+  background:#22484d;
+  color:#e4f5ea;
+  border:1px solid #4e7470;
+}
+.sim-tool-row button[aria-pressed=true]{
+  background:#ceec9e;
+  color:#19392d;
+  border-color:#ceec9e;
+  font-weight:700;
+}
+
+.raw-sheet .lab7-table th,.raw-sheet .lab7-table td{
+  font-size:8.2pt;
+  padding:1.4mm 1.5mm;
+  height:8mm;
+}
+
+@media(max-width:680px){
+  #measure .dms-input input.deg{width:2.7rem;font-size:12px}
+  #measure .dms-input input.min{width:2.2rem;font-size:12px}
+  .lab7-table th,.lab7-table td{padding:4px 3px;font-size:12px}
+}
+@media print{
+  .raw-sheet .lab7-table th,.raw-sheet .lab7-table td{height:7.5mm;font-size:8pt;padding:1mm}
+  .raw-sheet .handwriting-space{height:40mm}
+}

@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23194d40'/%3E%3Cpolygon points='16,6 26,24 6,24' stroke='%23c6f894' fill='none' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cline x1='3' y1='17' x2='11' y2='15' stroke='%236cffad' stroke-width='2'/%3E%3Cline x1='21' y1='15' x2='29' y2='17' stroke='%23ffdc8c' stroke-width='2'/%3E%3C/svg%3E">
+<title>分光计的调节和使用 · 大学物理实验七</title>
+<meta name="description" content="大学物理实验七：了解分光计构造与阿贝式自准直望远镜工作原理，练习各调 1/2 法与三棱镜主截面调平，完成表 7-1 自准直法测三棱镜顶角及不确定度评定。">
+<link rel="stylesheet" href="classroom.css?v=20261217-lab8">
+<link rel="stylesheet" href="workbook.css?v=20261231-catalog">
+<link rel="stylesheet" href="lab7.css?v=20270101-lab7">
+</head>
+<body>
+<header>
+  <a class="brand" href="lab7.html#step-1"><b>◎</b> 大学物理实验 · 实验七</a>
+  <nav>
+    <a href="index.html#shelf">实验书架</a>
+    <a href="#teacher">教师批改</a>
+    <button id="logout" hidden>退出课堂</button>
+  </nav>
+</header>
+<nav id="journey" aria-label="实验环节" hidden></nav>
+<main>
+  <div class="mast">
+    <div>
+      <small>大学物理实验　/　实验七</small>
+      <h1>分光计的调节和使用</h1>
+    </div>
+    <div>
+      <span id="who"></span>
+      <p id="saveStatus" role="status" aria-live="polite">学习内容自动保存在本浏览器，同一学号登录可继续。</p>
+      <div id="draftTools">
+        <button type="button" id="backupDraft">备份草稿</button>
+        <button type="button" id="restoreDraft">恢复草稿</button>
+        <input type="file" id="draftFile" accept=".json,application/json" hidden>
+        <div id="draftStatus" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="learn">
+    <div id="entryForm"></div>
+
+    <div class="prep-unit" data-panel="0">
+      <div class="goal-sheet">
+        <div>
+          <small>大学物理实验报告 · 预习</small>
+          <h2>实验目的</h2>
+          <ol>
+            <li><b>了解分光计的构造和原理。</b>掌握底座与度盘、平行光管、阿贝式自准直望远镜、载物台及双游标读数装置的功能与自准直光学原理。</li>
+            <li><b>熟悉分光计的调节要求和调节方法。</b>练习目镜与物镜视差调焦、双面镜“各调 1/2 法”及三棱镜主截面与转轴垂直的调节技巧。</li>
+            <li><b>测定三棱镜的顶角。</b>运用自准直法记录 AB、AC 两折射面的双游标法线方位读数，按 1° = 60' 换算并完成不确定度评定。</li>
+          </ol>
+          <p><strong>背景与应用：</strong>1814 年，夫琅和费在研究太阳暗线时设计了由平行光管、三棱镜和望远镜组成的第一台分光计，奠定了现代光谱仪与摄谱仪的基本结构。分光计又称测角仪，常用于精确测定光的波长、棱镜顶角、材料折射率与色散率等；按色散元件可分为棱镜、光栅与干涉分光仪，按探测方式可分为分光镜、摄谱仪、分光光度计与单色仪。</p>
+        </div>
+        <figure class="spectrum">
+          <figcaption>自准直法测三棱镜顶角光路示意</figcaption>
+          <div class="spec-hero-demo" aria-label="绿色平行光束垂直入射三棱镜两抛光面并原路返回示意">
+            <svg class="spec-hero-svg" viewBox="0 0 380 112" preserveAspectRatio="xMidYMid meet">
+              <polygon points="190,14 236,92 144,92" fill="rgba(165,235,245,0.2)" stroke="#dcebe3" stroke-width="2"/>
+              <line x1="144" y1="92" x2="236" y2="92" stroke="#c8463e" stroke-width="4"/>
+              <line class="spec-hero-beam" x1="68" y1="18" x2="164" y2="54" stroke="#6cffad" stroke-width="2.4"/>
+              <line class="spec-hero-beam" x1="312" y1="18" x2="216" y2="54" stroke="#ffdc8c" stroke-width="2.4"/>
+              <path d="M164,54 L190,64 L216,54" fill="none" stroke="rgba(200,240,220,0.45)" stroke-dasharray="3 3" stroke-width="1.3"/>
+              <text x="190" y="34" fill="#c6f894" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+              <text x="190" y="79" fill="#ffdc8c" font-size="11.5" text-anchor="middle">φ = |θ − θ'|</text>
+              <text x="86" y="42" fill="#6cffad" font-size="10.5">θ（AB面）</text>
+              <text x="294" y="42" fill="#ffdc8c" font-size="10.5" text-anchor="end">θ'（AC面）</text>
+            </svg>
+            <span class="spec-hero-label">A = 180° − φ　|　Δ_仪 = 1'</span>
+          </div>
+          <p>光学仪器调节严密、精度可达角分级，是光学实验中最基础的精密测角训练。</p>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="1" hidden>
+      <small>实验准备</small>
+      <h2>实验仪器</h2>
+      <dl class="instruments">
+        <dt>分光计（精度 1'，配照明电源）</dt>
+        <dd>由平行光管、阿贝式自准直望远镜、可调载物台、刻有 30' 分格的主刻度盘及相差 180° 的双角游标盘组成，配有各部止动与微调螺钉以及目镜侧照明电源。</dd>
+        <dt>双面平面反射镜</dt>
+        <dd>两面均镀膜抛光的平行平面镜。放置于载物台中央，使其镜面与三颗调平螺钉中的 B₁–B₂ 连线垂直，配合望远镜进行“各调 1/2 法”基准调节。</dd>
+        <dt>阿贝式自准直望远镜视场</dt>
+        <dd>目镜视场内可同时看到黑色分划板刻线（上方叉丝交点）、下方绿色发光小十字窗以及由平面镜/三棱镜反射回的绿色小十字像。刻线清晰说明目镜调好，绿十字清晰无视差说明物镜调好。</dd>
+        <dt>三棱镜（顶角 A 待测）</dt>
+        <dd>待测等边玻璃三棱镜，含两个光学抛光面（AB、AC）与一个毛面底边（BC）。放置时应使三个面分别与下方螺钉 D₁、D₂、D₃ 两两连线相互垂直。</dd>
+        <dt>1' 角游标读数窗口</dt>
+        <dd>主盘每小格 30'，游标 30 格对应 1' 精度。图中 0 刻线位于 22°30' 之后，游标第 9 格与主盘刻线对齐，故读数为 22°39'。</dd>
+      </dl>
+      <div class="apparatus-gallery" aria-label="分光计实验仪器实物图">
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab7/spectrometer.jpg" target="_blank" rel="noopener" title="查看分光计整机原图">
+            <img src="instruments/lab7/spectrometer.jpg" loading="lazy" alt="北京工业大学实验室分光计整机实物图，可见平行光管、载物台、游标盘、刻度盘、阿贝式望远镜与照明电源。">
+          </a>
+          <figcaption><strong>分光计整机</strong><p>测量前先熟悉狭缝套筒、载物台调平螺钉、望远镜/游标盘止动与微调螺钉以及望远镜仰角调节顶丝的位置。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab7/double-mirror.jpg" target="_blank" rel="noopener" title="查看双面平面反射镜放置原图">
+            <img src="instruments/lab7/double-mirror.jpg" loading="lazy" alt="双面平面反射镜放置在载物台金属同心圆刻线上的俯视照片。">
+          </a>
+          <figcaption><strong>双面平面反射镜</strong><p>放置时与平台两螺钉连线大致垂直，轻拿轻放切勿触碰反射镜面。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab7/eyepiece-cross.jpg" target="_blank" rel="noopener" title="查看目镜视场实拍原图">
+            <img src="instruments/lab7/eyepiece-cross.jpg" loading="lazy" alt="目镜内实际观察到的红色圆形视场、黑色十字分划板刻线、下方绿色照明小十字窗与上方绿色反射十字像。">
+          </a>
+          <figcaption><strong>目镜视场与绿十字像</strong><p>调节目标是使 AB 与 AC 两面反射回的绿色小十字像均精确落在分划板上方交点处且无视差。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab7/prism-platform.jpg" target="_blank" rel="noopener" title="查看三棱镜放置原图">
+            <img src="instruments/lab7/prism-platform.jpg" loading="lazy" alt="等边三棱镜放置在载物台中央同心圆刻线上的俯视实拍图。">
+          </a>
+          <figcaption><strong>三棱镜与载物台放置</strong><p>保持毛面 BC 对应底座固定连线，两个抛光面 AB、AC 分别对应 D₃、D₂ 独立调平螺钉。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab7/vernier-scale.jpg" target="_blank" rel="noopener" title="查看角游标读数示范原图">
+            <img src="instruments/lab7/vernier-scale.jpg" loading="lazy" alt="分光计 1 分角游标放大示范照片，标出 22°30' 加 9' 得 22°39'。">
+          </a>
+          <figcaption><strong>角游标读数示范（22°39'）</strong><p>读数时视线应垂直窗口，注意 1° = 60'，并同时读取相差 180° 的游标 I 与游标 II。</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="2" hidden>
+      <small>实验原理 · 一</small>
+      <h2>分光计结构与阿贝式自准直望远镜</h2>
+      <p>分光计的精密程度依赖于光学准直系统与双游标测角系统的配合，下面先了解各核心部件及阿贝式望远镜的自准直原理。</p>
+      <div class="figgrid">
+        <figure>
+          <svg viewBox="0 0 460 220" role="img" aria-label="阿贝式自准直望远镜光路示意图：目镜、分划板、小棱镜与灯泡、物镜与反射镜">
+            <rect x="0" y="0" width="460" height="220" fill="#10272d"/>
+            <!-- Reticle eyepiece preview on left -->
+            <circle cx="64" cy="110" r="46" fill="#233b40" stroke="#9ec4ba" stroke-width="1.6"/>
+            <line x1="64" y1="64" x2="64" y2="156" stroke="rgba(220,240,230,0.45)" stroke-width="1"/>
+            <line x1="18" y1="90" x2="110" y2="90" stroke="rgba(220,240,230,0.65)" stroke-width="1.2"/>
+            <line x1="18" y1="115" x2="110" y2="115" stroke="rgba(220,240,230,0.35)" stroke-width="0.9"/>
+            <rect x="52" y="122" width="24" height="26" fill="#18542d" stroke="#5cff9e" stroke-width="1.2"/>
+            <line x1="64" y1="127" x2="64" y2="143" stroke="#e4ffea" stroke-width="2"/>
+            <line x1="56" y1="135" x2="72" y2="135" stroke="#e4ffea" stroke-width="2"/>
+            <line x1="57" y1="90" x2="71" y2="90" stroke="#6cffad" stroke-width="2.2"/>
+            <line x1="64" y1="83" x2="64" y2="97" stroke="#6cffad" stroke-width="2.2"/>
+            <text x="64" y="48" fill="#cfe8dc" font-size="11" text-anchor="middle">目镜视场</text>
+            <text x="64" y="176" fill="#8be0ff" font-size="10" text-anchor="middle">上方交点重合绿十字</text>
+
+            <!-- Telescope barrel -->
+            <line x1="124" y1="110" x2="438" y2="110" stroke="rgba(180,220,200,0.35)" stroke-dasharray="4 3" stroke-width="1"/>
+            <!-- Eyepiece lens -->
+            <ellipse cx="144" cy="110" rx="6" ry="24" fill="rgba(130,215,240,0.38)" stroke="#8cd9f0" stroke-width="1.5"/>
+            <text x="144" y="76" fill="#d4ece2" font-size="11" text-anchor="middle">目镜</text>
+            <!-- Reticle plate -->
+            <line x1="208" y1="74" x2="208" y2="146" stroke="#ffdc8c" stroke-width="2.4"/>
+            <text x="208" y="64" fill="#ffdc8c" font-size="11" text-anchor="middle">分划板</text>
+            <!-- Prism + bulb -->
+            <polygon points="192,130 206,130 206,144" fill="rgba(180,235,245,0.4)" stroke="#a6e4ff" stroke-width="1.2"/>
+            <circle cx="199" cy="158" r="6" fill="#5cff9e"/>
+            <text x="199" y="178" fill="#6cffad" font-size="10.5" text-anchor="middle">小灯泡/小棱镜</text>
+            <!-- Objective lens -->
+            <ellipse cx="352" cy="110" rx="7" ry="34" fill="rgba(130,215,240,0.4)" stroke="#8cd9f0" stroke-width="1.6"/>
+            <text x="352" y="66" fill="#8cd9f0" font-size="11" text-anchor="middle">物镜</text>
+            <!-- Mirror -->
+            <rect x="416" y="70" width="9" height="80" fill="#648d99" stroke="#c4ebf0" stroke-width="1.4"/>
+            <text x="420" y="60" fill="#c4ebf0" font-size="11" text-anchor="middle">反射镜</text>
+            <!-- Light rays -->
+            <polyline points="208,134 352,110 416,100" fill="none" stroke="#6cffad" stroke-width="1.9"/>
+            <polyline points="416,100 352,90 208,90" fill="none" stroke="#ffdc6b" stroke-width="1.9" stroke-dasharray="5 3"/>
+            <circle cx="208" cy="134" r="2.8" fill="#6cffad"/>
+            <circle cx="208" cy="90" r="2.8" fill="#ffdc6b"/>
+            <text x="310" y="198" fill="#b7d4c8" font-size="10.8" text-anchor="middle">当反射镜垂直于望远镜光轴时，平行光原路返回并在上方交点成实像</text>
+          </svg>
+          <figcaption>图 1　阿贝式自准直望远镜光路原理</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 460 220" role="img" aria-label="分光计光学面法线与三棱镜主截面测量原理图">
+            <rect x="0" y="0" width="460" height="220" fill="#10272d"/>
+            <!-- Prism -->
+            <polygon points="230,36 330,180 130,180" fill="rgba(165,235,245,0.18)" stroke="#e4f2eb" stroke-width="2.2"/>
+            <line x1="130" y1="180" x2="330" y2="180" stroke="#c8463e" stroke-width="4.5"/>
+            <text x="230" y="28" fill="#c6f894" font-size="15" font-weight="700" text-anchor="middle">A</text>
+            <text x="116" y="186" fill="#e4f2eb" font-size="14" font-weight="700" text-anchor="middle">B</text>
+            <text x="344" y="186" fill="#e4f2eb" font-size="14" font-weight="700" text-anchor="middle">C</text>
+            <!-- Normals -->
+            <line x1="92" y1="68" x2="230" y2="152" stroke="#6cffad" stroke-width="2" stroke-dasharray="5 3"/>
+            <line x1="368" y1="68" x2="230" y2="152" stroke="#ffdc8c" stroke-width="2" stroke-dasharray="5 3"/>
+            <!-- Right angle symbols -->
+            <polygon points="180,108 189,113 184,122 175,117" fill="none" stroke="#6cffad" stroke-width="1.3"/>
+            <polygon points="280,108 271,113 276,122 285,117" fill="none" stroke="#ffdc8c" stroke-width="1.3"/>
+            <!-- Angle arc for phi -->
+            <path d="M214,142 A18,18 0 0,1 246,142" fill="none" stroke="#ffbe99" stroke-width="1.8"/>
+            <text x="230" y="132" fill="#ffbe99" font-size="14" font-weight="700" text-anchor="middle">φ</text>
+            <text x="86" y="56" fill="#6cffad" font-size="12" font-weight="600" text-anchor="middle">法线方向 θ</text>
+            <text x="374" y="56" fill="#ffdc8c" font-size="12" font-weight="600" text-anchor="middle">法线方向 θ'</text>
+            <text x="230" y="206" fill="#c6f894" font-size="12.5" font-weight="700" text-anchor="middle">φ = |θ − θ'|　　顶角 A = 180° − φ</text>
+          </svg>
+          <figcaption>图 2　自准直法测三棱镜顶角光路与法线几何关系</figcaption>
+        </figure>
+      </div>
+
+      <h3>1. 分光计的五大组成部分与关键螺钉速查</h3>
+      <table class="panel-ref-table" aria-label="分光计五大组成部分与主要旋钮功能表">
+        <thead>
+          <tr><th>主要部件</th><th>结构与核心作用</th><th>调节要点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>底座与度盘</td><td>重型三足底座、中心精密转轴、主刻度盘（最小格 30'）与双角游标盘（1' 精度）</td><td>两角游标相差 180° 以消除偏心差</td></tr>
+          <tr><td>平行光管</td><td>带可调宽度狭缝与准直物镜，产生平行光束</td><td>本实验用自准直法测顶角，主要依赖望远镜与载物台</td></tr>
+          <tr><td>阿贝式自准直望远镜</td><td>目镜、分划板、小棱镜与绿光照明灯、物镜及仰角顶丝</td><td>目镜调刻线清晰；物镜调绿十字清晰无视差</td></tr>
+          <tr><td>载物台（小平台）</td><td>放置双面平面镜与三棱镜，下方配有三个调平螺钉（B₁/B₂/B₃ 或 D₁/D₂/D₃）</td><td>三棱镜调平期间只调载物台螺钉，严禁再动望远镜顶丝</td></tr>
+          <tr><td>止动与微调螺钉</td><td>分别锁定望远镜/游标盘粗转并实现小角度精密微调</td><td>每次读取游标角度前务必先锁紧对应止动螺钉</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2. 阿贝式自准直望远镜与视差法判定</h3>
+      <p>自准直光路中，小灯泡照亮小棱镜并将光线反射至分划板下方的<strong>透光小十字叉丝</strong>。调节物镜使分划板严格位于物镜焦平面内，小十字发出的光经物镜变为平行光射出。若外部放置的反射面与望远镜主光轴严格垂直，平行光将原路返回，再次通过物镜后会聚成清晰绿色小十字像，恰好落在分划板<strong>上方叉丝交点</strong>上（与下方透光十字关于光轴对称）。</p>
+      <p><strong>视差法判定：</strong>左右轻微摆动头部观察目镜，若绿十字像与分划板黑色刻线之间<strong>没有相对移动</strong>，说明物和像同处于物镜焦平面内，物镜调焦准确；若有相对晃动，则需微调物镜焦距直至消除视差。</p>
+    </div>
+
+    <div class="card prep-unit" data-panel="3" hidden>
+      <small>实验原理 · 二</small>
+      <h2>三棱镜顶角公式、调平几何与不确定度</h2>
+      <p>把测角几何关系、三螺钉正交解耦原理与贝塞尔公式不确定度评定梳理清楚，即可规范完成表 7-1 的数据处理。</p>
+      <h3>① 自准直法测顶角 A 与双游标消偏心差</h3>
+      <p>利用自准直法依次找到三棱镜两个光学抛光面 AB、AC 的法线方位（即绿十字与上方叉丝交点重合时的方位），分别记下双游标读数 θ 和 θ'。由于两法线均垂直于棱镜对应侧面，由四边形内角和为 360° 可得顶角 <i>A</i> 与法线夹角（补角 <i>φ</i>）互补：</p>
+      <p class="equ">φ = |θ − θ'|　（跨过 0° 零点时取 360° − |θ − θ'|）　<span>⇒　A = 180° − φ</span></p>
+      <p><strong>为什么使用两个角游标：</strong>度盘几何中心与主轴难保绝对同心，会引入偏心差；相隔 180° 的游标 I 和游标 II 误差符号相反、大小相等，取 <code>φ = (φ_I + φ_II) / 2</code> 即可消除偏心差。</p>
+
+      <h3>② 三棱镜与载物台螺钉 D₁、D₂、D₃ 的放置解耦</h3>
+      <div class="figgrid">
+        <figure>
+          <svg viewBox="0 0 420 210" role="img" aria-label="三棱镜 ABC 与载物台三螺钉 D1、D2、D3 正交连线示意图">
+            <rect x="0" y="0" width="420" height="210" fill="#10272d"/>
+            <circle cx="210" cy="108" r="82" fill="#203532" stroke="#998b5f" stroke-width="2"/>
+            <!-- Orthogonal screw triangle -->
+            <line x1="210" y1="36" x2="144" y2="148" stroke="#ff7b6b" stroke-width="1.8" stroke-dasharray="6 4"/>
+            <line x1="210" y1="36" x2="276" y2="148" stroke="#6bc8ff" stroke-width="1.8" stroke-dasharray="6 4"/>
+            <line x1="144" y1="148" x2="276" y2="148" stroke="rgba(255,210,120,0.55)" stroke-width="1.3" stroke-dasharray="4 4"/>
+            <!-- Prism -->
+            <polygon points="210,56 264,142 156,142" fill="rgba(175,235,245,0.22)" stroke="#e5f2eb" stroke-width="2"/>
+            <line x1="156" y1="142" x2="264" y2="142" stroke="#c8463e" stroke-width="4.5"/>
+            <text x="210" y="50" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">A</text>
+            <text x="145" y="138" fill="#fff" font-size="12" font-weight="700" text-anchor="end">B</text>
+            <text x="275" y="138" fill="#fff" font-size="12" font-weight="700" text-anchor="start">C</text>
+            <!-- Screws -->
+            <circle cx="210" cy="36" r="10" fill="#173035" stroke="#9ec4ba" stroke-width="2"/>
+            <text x="210" y="40" fill="#d9efe4" font-size="9.5" font-weight="700" text-anchor="middle">D₁</text>
+            <circle cx="144" cy="148" r="10" fill="#173035" stroke="#ffdc6b" stroke-width="2"/>
+            <text x="144" y="152" fill="#ffdc6b" font-size="9.5" font-weight="700" text-anchor="middle">D₂</text>
+            <circle cx="276" cy="148" r="10" fill="#173035" stroke="#ffdc6b" stroke-width="2"/>
+            <text x="276" y="152" fill="#ffdc6b" font-size="9.5" font-weight="700" text-anchor="middle">D₃</text>
+            <text x="64" y="76" fill="#ff9f94" font-size="11.5">看 AB 面：</text>
+            <text x="64" y="96" fill="#ffdc8c" font-size="12" font-weight="700">只调 D₃</text>
+            <text x="356" y="76" fill="#8be0ff" font-size="11.5" text-anchor="end">看 AC 面：</text>
+            <text x="356" y="96" fill="#ffdc8c" font-size="12" font-weight="700" text-anchor="end">只调 D₂</text>
+            <text x="210" y="198" fill="#bfd8ce" font-size="10.8" text-anchor="middle">D₁D₂ 平行于 AB（调 D₃ 不影响 AC）；D₁D₃ 平行于 AC（调 D₂ 不影响 AB）</text>
+          </svg>
+          <figcaption>图 3　三棱镜主截面与载物台三螺钉正交调平示意图</figcaption>
+        </figure>
+      </div>
+
+      <h3>③ 角游标读数、不确定度评定与 PPT 算例</h3>
+      <div class="rule-box">
+        <div class="rule-card">
+          <h4>1' 角游标与 60 进制换算</h4>
+          <p><code>1° = 60'</code>，<code>1' = 60"</code></p>
+          <p>总读数 = 主盘 0 线左侧读数 + 游标对齐格数 × 1'</p>
+          <p>跨越 0°/360° 零点时先加（或减）360° 再作差。</p>
+        </div>
+        <div class="rule-card">
+          <h4>贝塞尔公式与合成不确定度</h4>
+          <p><code>S_φ = √[ (1/(n−1)) ∑ (φᵢ − φ̄)² ]</code></p>
+          <p><code>Δ_A = Δ_φ = √(S_φ² + Δ_仪²)</code>（<code>Δ_仪 = 1'</code>）</p>
+          <p>最终结果：<code>A = Ā ± Δ_A</code>（Δ_A 只进不舍取整分）。</p>
+        </div>
+      </div>
+      <details>
+        <summary>对照 PPT 第 18 页示范算例检查计算流程</summary>
+        <p>本页「模拟练习」已内置 PPT 第 18 页全部 6 组双游标原始数据。经逐差与平均得：<code>φ̄ = 120° 1'</code>（精确值 120° 0.75'），<code>S_φ ≈ 1.04'</code>（取 <code>1'</code>），<code>Δ_仪 = 1'</code>，<code>Δ_A = Δ_φ = √(1.04² + 1²) ≈ 1.44'</code>（进位取 <code>2'</code>），最终结果 <strong><code>A = 59° 59' ± 2'</code></strong>。</p>
+      </details>
+    </div>
+
+    <div data-panel="4" hidden>
+      <div class="layout">
+        <article>
+          <div class="stage">
+            <div class="scenehead">
+              <small>分光计仿真演示台</small>
+              <span id="number"></span>
+            </div>
+            <h2 id="title"></h2>
+            <canvas id="scene" width="880" height="330" aria-label="阿贝式自准直各调1/2法、三棱镜D2/D3调平与1分角游标读数教学动画"></canvas>
+            <p id="caption"></p>
+            <div class="controls">
+              <button id="play">播放演示</button>
+              <button id="back">上一步</button>
+              <button id="next">下一步</button>
+              <label>进度 <input type="range" id="timeline" min="0" max="100" value="0"></label>
+            </div>
+          </div>
+          <div class="card">
+            <small>动手验证</small>
+            <h3 id="question"></h3>
+            <div id="answers"></div>
+            <p id="feedback" role="status"></p>
+          </div>
+        </article>
+        <aside>
+          <div class="card menu">
+            <small>本次预习</small>
+            <h2>演示目录</h2>
+            <div id="lessons"></div>
+          </div>
+          <div class="card">
+            <small>教材导读</small>
+            <h3 id="pageName"></h3>
+            <p id="guide"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <details class="card" id="materials">
+      <summary>补充教学图</summary>
+      <label>添加补充教学图 <input type="file" id="material" accept="image/jpeg,image/png,image/webp"></label>
+      <img id="materialView" hidden alt="补充教学图">
+      <label>图片导读或观察任务<textarea id="materialText" placeholder="请学生在这张图上找到什么？"></textarea></label>
+      <button id="exportLesson">导出图文教学包</button>
+      <label>打开教师分享的图文教学包<input id="importLesson" type="file" accept=".json"></label>
+      <p id="packStatus" role="status"></p>
+    </details>
+  </section>
+
+  <section id="measure" hidden>
+    <section id="record">
+      <h2>表 7-1　用自准直法测三棱镜的顶角</h2>
+      <label>数据来源 <select id="mode"><option value="real">课堂实测</option><option value="demo">模拟练习（PPT 第 18 页算例）</option></select></label>
+      <label>实验日期 <input id="labDate" type="date"></label>
+      <label>专业 <input id="major"></label>
+      <label>仪器组号 <input id="instrument"></label>
+      <label>三棱镜编号 <input id="prismId" placeholder="例如 3#"></label>
+      <div class="table-meta">
+        <span>已知仪器误差：<code>(Δ_φ)_B = Δ_仪 = 1'</code></span>
+        <span>注意：<code>1° = 60'</code>，请填入整数度（0–359）和分（0–59），系统自动处理跨 0° 零点。</span>
+      </div>
+      <div id="readingHint" role="status"></div>
+      <div class="scroll">
+        <table id="angleTable" class="lab7-table">
+          <thead>
+            <tr>
+              <th rowspan="2" colspan="2">测量内容</th>
+              <th colspan="2">AB 面的法线方向 <i>θ</i></th>
+              <th colspan="2">AC 面的法线方向 <i>θ'</i></th>
+              <th colspan="3"><i>A</i> 的补角 <i>φ</i></th>
+            </tr>
+            <tr>
+              <th>游标 I</th>
+              <th>游标 II</th>
+              <th>游标 I</th>
+              <th>游标 II</th>
+              <th><i>φ</i><sub>I</sub></th>
+              <th><i>φ</i><sub>II</sub></th>
+              <th><i>φ</i> = ½(<i>φ</i><sub>I</sub> + <i>φ</i><sub>II</sub>)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><small>提示：模拟练习和课堂实测数据分别保存在当前浏览器中。</small></p>
+    </section>
+
+    <section>
+      <details>
+        <summary>数据处理与核对（查看参考答案前完成）</summary>
+        <p>请手工计算以下结果填入核对框（至少核对正确 3/4 项即可解锁本环节参考答案）：</p>
+        <label for="procedurePlan">调节方案与注意事项：简述如何消除望远镜视差、完成“各调 1/2 法”以及调节三棱镜主截面时的禁忌。</label>
+        <textarea id="procedurePlan"></textarea>
+        <label for="work">写出补角平均值 <i>φ̄</i>、顶角 <i>Ā</i>、贝塞尔标准偏差 <i>S<sub>φ</sub></i> 与合成不确定度 <i>Δ<sub>A</sub></i> 的完整代入过程：</label>
+        <textarea id="work"></textarea>
+        <div class="check-grid">
+          <label>补角平均值 <i>φ̄</i>
+            <span class="dms-pair">
+              <input id="phiMeanDeg" type="number" step="1" min="0" max="179" placeholder="120">°
+              <input id="phiMeanMin" type="number" step="0.1" min="0" max="59.9" placeholder="1">'
+            </span>
+          </label>
+          <label>顶角平均值 <i>Ā</i> = 180° − <i>φ̄</i>
+            <span class="dms-pair">
+              <input id="apexMeanDeg" type="number" step="1" min="0" max="179" placeholder="59">°
+              <input id="apexMeanMin" type="number" step="0.1" min="0" max="59.9" placeholder="59">'
+            </span>
+          </label>
+          <label>贝塞尔标准偏差 <i>S<sub>φ</sub></i> / ′（精确或四舍五入）
+            <input id="sPhiInput" type="number" step="any" placeholder="1.04 或 1">
+          </label>
+          <label>合成不确定度 <i>Δ<sub>A</sub></i> = <i>Δ<sub>φ</sub></i> / ′（精确或进位整分）
+            <input id="deltaAInput" type="number" step="any" placeholder="1.44 或 2">
+          </label>
+        </div>
+        <button id="check">核对计算结果</button>
+        <output id="mathFeedback" aria-live="polite"></output>
+        <details>
+          <summary>需要计算提示</summary>
+          <code>φ̄ = (1/6) ∑ φᵢ</code>，<code>Ā = 180° − φ̄</code>（注意借位 <code>1° = 60'</code>）；<code>S_φ = √[ (1/5) ∑ (φᵢ − φ̄)² ]</code>（均换算为角分计算）；<code>Δ_A = Δ_φ = √(S_φ² + 1²)</code>，按教材规则不确定度只进不舍取整分。
+        </details>
+      </details>
+    </section>
+
+    <section>
+      <details>
+        <summary>双游标对照图与不确定度自动计算</summary>
+        <div id="plot">填写至少 1 组完整双游标读数后，显示 φᵢ 与三棱镜顶角 Aᵢ 对照图。</div>
+        <div id="stats"></div>
+      </details>
+    </section>
+
+    <section>
+      <h2>实验现象观察与误差分析</h2>
+      <label for="note">记录目镜视场中绿色小十字的清晰度、各调 1/2 法与三棱镜调平过程遇到的困难，以及影响顶角精度的主要误差来源。</label>
+      <textarea id="note"></textarea>
+    </section>
+  </section>
+
+  <section id="extension" hidden aria-labelledby="extensionTitle">
+    <div class="card coming-soon">
+      <span class="badge">暂未开放</span>
+      <h2 id="extensionTitle">扩展模块 · 未开放</h2>
+      <p>实验七「分光计的调节和使用」的扩展演示与拓展讨论内容正在准备中，目前暂未开放。</p>
+      <p>你可以直接点击下方「下一环节 →」前往第 8 环节预览、打印或导出实验报告（不影响报告解锁）。</p>
+    </div>
+  </section>
+
+  <section id="report" hidden>
+    <div class="layout">
+      <article class="card">
+        <h2>导出实验报告</h2>
+        <fieldset id="thinking">
+          <legend>教材思考题（共 4 题）</legend>
+        </fieldset>
+        <label>分析与讨论<textarea id="analysis" placeholder="可以从实验结果、实验背景、实验原理、实验仪器、实验方法、实验应用等方面进行分析与拓展讨论。"></textarea></label>
+        <label>上传光路图、调节示意图或推导草稿<input type="file" id="figure" accept="image/jpeg,image/png,image/webp"></label>
+        <img id="figureView" hidden alt="学生上传的作品">
+        <button id="submit">生成作业文件</button>
+        <p id="submitStatus" role="status"></p>
+      </article>
+      <aside class="card">
+        <small>作业交接</small>
+        <h3>查看批注与订正</h3>
+        <p>草稿保存在当前浏览器。把生成的作业文件交给老师；收到批改文件后在此打开。需要订正时修改报告，再提交新版。</p>
+        <input id="receive" type="file" accept=".json">
+        <p id="returned" role="status"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="teacher" hidden>
+    <div class="card">
+      <small>教师工作台</small>
+      <h2>批改一份实验报告</h2>
+      <p>打开学生交来的分光计作业文件，查看预习作答、表 7-1 原始数据、双游标对照图与思考题。批改文件可发回学生。</p>
+      <input id="incoming" type="file" accept=".json">
+      <p id="teacherMessage" role="status"></p>
+      <div id="grading" hidden>
+        <h3 id="studentName"></h3>
+        <div id="evidence"></div>
+        <label>批注位置
+          <select id="target">
+            <option>预习作答</option>
+            <option>表 7-1 原始读数</option>
+            <option>光路图</option>
+            <option>数据处理与不确定度</option>
+            <option>教材思考题</option>
+            <option>分析与讨论</option>
+          </select>
+        </label>
+        <label>给学生的批注<textarea id="comment"></textarea></label>
+        <label>成绩（0–100）<input id="score" type="number" min="0" max="100"></label>
+        <label>处理结果
+          <select id="decision">
+            <option>退回订正</option>
+            <option>通过</option>
+          </select>
+        </label>
+        <button id="grade">导出批改文件</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="card" id="advance" hidden>
+    <button id="continue">下一环节 →</button>
+  </div>
+</main>
+
+<div id="pasteNotice" role="status" hidden></div>
+
+<template id="processingTemplate">
+  <section class="processing-sheet" aria-label="数据处理模板">
+    <p><strong>2. 数据处理（写数据处理过程；注意度和分的换算；注意最终结果的有效位数）</strong></p>
+    <div>
+      <p><strong>（1）计算 <i>φ</i> 角和 <i>A</i> 角：</strong></p>
+      <p class="sheet-equation">
+        <math><mover><mi>φ</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>6</mn></munderover><msub><mi>φ</mi><mi>i</mi></msub></math>　，　
+        <math><mi>A</mi><mo>=</mo><mn>180°</mn><mo>−</mo><mover><mi>φ</mi><mo>¯</mo></mover></math>
+      </p>
+    </div>
+    <div>
+      <p><strong>（2）计算 <i>A</i> 角的不确定度：</strong>由 <i>A</i> = 180° − <i>φ̄</i>，得 <i>Δ<sub>A</sub></i> = <i>Δ<sub>φ</sub></i>；已知 <i>Δ</i><sub>仪</sub> = 1'。</p>
+      <p class="sheet-equation">① 通过贝塞尔公式计算补角的标准偏差：<math><msub><mi>S</mi><mi>φ</mi></msub><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo>(</mo><msub><mi>φ</mi><mi>i</mi></msub><mo>−</mo><mover><mi>φ</mi><mo>¯</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mo>=</mo></math> ____________ ′</p>
+      <p class="sheet-equation">② 计算合成不确定度：<math><msub><mi>Δ</mi><mi>φ</mi></msub><mo>=</mo><msqrt><mrow><msubsup><mrow><mo>(</mo><msub><mi>Δ</mi><mi>φ</mi></msub><mo>)</mo></mrow><mi>A</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mrow><mo>(</mo><msub><mi>Δ</mi><mi>φ</mi></msub><mo>)</mo></mrow><mi>B</mi><mn>2</mn></msubsup></mrow></msqrt><mo>=</mo><msqrt><mrow><msubsup><mi>S</mi><mi>φ</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>Δ</mi><mtext>仪</mtext><mn>2</mn></msubsup></mrow></msqrt><mo>=</mo></math> ____________ ′</p>
+      <p class="sheet-equation">③ 最终结果表示：<i>A</i> = <i>Ā</i> ± <i>Δ<sub>A</sub></i> = __________________</p>
+    </div>
+  </section>
+</template>
+
+<footer>大学物理实验 · 光学实验室</footer>
+
+<dialog id="login">
+  <form>
+    <h2>进入分光计调节与使用实验室</h2>
+    <label>姓名<input name="student" required maxlength="50"></label>
+    <label>学号<input name="number" required maxlength="50"></label>
+    <label>课堂密码<input name="password" type="password" required></label>
+    <p role="status"></p>
+    <button>进入实验</button>
+    <button type="button" id="cancelLogin">返回书架</button>
+  </form>
+</dialog>
+
+<script src="course-config.js?v=20270101-lab7"></script>
+<script src="lab7-data.js?v=20270101-lab7"></script>
+<script src="lab7-validation.js?v=20270101-lab7"></script>
+<script src="lab7-sim.js?v=20270101-lab7"></script>
+<script src="lab7-measurement.js?v=20270101-lab7"></script>
+<script src="lab7-app.js?v=20270101-lab7"></script>
+</body>
+</html>

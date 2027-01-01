@@ -8,12 +8,12 @@ const catalogItems=[
   ["实验一","长度的测量",1,"lab1.html#learn"],
   ["实验二","金属弹性模量的测量",11,"lab2.html#learn"],
   ["实验三","用扭摆法测定物体的转动惯量",19,"lab3.html#learn"],
-  ["实验四","惠斯通电桥测中值电阻和开尔文电桥测低值电阻",27,null],
+  ["实验四","惠斯通电桥测中值电阻和开尔文电桥测低值电阻",27,"lab4.html#learn"],
   ["实验五","示波器的原理和使用",35,"lab5.html#learn"],
   ["实验六","非均匀磁场的测量",41,"lab6.html#learn"],
-  ["实验七","分光计的调节和使用",47,null],
+  ["实验七","分光计的调节和使用",47,"lab7.html#learn"],
   ["实验八","用牛顿环测透镜的曲率半径",55,"#learn"],
-  ["实验九","弗兰克-赫兹实验",63,null]
+  ["实验九","弗兰克-赫兹实验",63,"lab9.html#learn"]
 ];
 catalogItems.forEach(([num,title,page,href])=>{
   const li=el("li");
