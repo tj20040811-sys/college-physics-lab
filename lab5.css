@@ -1,0 +1,382 @@
+/* 实验五 · 示波器的原理和使用 专用补充样式（复用 classroom.css 与 workbook.css） */
+.scope-hero-demo{
+  position:relative;
+  margin:14px 0;
+  padding:14px;
+  border-radius:10px;
+  background:radial-gradient(circle at 50% 45%,#123d35 0%,#0b2422 72%,#081918 100%);
+  border:2px solid #3c605c;
+  overflow:hidden;
+  min-height:132px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.scope-hero-grid{
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(to right,rgba(165,245,195,.12) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(165,245,195,.12) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.scope-hero-svg{
+  position:relative;
+  width:100%;
+  height:106px;
+  display:block;
+}
+.scope-hero-wave{
+  fill:none;
+  stroke:#6cffad;
+  stroke-width:2.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 6px rgba(108,255,173,.7));
+  animation:scope-drift 4.5s linear infinite;
+}
+.scope-hero-trace{
+  fill:none;
+  stroke:rgba(255,220,140,.55);
+  stroke-width:1.4;
+  stroke-dasharray:4 4;
+}
+.scope-hero-label{
+  position:absolute;
+  right:10px;
+  bottom:7px;
+  font-size:11.5px;
+  color:#b6ebd0;
+  background:rgba(8,25,24,.7);
+  padding:2px 8px;
+  border-radius:999px;
+  font-variant-numeric:tabular-nums;
+}
+.spectrum.paused .scope-hero-wave{animation-play-state:paused}
+@keyframes scope-drift{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-112px)}
+}
+@media(prefers-reduced-motion:reduce){.scope-hero-wave{animation:none}}
+
+.panel-ref-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0;
+  font-size:13.5px;
+}
+.panel-ref-table th,.panel-ref-table td{
+  border:1px solid #cbd7cb;
+  padding:6px 10px;
+  text-align:left;
+  vertical-align:top;
+}
+.panel-ref-table th{
+  background:#eef4ea;
+  color:#1f483b;
+  font-weight:600;
+}
+.panel-ref-table code{
+  background:#e6ede2;
+  padding:1px 5px;
+  border-radius:4px;
+  font-size:12.5px;
+}
+
+.rule-box{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+  margin:14px 0;
+}
+.rule-card{
+  background:#f4f7f1;
+  border:1px solid #d4ded3;
+  border-radius:10px;
+  padding:14px 16px;
+}
+.rule-card h4{margin:0 0 6px;color:#1b4d3e;font-size:15px}
+.rule-card p{margin:.35em 0;font-size:14px}
+.rule-card code{
+  background:#e6ede2;
+  padding:1px 5px;
+  border-radius:4px;
+  font-size:13px;
+}
+
+.lab5-table{
+  border-collapse:collapse;
+  width:100%;
+  margin:8px 0;
+}
+.lab5-table th,.lab5-table td{
+  text-align:center;
+  padding:6px 6px;
+  border:1px solid #cdd8ce;
+  font-size:13px;
+}
+.lab5-table thead th{
+  background:#edf3ea;
+  color:#1f483b;
+  font-weight:600;
+}
+.lab5-table th.row-label,.lab5-table td.row-label{
+  text-align:left;
+  font-weight:600;
+  color:#24453a;
+  background:#f4f8f1;
+  white-space:nowrap;
+}
+.lab5-table td.computed{
+  font-variant-numeric:tabular-nums;
+  color:#1b4d3e;
+  font-weight:600;
+  background:#f7fbf4;
+}
+.lab5-table tr.summary-row td,.lab5-table tr.summary-row th{
+  background:#eef5e8;
+  font-weight:700;
+  color:#174738;
+}
+#measure .lab5-table input,#measure .lab5-table select{
+  font-variant-numeric:tabular-nums;
+  padding:4px 5px;
+  text-align:center;
+  font-size:13px;
+}
+#measure .lab5-table input{
+  width:5.4rem;
+}
+#measure .lab5-table select{
+  width:auto;
+  min-width:3.6rem;
+}
+.unit-input{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+}
+#measure .unit-input input{
+  width:4.4rem!important;
+}
+.sub-hint{
+  display:block;
+  margin-top:2px;
+  font-size:11.5px;
+  color:#526b61;
+  font-variant-numeric:tabular-nums;
+}
+
+.lissajous-cell{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-height:92px;
+}
+.lissajous-cell svg{
+  width:82px!important;
+  height:82px!important;
+  max-width:82px!important;
+  display:block;
+}
+.lissajous-empty{
+  display:grid;
+  place-items:center;
+  width:80px;
+  height:80px;
+  border:1px dashed #b9c9bc;
+  border-radius:6px;
+  color:#75897f;
+  font-size:11.5px;
+  text-align:center;
+  padding:4px;
+}
+.phase-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 16px;
+  margin:8px 0;
+  padding:8px 12px;
+  border-radius:8px;
+  background:#f4f7f1;
+  border:1px solid #d4ded3;
+  font-size:13.5px;
+  color:#203a32;
+}
+.phase-row label{
+  display:inline-flex!important;
+  align-items:center;
+  gap:8px;
+  margin:0!important;
+}
+.phase-row input[type=range]{
+  width:150px!important;
+}
+.phase-row output{
+  font-weight:700;
+  color:#195443;
+  font-variant-numeric:tabular-nums;
+  min-width:3.2rem;
+}
+
+.check-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px 18px;
+  margin:12px 0;
+}
+.check-grid label{
+  display:block!important;
+  margin:0!important;
+  font-size:14px;
+}
+.check-grid input,.check-grid select{
+  width:100%!important;
+  max-width:260px!important;
+}
+
+.coming-soon{
+  text-align:center;
+  padding:clamp(32px,5vw,60px) 24px;
+}
+.coming-soon .badge{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:999px;
+  background:#ebe8d9;
+  color:#5b5336;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.coming-soon h2{margin:8px 0 12px}
+.coming-soon p{max-width:560px;margin:8px auto}
+
+#journey button.muted-step{
+  color:#607069;
+  background:#eceee8;
+  border-style:dashed;
+}
+#journey button.muted-step[aria-current=step]{
+  color:white;
+  background:#46625b;
+  border-style:solid;
+}
+
+.lab5-stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:14px;
+  margin:10px 0;
+}
+.lab5-stat-card{
+  background:#f4f7f1;
+  border:1px solid #d4ded3;
+  border-radius:10px;
+  padding:12px 16px;
+}
+.lab5-stat-card h4{margin:0 0 6px;color:#1b4d3e}
+.lab5-stat-card p{margin:.3em 0;font-size:14px;font-variant-numeric:tabular-nums}
+
+.sim-tool-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 16px;
+  margin:10px 0;
+  padding:10px 12px;
+  border-radius:8px;
+  background:#17363c;
+  border:1px solid #35585e;
+  color:#d8ece2;
+  font-size:13px;
+}
+.sim-tool-row label{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin:0;
+}
+.sim-tool-row input[type=range]{width:140px}
+.sim-tool-row input[type=checkbox]{width:auto;margin:0}
+.sim-tool-row select{
+  padding:3px 7px;
+  border-radius:5px;
+  border:1px solid #4e7470;
+  background:#f4f9f5;
+  color:#17363c;
+  font-size:12.5px;
+}
+.sim-tool-row button{
+  padding:4px 10px;
+  font-size:12.5px;
+  background:#22484d;
+  color:#e4f5ea;
+  border:1px solid #4e7470;
+}
+.sim-tool-row button[aria-pressed=true]{
+  background:#ceec9e;
+  color:#19392d;
+  border-color:#ceec9e;
+  font-weight:700;
+}
+
+.lissajous-matrix{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;
+  margin:12px 0;
+}
+.lissajous-matrix figure{
+  margin:0;
+  background:#10272d;
+  border:1px solid #2e5156;
+  border-radius:9px;
+  padding:8px;
+  text-align:center;
+  color:#dcebe3;
+}
+.lissajous-matrix svg{
+  width:92px;
+  height:92px;
+  display:block;
+  margin:0 auto;
+}
+.lissajous-matrix figcaption{
+  font-size:12px;
+  margin-top:4px;
+  color:#b9d7cc;
+  font-variant-numeric:tabular-nums;
+}
+
+.raw-sheet .lab5-table th,.raw-sheet .lab5-table td{
+  font-size:8pt;
+  padding:1.2mm 1.5mm;
+  height:7.5mm;
+}
+.raw-sheet .lab5-table tr.sketch-row td{
+  height:20mm;
+}
+.raw-sheet .lab5-table .lissajous-cell{
+  min-height:18mm;
+}
+.raw-sheet .lab5-table .lissajous-cell svg{
+  width:18mm!important;
+  height:18mm!important;
+  max-width:18mm!important;
+}
+
+@media(max-width:650px){
+  #measure .lab5-table input{width:4.4rem}
+  #measure .unit-input input{width:3.5rem!important}
+  .lissajous-cell svg{width:64px!important;height:64px!important}
+}
+@media print{
+  .raw-sheet .lab5-table th,.raw-sheet .lab5-table td{height:7mm;font-size:7.8pt;padding:1mm}
+  .raw-sheet .lab5-table tr.sketch-row td{height:20mm}
+  .raw-sheet .handwriting-space{height:28mm}
+}

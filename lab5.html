@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23194d40'/%3E%3Cpath d='M4 16 Q9 5 16 16 T28 16' stroke='%236cffad' fill='none' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>示波器的原理和使用 · 大学物理实验五</title>
+<meta name="description" content="大学物理实验五：了解示波器显示电压波形与同步原理、熟悉 CS-4125 控制旋钮与 X-Y 模式，完成表 5-1 至表 5-3 电压、周期与李萨如图形测频实验记录。">
+<link rel="stylesheet" href="classroom.css?v=20261217-lab8">
+<link rel="stylesheet" href="workbook.css?v=20261231-catalog">
+<link rel="stylesheet" href="lab5.css?v=20270101-lab5">
+</head>
+<body>
+<header>
+  <a class="brand" href="lab5.html#step-1"><b>◎</b> 大学物理实验 · 实验五</a>
+  <nav>
+    <a href="index.html#shelf">实验书架</a>
+    <a href="#teacher">教师批改</a>
+    <button id="logout" hidden>退出课堂</button>
+  </nav>
+</header>
+<nav id="journey" aria-label="实验环节" hidden></nav>
+<main>
+  <div class="mast">
+    <div>
+      <small>大学物理实验　/　实验五</small>
+      <h1>示波器的原理和使用</h1>
+    </div>
+    <div>
+      <span id="who"></span>
+      <p id="saveStatus" role="status" aria-live="polite">学习内容自动保存在本浏览器，同一学号登录可继续。</p>
+      <div id="draftTools">
+        <button type="button" id="backupDraft">备份草稿</button>
+        <button type="button" id="restoreDraft">恢复草稿</button>
+        <input type="file" id="draftFile" accept=".json,application/json" hidden>
+        <div id="draftStatus" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="learn">
+    <div id="entryForm"></div>
+
+    <div class="prep-unit" data-panel="0">
+      <div class="goal-sheet">
+        <div>
+          <small>大学物理实验报告 · 预习</small>
+          <h2>实验目的</h2>
+          <ol>
+            <li><b>了解示波器显示电压波形的原理。</b>理解 Y 轴被测信号与 X 轴锯齿波扫描信号合成波形的过程，以及同步与李萨如图形的基本原理。</li>
+            <li><b>了解示波器的主要构造，熟悉示波器上各个控制旋钮的作用。</b>认识模拟示波器原理框图与阴极射线示波管（CRT）结构，掌握亮度、聚焦、VOLTS/DIV、TIME/DIV、触发及 X-Y 按键操作。</li>
+            <li><b>初步学会使用示波器。</b>能配合信号发生器完成交流电压幅度测量、交流信号周期测量与李萨如图形测频率实验。</li>
+          </ol>
+          <p><strong>概述：</strong>示波器既能直接观察电信号的波形，也能测定幅度、周期、频率等参数；双踪示波器还可测量两个信号之间的时间差或相位差。配合传感器，凡能转化为电压信号的电学量与非电学量（声波、心率、体温、血压等）都能用示波器观测。</p>
+        </div>
+        <figure class="spectrum">
+          <figcaption>CRT 荧光屏实时扫描波形示意（CS-4125）</figcaption>
+          <div class="scope-hero-demo" aria-label="深绿色荧光屏网格上动态滚动的正弦波">
+            <div class="scope-hero-grid"></div>
+            <svg class="scope-hero-svg" viewBox="0 0 448 106" preserveAspectRatio="none">
+              <line x1="0" y1="53" x2="448" y2="53" stroke="rgba(165,245,195,0.3)" stroke-width="1"/>
+              <path class="scope-hero-trace" d="M0,88 L112,18 L112,88 L224,18 L224,88 L336,18 L336,88 L448,18"/>
+              <path class="scope-hero-wave" d="M0,53 Q28,10 56,53 T112,53 T168,53 T224,53 T280,53 T336,53 T392,53 T448,53 T504,53 T560,53"/>
+            </svg>
+            <span class="scope-hero-label">Y-t 扫描 · Uₚ₋ₚ = Yₚ₋ₚ × VOLTS/DIV</span>
+          </div>
+          <p>当正弦波信号周期与锯齿波扫描周期成整数倍（且触发同步）时，荧光屏显示出稳定静止的波形。</p>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="1" hidden>
+      <small>实验准备</small>
+      <h2>实验仪器</h2>
+      <dl class="instruments">
+        <dt>双踪模拟示波器（KENWOOD CS-4125，20 MHz）</dt>
+        <dd>包含阴极射线示波管荧光屏（10×8 格）、POWER/INTENSITY/FOCUS 控制区、VERTICAL 通道方式与 X-Y 转换键、CH1/CH2 垂直灵敏度（VOLTS/DIV）、HORIZONTAL 扫描时间（TIME/DIV）及 TRIGGERING 触发同步面板。</dd>
+        <dt>双通道任意波信号发生器（GW INSTEK AFG-2225 / SG1645）</dt>
+        <dd>提供频率、幅度与相位可调的标准正弦波等信号。双通道输出可同时接入示波器 CH1 与 CH2，方便完成李萨如图形频率合成与相位对比实验。</dd>
+        <dt>正弦波测量连接实拍（单通道 Y-t 模式）</dt>
+        <dd>信号发生器输出端通过 BNC 同轴信号线连接至示波器 CH1 INPUT，X-Y 按键保持弹起状态；调节 VOLTS/DIV 和 TIME/DIV 即可稳定测量峰–峰值电压与周期。</dd>
+        <dt>李萨如图形合成实拍（双通道 X-Y 模式）</dt>
+        <dd>CH1（Y 轴）与 CH2（X 轴）同时接入两路正弦信号，按下 X-Y 按键后横向偏转板切换为 CH2 信号，屏幕上呈现出稳定的闭合李萨如图形（图中为 2:3 频率比）。</dd>
+      </dl>
+      <div class="apparatus-gallery" aria-label="示波器原理与使用实验仪器实物图">
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab5/cs4125-panel.jpg" target="_blank" rel="noopener" title="查看 CS-4125 正面板原图">
+            <img src="instruments/lab5/cs4125-panel.jpg" loading="lazy" alt="KENWOOD CS-4125 双踪模拟示波器正面板实物图，屏幕显示清晰的水平绿色基线。">
+          </a>
+          <figcaption><strong>KENWOOD CS-4125 双踪模拟示波器</strong><p>测量前先检查水平基线清晰适中，并确认 CH1/CH2 与水平通道的 VARIABLE 微调旋钮均旋至 CAL 校准位。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab5/afg2225-gen.jpg" target="_blank" rel="noopener" title="查看 AFG-2225 信号发生器原图">
+            <img src="instruments/lab5/afg2225-gen.jpg" loading="lazy" alt="GW INSTEK AFG-2225 双通道任意波信号发生器实物图，显示 CH1 200 Hz 和 CH2 300 Hz 均为 5.000 Vpp。">
+          </a>
+          <figcaption><strong>GW INSTEK AFG-2225 双通道信号发生器</strong><p>通过数字键盘与旋钮精确设置 CH1/CH2 频率与峰–峰值电压；按下对应 OUTPUT 键开启信号输出。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab5/cs4125-sine.jpg" target="_blank" rel="noopener" title="查看正弦波测量实拍原图">
+            <img src="instruments/lab5/cs4125-sine.jpg" loading="lazy" alt="CS-4125 示波器 CH1 输入正弦波信号并稳定显示波形实拍照片。">
+          </a>
+          <figcaption><strong>正弦波测量接线与显示（表 5-1、表 5-2）</strong><p>将信号发生器接至 CH1 INPUT，触发 MODE 设为 AUTO、SOURCE 选 CH1，调节 VOLTS/DIV 与 TIME/DIV 使屏上显示 1–3 个完整周期。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab5/cs4125-lissajous.jpg" target="_blank" rel="noopener" title="查看李萨如图形实拍原图">
+          <img src="instruments/lab5/cs4125-lissajous.jpg" loading="lazy" alt="CS-4125 示波器在 X-Y 模式下显示 2:3 稳定闭合李萨如图形实拍照片。">
+          </a>
+          <figcaption><strong>李萨如图形合成实拍（表 5-3）</strong><p>CH1 与 CH2 同时输入正弦波并按下 X-Y 键；图中频率比 2:3 对应水平最多交点与竖直最多交点清晰可数。</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="2" hidden>
+      <small>实验原理 · 一</small>
+      <h2>示波器基本构造、显示波形与同步原理</h2>
+      <p>模拟示波器利用高速电子束在荧光屏上受电场偏转描迹的原理，把看不见的电信号电压随时间变化的规律直接显现出来。</p>
+      <div class="figgrid">
+        <figure>
+          <svg viewBox="0 0 460 225" role="img" aria-label="模拟示波器原理框图：Y放大、触发同步、扫描发生器、X放大、直流电源与CRT示波管">
+            <rect x="0" y="0" width="460" height="225" fill="#10272d"/>
+            <!-- Inputs -->
+            <circle cx="28" cy="58" r="3.5" fill="#79d8ff"/>
+            <text x="16" y="46" fill="#a6e4ff" font-size="11">Y 输入</text>
+            <circle cx="28" cy="118" r="3.5" fill="#ffbe99"/>
+            <text x="12" y="136" fill="#ffbe99" font-size="10.5">外触发</text>
+            <circle cx="28" cy="166" r="3.5" fill="#ffdc8c"/>
+            <text x="14" y="184" fill="#ffdc8c" font-size="11">X 输入</text>
+
+            <!-- Blocks -->
+            <rect x="74" y="40" width="76" height="36" rx="5" fill="#1b4346" stroke="#79d8ff" stroke-width="1.6"/>
+            <text x="112" y="62" fill="#e8f6ee" font-size="12.5" font-weight="700" text-anchor="middle">Y 放大器</text>
+
+            <rect x="108" y="96" width="84" height="34" rx="5" fill="#1b4346" stroke="#ffbe99" stroke-width="1.5"/>
+            <text x="150" y="117" fill="#e8f6ee" font-size="12" font-weight="700" text-anchor="middle">触发同步</text>
+
+            <rect x="212" y="96" width="86" height="34" rx="5" fill="#1b4346" stroke="#ffdc8c" stroke-width="1.5"/>
+            <text x="255" y="117" fill="#e8f6ee" font-size="12" font-weight="700" text-anchor="middle">扫描发生器</text>
+
+            <rect x="318" y="128" width="72" height="40" rx="5" fill="#1b4346" stroke="#9be5b0" stroke-width="1.6"/>
+            <text x="354" y="152" fill="#e8f6ee" font-size="12.5" font-weight="700" text-anchor="middle">X 放大器</text>
+
+            <rect x="304" y="186" width="100" height="28" rx="4" fill="#233b42" stroke="#85a8a0" stroke-width="1.3"/>
+            <text x="354" y="204" fill="#d8ece2" font-size="11.5" text-anchor="middle">直流电源</text>
+
+            <!-- CRT outline -->
+            <path d="M312,38 L374,38 L428,16 L428,96 L374,74 L312,74 Z" fill="#17383a" stroke="#6cffad" stroke-width="1.8"/>
+            <text x="342" y="28" fill="#6cffad" font-size="11.5" font-weight="700">CRT 示波管</text>
+            <!-- Deflection plates -->
+            <line x1="364" y1="47" x2="378" y2="47" stroke="#79d8ff" stroke-width="2.4"/>
+            <line x1="364" y1="65" x2="378" y2="65" stroke="#79d8ff" stroke-width="2.4"/>
+            <line x1="388" y1="48" x2="388" y2="64" stroke="#9be5b0" stroke-width="2.4"/>
+            <line x1="400" y1="48" x2="400" y2="64" stroke="#9be5b0" stroke-width="2.4"/>
+
+            <!-- Connections -->
+            <path d="M31.5,58 H74 M150,58 H364 M371,58 V47" fill="none" stroke="#79d8ff" stroke-width="1.6"/>
+            <path d="M112,76 V88 H74 V110" fill="none" stroke="#ffbe99" stroke-width="1.3"/>
+            <path d="M31.5,118 H74 M74,113 H108" fill="none" stroke="#ffbe99" stroke-width="1.5"/>
+            <text x="72" y="106" fill="#ffdc8c" font-size="10">S₁</text>
+            <path d="M192,113 H212 M298,113 H310 L318,144" fill="none" stroke="#ffdc8c" stroke-width="1.5"/>
+            <path d="M31.5,166 H300 L318,152" fill="none" stroke="#ffdc8c" stroke-width="1.5"/>
+            <text x="303" y="138" fill="#ffdc8c" font-size="10">S₂</text>
+            <path d="M390,148 H416 V74 M394,74 V64" fill="none" stroke="#9be5b0" stroke-width="1.5"/>
+            <path d="M336,186 V168 M372,186 V168" fill="none" stroke="#9bc4b6" stroke-width="1.4"/>
+          </svg>
+          <figcaption>图 1　模拟示波器原理框图（S₁ 切换内/外触发，S₂ 切换 Y-t 扫描 / X-Y 模式）</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 460 225" role="img" aria-label="阴极射线示波管 CRT 结构简图：电子枪（灯丝、阴极、控制栅极、第一阳极、第二阳极）、垂直与水平偏转板、荧光屏">
+            <rect x="0" y="0" width="460" height="225" fill="#10272d"/>
+            <!-- Bracket labels -->
+            <text x="122" y="20" fill="#a6e4ff" font-size="11.5" font-weight="700" text-anchor="middle">电子枪</text>
+            <path d="M40,26 H204 M40,26 V32 M204,26 V32" fill="none" stroke="#79d8ff" stroke-width="1.1"/>
+            <text x="292" y="20" fill="#ffdc8c" font-size="11.5" font-weight="700" text-anchor="middle">偏转系统</text>
+            <path d="M226,26 H356 M226,26 V32 M356,26 V32" fill="none" stroke="#ffdc8c" stroke-width="1.1"/>
+            <text x="412" y="20" fill="#6cffad" font-size="11.5" font-weight="700" text-anchor="middle">荧光屏</text>
+
+            <!-- Glass bulb -->
+            <path d="M38,76 H298 Q366,76 410,42 L410,162 Q366,128 298,128 H38 Z" fill="#16353a" stroke="#b9dcd2" stroke-width="1.7"/>
+            <!-- Electron gun parts -->
+            <rect x="48" y="92" width="18" height="20" rx="2" fill="#f09c48"/>
+            <rect x="72" y="88" width="10" height="28" fill="#cde0da"/>
+            <rect x="92" y="82" width="10" height="40" fill="#89a8a0"/>
+            <rect x="118" y="84" width="32" height="36" fill="none" stroke="#9be5b0" stroke-width="2"/>
+            <rect x="164" y="84" width="36" height="36" fill="none" stroke="#79d8ff" stroke-width="2"/>
+            <!-- Deflection plates -->
+            <line x1="234" y1="88" x2="274" y2="88" stroke="#79d8ff" stroke-width="3.2"/>
+            <line x1="234" y1="116" x2="274" y2="116" stroke="#79d8ff" stroke-width="3.2"/>
+            <line x1="298" y1="84" x2="298" y2="120" stroke="#ffdc8c" stroke-width="3.2"/>
+            <line x1="330" y1="84" x2="330" y2="120" stroke="#ffdc8c" stroke-width="3.2"/>
+            <!-- Electron beam -->
+            <polyline points="82,102 150,102 254,102 314,96 408,82" fill="none" stroke="#6cffad" stroke-width="2"/>
+            <circle cx="408" cy="82" r="4" fill="#a8ffd0"/>
+
+            <!-- Bottom captions -->
+            <g fill="#d5ebe0" font-size="10.2" text-anchor="middle">
+              <text x="57" y="152">灯丝</text>
+              <text x="77" y="168">阴极</text>
+              <text x="97" y="185" fill="#ffbe99">控制栅极</text>
+              <text x="97" y="198" fill="#ffbe99">(调亮度)</text>
+              <text x="134" y="168" fill="#9be5b0">第一阳极</text>
+              <text x="182" y="185" fill="#79d8ff">第二阳极</text>
+              <text x="158" y="205" fill="#b4d9cf">(静电聚焦透镜)</text>
+              <text x="254" y="152" fill="#79d8ff">垂直偏转板</text>
+              <text x="314" y="168" fill="#ffdc8c">水平偏转板</text>
+            </g>
+            <g stroke="rgba(255,160,120,0.6)" stroke-width="1">
+              <line x1="57" y1="112" x2="57" y2="140"/>
+              <line x1="77" y1="116" x2="77" y2="156"/>
+              <line x1="97" y1="122" x2="97" y2="173"/>
+              <line x1="134" y1="120" x2="134" y2="156"/>
+              <line x1="182" y1="120" x2="182" y2="173"/>
+              <line x1="254" y1="118" x2="254" y2="140"/>
+              <line x1="314" y1="120" x2="314" y2="156"/>
+            </g>
+          </svg>
+          <figcaption>图 2　阴极射线示波管（CRT）结构简图</figcaption>
+        </figure>
+      </div>
+      <h3>1. 示波器的基本构造与示波管</h3>
+      <p>示波器主要由 <b>Y 放大器、X 放大器、触发同步电路、扫描发生器、直流电源</b>和<b>阴极射线示波管（CRT）</b>六部分组成。CRT 内部包含电子枪（灯丝加热阴极发射电子；控制栅极调电子束流即<strong>亮度</strong>；第一、二阳极构成静电透镜实现<strong>聚焦</strong>）、垂直与水平偏转板以及涂有荧光粉的荧光屏。</p>
+      <h3>2. 示波器显示正弦波的原理</h3>
+      <p>将被测正弦电压 <i>u<sub>y</sub></i>(<i>t</i>) 经放大后加到垂直偏转板上，电子束在垂直方向作正弦振动；同时将扫描发生器产生的线性锯齿波电压 <i>u<sub>x</sub></i>(<i>t</i>) 加到水平偏转板上，使电子束等速从左向右扫描并在极短回程内迅速返回左端，于是荧光屏上便描绘出电压随时间变化的波形曲线。</p>
+      <h3>3. 同步的概念</h3>
+      <p>只有当<strong>锯齿波扫描周期 <i>T<sub>x</sub></i> 与被测正弦波周期 <i>T<sub>y</sub></i> 成整数倍关系</strong>（<i>T<sub>x</sub></i> = <i>nT<sub>y</sub></i>，<i>n</i> = 1, 2, 3, …）时，每次扫描起点的相位才重合，荧光屏才能呈现稳定静止的波形。实际电路中通过<b>触发同步电路</b>锁定每次扫描起点与被测信号同一相位点对齐，从而消除波形左右移动。</p>
+    </div>
+
+    <div class="card prep-unit" data-panel="3" hidden>
+      <small>实验原理 · 二</small>
+      <h2>李萨如图形测频与 CS-4125 面板操作速查</h2>
+      <p>按下 <code>X-Y</code> 按键进入李萨如模式后，横向偏转板改接 CH2 输入信号，可精确测定未知信号频率或观察相位差。</p>
+      <p class="equ">f<sub>y</sub> / f<sub>x</sub> = N<sub>x</sub> / N<sub>y</sub>　<span>⇒　f<sub>x</sub> = f<sub>y</sub> · (N<sub>y</sub> / N<sub>x</sub>)</span></p>
+      <p>其中 <b><i>N<sub>x</sub></i></b> 为平行于水平轴（X 轴）的直线与李萨如图形<b>最多</b>的交点数，<b><i>N<sub>y</sub></i></b> 为平行于竖直轴（Y 轴）的直线与图形<b>最多</b>的交点数。</p>
+      <div id="lissajousMatrix" class="lissajous-matrix" aria-label="典型李萨如图形对照"></div>
+
+      <h3>面板核心旋钮与 X-Y 按键功能速查（CS-4125）</h3>
+      <table class="panel-ref-table" aria-label="CS-4125 示波器关键控制旋钮功能速查表">
+        <thead>
+          <tr><th>分区 / 旋钮</th><th>主要功能</th><th>测量注意事项</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>POWER / INTENSITY / FOCUS</code></td><td>电源开关、调节光点/轨迹亮度、调节轨迹锐利聚焦</td><td>亮度适中即可，防止长时间停留高亮烧伤荧光屏</td></tr>
+          <tr><td><code>CH1/CH2 VOLTS/DIV</code></td><td>垂直通道灵敏度（V/格 或 mV/格）</td><td>读数前确认同轴 <code>VARIABLE</code> 微调旋至 <code>CAL</code> 校准位</td></tr>
+          <tr><td><code>AC / GND / DC</code> 耦合</td><td>切换交流耦合、接地定零基线、直流耦合</td><td>先置 <code>GND</code> 用位移调基线居中，再切至 <code>AC</code>/<code>DC</code></td></tr>
+          <tr><td><code>HORIZONTAL TIME/DIV</code></td><td>水平扫描速度（s/格、ms/格、μs/格）</td><td>使屏上显示 1–3 个完整周期便于精准读出 <i>X</i> 格数</td></tr>
+          <tr><td><code>X-Y</code> 按键（核心）</td><td><b>弹起：</b>X 轴接锯齿波扫描信号<br><b>按下：</b>X 轴改接 CH2 输入信号</td><td>表 5-1、5-2 保持弹起；表 5-3 李萨如模式按下</td></tr>
+          <tr><td><code>TRIGGERING (MODE/SOURCE/LEVEL)</code></td><td>触发方式（AUTO/NORM）、触发源（CH1/CH2/LINE/EXT）、触发电平</td><td>波形移动时选对 SOURCE，MODE 置 AUTO 并微调 LEVEL</td></tr>
+        </tbody>
+      </table>
+
+      <h3>三大测量公式汇总与标准算例参考</h3>
+      <div class="rule-box">
+        <div class="rule-card">
+          <h4>表 5-1 · 交流电压测量</h4>
+          <p><code>U_P-P = (VOLTS/DIV) × Y_P-P × 衰减因子</code></p>
+          <p><code>U_测 = U_P-P / (2√2)</code></p>
+        </div>
+        <div class="rule-card">
+          <h4>表 5-2 · 交流周期测量</h4>
+          <p><code>T_测 = (TIME/DIV) × X</code></p>
+          <p><code>T_理 = 1 / f</code>（统一换算为 s）</p>
+        </div>
+        <div class="rule-card">
+          <h4>表 5-3 · 李萨如测频</h4>
+          <p><code>f_xᵢ = f_y × (N_y / N_x)</code></p>
+          <p><code>f̄_x = (1/5) ∑ f_xᵢ</code></p>
+        </div>
+      </div>
+      <details>
+        <summary>查看本页模拟练习标准算例参考数值</summary>
+        <p><strong>表 5-1：</strong><code>VOLTS/DIV = 1 V/格</code>，探头 <code>×1</code>，<code>Y_P-P = 5.00 格</code> ⇒ <code>U_P-P = 5.00 V</code>，<code>U_测 = 1.768 V</code>。</p>
+        <p><strong>表 5-2：</strong>100 Hz → 2 ms/格 × 5.00 = 0.01000 s；1000 Hz → 0.2 ms/格 × 5.02 = 0.001004 s；10000 Hz → 20 μs/格 × 4.98 = 99.60 μs；100000 Hz → 2 μs/格 × 5.04 = 10.08 μs。</p>
+        <p><strong>表 5-3：</strong>固定 <i>f<sub>x</sub></i> = 200 Hz，改变 <i>f<sub>y</sub></i> 为 100.0、200.2、300.0、399.6、600.6 Hz（比值 1:2, 1:1, 3:2, 2:1, 3:1），均值 <i>f̄<sub>x</sub></i> = 200.04 Hz。</p>
+      </details>
+    </div>
+
+    <div data-panel="4" hidden>
+      <div class="layout">
+        <article>
+          <div class="stage">
+            <div class="scenehead">
+              <small>示波器仿真演示台</small>
+              <span id="number"></span>
+            </div>
+            <h2 id="title"></h2>
+            <canvas id="scene" width="880" height="330" aria-label="锯齿波扫描同步、电压周期面板读数或李萨如图形测频教学动画"></canvas>
+            <p id="caption"></p>
+            <div class="controls">
+              <button id="play">播放演示</button>
+              <button id="back">上一步</button>
+              <button id="next">下一步</button>
+              <label>进度 <input type="range" id="timeline" min="0" max="100" value="0"></label>
+            </div>
+          </div>
+          <div class="card">
+            <small>动手验证</small>
+            <h3 id="question"></h3>
+            <div id="answers"></div>
+            <p id="feedback" role="status"></p>
+          </div>
+        </article>
+        <aside>
+          <div class="card menu">
+            <small>本次预习</small>
+            <h2>演示目录</h2>
+            <div id="lessons"></div>
+          </div>
+          <div class="card">
+            <small>教材导读</small>
+            <h3 id="pageName"></h3>
+            <p id="guide"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <details class="card" id="materials">
+      <summary>补充教学图</summary>
+      <label>添加补充教学图 <input type="file" id="material" accept="image/jpeg,image/png,image/webp"></label>
+      <img id="materialView" hidden alt="补充教学图">
+      <label>图片导读或观察任务<textarea id="materialText" placeholder="请学生在这张图上找到什么？"></textarea></label>
+      <button id="exportLesson">导出图文教学包</button>
+      <label>打开教师分享的图文教学包<input id="importLesson" type="file" accept=".json"></label>
+      <p id="packStatus" role="status"></p>
+    </details>
+  </section>
+
+  <section id="measure" hidden>
+    <datalist id="voltsDivList">
+      <option value="0.005"></option><option value="0.01"></option><option value="0.02"></option>
+      <option value="0.05"></option><option value="0.1"></option><option value="0.2"></option>
+      <option value="0.5"></option><option value="1"></option><option value="2"></option><option value="5"></option>
+    </datalist>
+
+    <section id="record">
+      <h2>数据记录与处理（表 5-1、表 5-2 与表 5-3）</h2>
+      <label>数据来源 <select id="mode"><option value="real">课堂实测</option><option value="demo">模拟练习（标准算例）</option></select></label>
+      <label>实验日期 <input id="labDate" type="date"></label>
+      <label>专业 <input id="major"></label>
+      <label>仪器组号 <input id="instrument"></label>
+      <div id="readingHint" role="status"></div>
+
+      <h3>表 5-1　测量信号发生器的输出电压</h3>
+      <div class="scroll">
+        <table id="voltageTable" class="lab5-table">
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3>表 5-2　测量交流信号的周期</h3>
+      <div class="scroll">
+        <table id="periodTable" class="lab5-table">
+          <thead>
+            <tr>
+              <th class="row-label">信号源频率 <i>f</i> / Hz</th>
+              <th>100</th>
+              <th>1 000</th>
+              <th>10 000</th>
+              <th>100 000</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><small>注：<i>T</i><sub>测</sub> = “TIME / DIV” 选定值 × <i>X</i>；<i>T</i><sub>理</sub> = 1 / <i>f</i>。可用下拉菜单切换 <code>s / ms / μs</code>，系统自动折算为 s/格。</small></p>
+
+      <h3>表 5-3　观察李萨如图形并测量频率（固定 <i>f<sub>x</sub></i> 不变，改变 <i>f<sub>y</sub></i> 测 5 种不同频率比）</h3>
+      <div class="phase-row">
+        <label>李萨如预览相位微调 <input id="lissajousPhase" type="range" min="0" max="180" step="15" value="0"> <output id="lissajousPhaseOut">自动展开</output></label>
+        <span>0° 时自动选用非退化相位展开标准闭合形状；拖动可对照不同相位差形态。</span>
+      </div>
+      <div class="scroll">
+        <table id="lissajousTable" class="lab5-table">
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <details>
+        <summary>数据处理与核对（查看参考答案前完成）</summary>
+        <p>请手工计算以下结果填入核对框（至少核对正确 3/4 项即可解锁本环节参考答案）：</p>
+        <label for="procedurePlan">测量方案与注意事项：简述如何调节示波器获得清晰基线、使用 CAL 校准以及如何切换 X-Y 模式。</label>
+        <textarea id="procedurePlan"></textarea>
+        <label for="work">写出 <i>U</i><sub>测</sub>、各频率档 <i>T</i><sub>测</sub> 与李萨如 <i>f̄<sub>x</sub></i> 的完整代入计算过程（注意有效位数）：</label>
+        <textarea id="work"></textarea>
+        <div class="check-grid">
+          <label>表 5-1 峰–峰值 <i>U</i><sub>P-P</sub> / V <input id="uppInput" type="number" step="any" placeholder="5.00"></label>
+          <label>表 5-1 有效值 <i>U</i><sub>测</sub> / V <input id="urmsInput" type="number" step="any" placeholder="1.768"></label>
+          <label>表 5-2 核对频率档
+            <select id="tCheckPick">
+              <option value="100">100 Hz</option>
+              <option value="1000" selected>1 000 Hz</option>
+              <option value="10000">10 000 Hz</option>
+              <option value="100000">100 000 Hz</option>
+            </select>
+          </label>
+          <label>该档位周期 <i>T</i><sub>测</sub> / <span id="tCheckUnitLabel">ms</span> <input id="tCheckInput" type="number" step="any" placeholder="1.004"></label>
+          <label>表 5-3 平均频率 <i>f̄<sub>x</sub></i> / Hz <input id="fxMeanInput" type="number" step="any" placeholder="200.0"></label>
+        </div>
+        <button id="check">核对计算结果</button>
+        <output id="mathFeedback" aria-live="polite"></output>
+      </details>
+    </section>
+
+    <section>
+      <details>
+        <summary>周期对数验证图与李萨如测频汇总</summary>
+        <div id="plot">填写表 5-2 的周期数据或表 5-3 的李萨如频率数据后显示验证图。</div>
+        <div id="stats"></div>
+      </details>
+    </section>
+
+    <section>
+      <h2>实验现象观察与误差分析</h2>
+      <label for="note">记录观察波形稳定度、切换不同频率档时的扫描变化以及李萨如图形稳定性，并分析可能产生误差的原因。</label>
+      <textarea id="note"></textarea>
+    </section>
+  </section>
+
+  <section id="extension" hidden aria-labelledby="extensionTitle">
+    <div class="card coming-soon">
+      <span class="badge">暂未开放</span>
+      <h2 id="extensionTitle">扩展模块 · 未开放</h2>
+      <p>实验五「示波器的原理和使用」的扩展演示与拓展讨论内容正在准备中，目前暂未开放。</p>
+      <p>你可以直接点击下方「下一环节 →」前往第 8 环节预览、打印或导出实验报告（不影响报告解锁）。</p>
+    </div>
+  </section>
+
+  <section id="report" hidden>
+    <div class="layout">
+      <article class="card">
+        <h2>导出实验报告</h2>
+        <fieldset id="thinking">
+          <legend>教材思考题（共 5 题）</legend>
+        </fieldset>
+        <label>分析与讨论<textarea id="analysis" placeholder="可以从实验结果、实验背景、实验原理、实验仪器、实验方法、实验应用等方面进行分析与拓展讨论。"></textarea></label>
+        <label>上传示波器原理框图、波形照片或推导草稿<input type="file" id="figure" accept="image/jpeg,image/png,image/webp"></label>
+        <img id="figureView" hidden alt="学生上传的作品">
+        <button id="submit">生成作业文件</button>
+        <p id="submitStatus" role="status"></p>
+      </article>
+      <aside class="card">
+        <small>作业交接</small>
+        <h3>查看批注与订正</h3>
+        <p>草稿保存在当前浏览器。把生成的作业文件交给老师；收到批改文件后在此打开。需要订正时修改报告，再提交新版。</p>
+        <input id="receive" type="file" accept=".json">
+        <p id="returned" role="status"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="teacher" hidden>
+    <div class="card">
+      <small>教师工作台</small>
+      <h2>批改一份实验报告</h2>
+      <p>打开学生交来的示波器作业文件，查看预习作答、表 5-1 至表 5-3 原始数据、验证图与思考题。批改文件可发回学生。</p>
+      <input id="incoming" type="file" accept=".json">
+      <p id="teacherMessage" role="status"></p>
+      <div id="grading" hidden>
+        <h3 id="studentName"></h3>
+        <div id="evidence"></div>
+        <label>批注位置
+          <select id="target">
+            <option>预习作答</option>
+            <option>表 5-1~5-3 原始数据</option>
+            <option>示波器原理框图</option>
+            <option>数据处理与有效数字</option>
+            <option>教材思考题</option>
+            <option>分析与讨论</option>
+          </select>
+        </label>
+        <label>给学生的批注<textarea id="comment"></textarea></label>
+        <label>成绩（0–100）<input id="score" type="number" min="0" max="100"></label>
+        <label>处理结果
+          <select id="decision">
+            <option>退回订正</option>
+            <option>通过</option>
+          </select>
+        </label>
+        <button id="grade">导出批改文件</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="card" id="advance" hidden>
+    <button id="continue">下一环节 →</button>
+  </div>
+</main>
+
+<div id="pasteNotice" role="status" hidden></div>
+
+<template id="processingTemplate">
+  <section class="processing-sheet" aria-label="数据处理模板">
+    <p><strong>2. 数据处理（写数据处理过程；注意测量结果的有效位数）</strong></p>
+    <div>
+      <p><strong>（1）交流信号输出电压测量（表 5-1）：</strong></p>
+      <p class="sheet-equation">
+        <math><msub><mi>U</mi><mtext>P-P</mtext></msub><mo>=</mo><mtext>(VOLTS/DIV)</mtext><mo>×</mo><msub><mi>Y</mi><mtext>P-P</mtext></msub><mo>×</mo><mtext>探头衰减因子</mtext></math>　；　
+        <math><msub><mi>U</mi><mtext>测</mtext></msub><mo>=</mo><mfrac><msub><mi>U</mi><mtext>P-P</mtext></msub><mrow><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow></mfrac></math>
+      </p>
+    </div>
+    <div>
+      <p><strong>（2）交流信号周期测量（表 5-2）：</strong></p>
+      <p class="sheet-equation">
+        <math><msub><mi>T</mi><mtext>测</mtext></msub><mo>=</mo><mtext>(TIME/DIV)</mtext><mo>×</mo><mi>X</mi></math>　；　
+        <math><msub><mi>T</mi><mtext>理</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mi>f</mi></mfrac></math>
+      </p>
+    </div>
+    <div>
+      <p><strong>（3）李萨如图形测频率及平均值计算（表 5-3）：</strong></p>
+      <p class="sheet-equation">
+        <math><mfrac><msub><mi>f</mi><mi>y</mi></msub><msub><mi>f</mi><mi>x</mi></msub></mfrac><mo>=</mo><mfrac><msub><mi>N</mi><mi>x</mi></msub><msub><mi>N</mi><mi>y</mi></msub></mfrac></math>　⇒　
+        <math><msub><mi>f</mi><msub><mi>x</mi><mi>i</mi></msub></msub><mo>=</mo><msub><mi>f</mi><mi>y</mi></msub><mo>·</mo><mfrac><msub><mi>N</mi><mi>y</mi></msub><msub><mi>N</mi><mi>x</mi></msub></mfrac></math>　；　
+        <math><mover><msub><mi>f</mi><mi>x</mi></msub><mo>¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>5</mn></munderover><msub><mi>f</mi><msub><mi>x</mi><mi>i</mi></msub></msub><mo>=</mo></math> ____________ Hz
+      </p>
+    </div>
+  </section>
+</template>
+
+<footer>大学物理实验 · 电学与电子测量实验室</footer>
+
+<dialog id="login">
+  <form>
+    <h2>进入示波器原理与使用实验室</h2>
+    <label>姓名<input name="student" required maxlength="50"></label>
+    <label>学号<input name="number" required maxlength="50"></label>
+    <label>课堂密码<input name="password" type="password" required></label>
+    <p role="status"></p>
+    <button>进入实验</button>
+    <button type="button" id="cancelLogin">返回书架</button>
+  </form>
+</dialog>
+
+<script src="course-config.js?v=20270101-lab5"></script>
+<script src="lab5-data.js?v=20270101-lab5"></script>
+<script src="lab5-validation.js?v=20270101-lab5"></script>
+<script src="lab5-sim.js?v=20270101-lab5"></script>
+<script src="lab5-measurement.js?v=20270101-lab5"></script>
+<script src="lab5-app.js?v=20270101-lab5"></script>
+</body>
+</html>
