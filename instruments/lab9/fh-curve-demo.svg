@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="氩原子弗兰克-赫兹典型 Ip-VG2 特性曲线与逐差法公式">
+  <rect width="640" height="360" fill="#10272d"/>
+  <g stroke="rgba(180,220,200,0.07)" stroke-width="1">
+    <path d="M70 60H600M70 110H600M70 160H600M70 210H600M70 260H600M70 300H600"/>
+    <path d="M129 50V300M188 50V300M247 50V300M306 50V300M365 50V300M424 50V300M483 50V300M542 50V300"/>
+  </g>
+  <text x="24" y="29" fill="#dff0e6" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="15.5" font-weight="700">典型氩原子 Iₚ–V_G2 特性曲线与逐差法示意图（理论值 U₀ = 11.55 V）</text>
+
+  <!-- Axes -->
+  <path d="M70 300 H604 M70 300 V48" fill="none" stroke="#9ac2b6" stroke-width="2.2"/>
+  <polygon points="608,300 598,295 598,305" fill="#9ac2b6"/>
+  <polygon points="70,44 65,54 75,54" fill="#9ac2b6"/>
+
+  <!-- Axis ticks -->
+  <g fill="#b5d2c7" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11" text-anchor="middle">
+    <text x="70" y="318">0</text>
+    <text x="129" y="318">10</text>
+    <text x="188" y="318">20</text>
+    <text x="247" y="318">30</text>
+    <text x="306" y="318">40</text>
+    <text x="365" y="318">50</text>
+    <text x="424" y="318">60</text>
+    <text x="483" y="318">70</text>
+    <text x="542" y="318">80</text>
+    <text x="600" y="318">90</text>
+    <text x="335" y="342" fill="#dff0e6" font-size="12.5" font-weight="600">第二栅极加速电压 V<tspan dy="3" font-size="9.5">G2</tspan><tspan dy="-3"> / V</tspan></text>
+  </g>
+  <g fill="#b5d2c7" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11" text-anchor="end">
+    <text x="60" y="304">0</text>
+    <text x="60" y="254">10</text>
+    <text x="60" y="204">20</text>
+    <text x="60" y="154">30</text>
+    <text x="60" y="104">40</text>
+    <text x="60" y="56">50</text>
+  </g>
+  <text x="24" y="176" fill="#dff0e6" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" transform="rotate(-90 24 176)">板极电流 Iₚ / (×10 nA)</text>
+
+  <!-- Vertical drop lines for U1..U6 (x = 70 + V*5.889) -->
+  <!-- U1=18.0->176, U2=29.5->244, U3=41.0->311, U4=52.8->381, U5=64.4->449, U6=76.2->519 -->
+  <g stroke="rgba(255,220,140,0.48)" stroke-width="1.3" stroke-dasharray="4 3">
+    <line x1="176" y1="247" x2="176" y2="300"/>
+    <line x1="244" y1="200" x2="244" y2="300"/>
+    <line x1="311" y1="169" x2="311" y2="300"/>
+    <line x1="381" y1="140" x2="381" y2="300"/>
+    <line x1="449" y1="104" x2="449" y2="300"/>
+    <line x1="519" y1="70" x2="519" y2="300"/>
+  </g>
+
+  <!-- Curve path matching demo data (Ip: 10.6, 20.1, 26.2, 32.1, 39.2, 46.1) -->
+  <path d="M70,300 C112,299 144,296 158,280 C166,268 171,247 176,247 C183,247 194,274 205,290 C214,294 225,264 234,225 C239,205 241,200 244,200 C249,200 258,244 267,282 C272,292 278,288 286,256 C295,216 303,169 311,169 C320,169 330,224 340,276 C345,288 352,276 361,226 C369,176 375,140 381,140 C388,140 398,196 408,256 C413,275 420,264 429,206 C437,150 443,104 449,104 C456,104 466,162 476,214 C482,232 489,212 499,154 C507,104 513,70 519,70 C526,70 538,118 552,162" fill="none" stroke="#6cffad" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Peak dots & labels -->
+  <g fill="#ffdc8c" stroke="#10272d" stroke-width="1.6">
+    <circle cx="176" cy="247" r="4.8"/>
+    <circle cx="244" cy="200" r="4.8"/>
+    <circle cx="311" cy="169" r="4.8"/>
+    <circle cx="381" cy="140" r="4.8"/>
+    <circle cx="449" cy="104" r="4.8"/>
+    <circle cx="519" cy="70" r="4.8"/>
+  </g>
+  <g fill="#ffdc8c" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">
+    <text x="176" y="236">U₁</text>
+    <text x="244" y="189">U₂</text>
+    <text x="311" y="158">U₃</text>
+    <text x="381" y="129">U₄</text>
+    <text x="449" y="93">U₅</text>
+    <text x="519" y="59">U₆</text>
+  </g>
+
+  <!-- ΔU arrow between U1 and U2 -->
+  <line x1="176" y1="286" x2="244" y2="286" stroke="#79d8ff" stroke-width="1.8"/>
+  <polygon points="176,286 184,282 184,290" fill="#79d8ff"/>
+  <polygon points="244,286 236,282 236,290" fill="#79d8ff"/>
+  <text x="210" y="279" fill="#79d8ff" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11" font-weight="700" text-anchor="middle">ΔU ≈ 11.55 V</text>
+
+  <!-- Formula card top-left -->
+  <rect x="88" y="58" width="270" height="72" rx="8" fill="rgba(19,49,55,0.92)" stroke="#5b8a7d" stroke-width="1.4"/>
+  <text x="102" y="80" fill="#c8f898" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700">逐差法公式（n = 3）：</text>
+  <text x="102" y="102" fill="#edf7f0" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12.5">V<tspan dy="2" font-size="9.5">g</tspan><tspan dy="-2"> = (1/9)[(U₄−U₁)+(U₅−U₂)+(U₆−U₃)]</tspan></text>
+  <text x="102" y="121" fill="#ffd982" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">可消除接触电势差造成的整体平移</text>
+</svg>

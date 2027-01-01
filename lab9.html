@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23194d40'/%3E%3Cpath d='M3 25 C6 25 7 19 9 19 C11 19 12 24 14 24 C16 24 17 13 19 13 C21 13 22 21 24 21 C26 21 27 7 29 7' stroke='%236cffad' fill='none' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>弗兰克-赫兹实验 · 大学物理实验九</title>
+<meta name="description" content="大学物理实验九：通过测量氩原子的第一激发电位证明原子能级量子化，熟悉 FD-FH-I 实验仪与 CS-4125A 示波器，完成表 9-1 数据记录、逐差法计算与相对误差分析。">
+<link rel="stylesheet" href="classroom.css?v=20261217-lab8">
+<link rel="stylesheet" href="workbook.css?v=20261231-catalog">
+<link rel="stylesheet" href="lab9.css?v=20270101-lab9">
+</head>
+<body>
+<header>
+  <a class="brand" href="lab9.html#step-1"><b>◎</b> 大学物理实验 · 实验九</a>
+  <nav>
+    <a href="index.html#shelf">实验书架</a>
+    <a href="#teacher">教师批改</a>
+    <button id="logout" hidden>退出课堂</button>
+  </nav>
+</header>
+<nav id="journey" aria-label="实验环节" hidden></nav>
+<main>
+  <div class="mast">
+    <div>
+      <small>大学物理实验　/　实验九</small>
+      <h1>弗兰克-赫兹实验</h1>
+    </div>
+    <div>
+      <span id="who"></span>
+      <p id="saveStatus" role="status" aria-live="polite">学习内容自动保存在本浏览器，同一学号登录可继续。</p>
+      <div id="draftTools">
+        <button type="button" id="backupDraft">备份草稿</button>
+        <button type="button" id="restoreDraft">恢复草稿</button>
+        <input type="file" id="draftFile" accept=".json,application/json" hidden>
+        <div id="draftStatus" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="learn">
+    <div id="entryForm"></div>
+
+    <div class="prep-unit" data-panel="0">
+      <div class="goal-sheet">
+        <div>
+          <small>大学物理实验报告 · 预习</small>
+          <h2>实验目的</h2>
+          <ol>
+            <li><b>通过测量氩原子的第一激发电位，了解弗兰克和赫兹研究原子内部能量量子化的基本思想和方法。</b>直接验证玻尔关于原子存在分立定态能级的假设。</li>
+            <li><b>了解电子与原子碰撞和能量交换过程的微观图像，以及影响这个过程的主要物理因素。</b>区分弹性碰撞与非弹性碰撞，理解灯丝电压、拒斥电压与接触电势差的作用。</li>
+            <li><b>掌握测量氩原子第一激发电位的方法。</b>学会使用 FD-FH-I 型弗兰克-赫兹实验仪与 CS-4125A 型示波器测绘 <i>I<sub>p</sub>–V<sub>G2</sub></i> 曲线，并用逐差法计算 <i>V<sub>g</sub></i> 及相对误差 <i>E<sub>r</sub></i>。</li>
+          </ol>
+          <p><strong>概述：</strong>弗兰克（James Franck）—赫兹（Gustav Hertz）实验证明原子内部结构存在分立的定态能级，直接证明了 Ar 原子具有玻尔（Bohr）所设想的那种“完全确定的、互相分立的能量状态”，是对玻尔原子量子化模型的第一个决定性证据。</p>
+        </div>
+        <figure class="spectrum">
+          <figcaption>氩原子 Iₚ–V_G2 周期起伏特性曲线示意（FD-FH-I）</figcaption>
+          <div class="fh-hero-demo" aria-label="深绿色背景下动态描迹的氩原子六峰周期起伏电流曲线">
+            <div class="fh-hero-grid"></div>
+            <svg class="fh-hero-svg" viewBox="0 0 420 112" preserveAspectRatio="none">
+              <line x1="12" y1="98" x2="412" y2="98" stroke="rgba(165,245,195,0.35)" stroke-width="1"/>
+              <line x1="12" y1="12" x2="12" y2="98" stroke="rgba(165,245,195,0.35)" stroke-width="1"/>
+              <path class="fh-hero-curve" d="M12,98 C34,97 56,95 66,85 C72,77 76,72 80,72 C85,72 93,86 101,94 C108,96 116,80 123,62 C127,54 130,52 133,52 C138,52 145,74 152,90 C157,94 162,90 168,74 C174,56 180,41 186,41 C193,41 200,66 207,86 C212,91 218,84 224,64 C230,44 236,30 242,30 C248,30 255,56 262,79 C267,85 273,78 280,56 C286,34 292,19 298,19 C304,19 311,46 318,67 C324,74 330,64 338,42 C344,24 349,12 354,12 C360,12 369,30 380,48"/>
+              <circle class="fh-hero-dot" cx="80" cy="72" r="3.2"/>
+              <circle class="fh-hero-dot" cx="133" cy="52" r="3.2"/>
+              <circle class="fh-hero-dot" cx="186" cy="41" r="3.2"/>
+              <circle class="fh-hero-dot" cx="242" cy="30" r="3.2"/>
+              <circle class="fh-hero-dot" cx="298" cy="19" r="3.2"/>
+              <circle class="fh-hero-dot" cx="354" cy="12" r="3.2"/>
+            </svg>
+            <span class="fh-hero-label">Ar 原子第一激发电位理论值 V_G理 = 11.55 V · eU₀ = E₂ − E₁</span>
+          </div>
+          <p>相邻波峰间距 Δ<i>U</i> ≈ 11.55 V，采用 6 峰逐差法可自动消除接触电势差导致的整体平移。</p>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="1" hidden>
+      <small>实验准备</small>
+      <h2>实验仪器</h2>
+      <dl class="instruments">
+        <dt>FD-FH-I 型弗兰克-赫兹实验仪</dt>
+        <dd>包含充氩 F-H 管、<i>I<sub>p</sub></i> 数码显示与放大档位选择（1 μA / 100 nA / 10 nA / 1 nA）、电压数码显示与选择开关（V<sub>F</sub> / V<sub>G1</sub> / V<sub>P</sub> / V<sub>G2</sub>）、自动/手动与快速/慢速切换开关、<i>V<sub>G2</sub></i> 输出与 <i>I<sub>p</sub></i> 输出口，以及四路调节旋钮。特别提醒：<i>V<sub>G2</sub></i> 实际电压为表头示数 × 10。</dd>
+        <dt>CS-4125A 型示波器</dt>
+        <dd>双踪模拟示波器，在自动扫描模式下设置为 X–Y 工作方式，分别接收实验仪的 <i>V<sub>G2</sub></i> 输出（X 轴）与 <i>I<sub>p</sub></i> 输出（Y 轴），实时呈现完整的多峰 <i>I<sub>p</sub>–V<sub>G2</sub></i> 曲线以辅助调节最佳实验参数。</dd>
+        <dt>充氩弗兰克-赫兹管（F-H 管）结构原理</dt>
+        <dd>管内充有低气压惰性气体氩（Ar），电极依次为灯丝 F、阴极 K、第一栅极 G₁、第二栅极 G₂ 和接收板极 P。<i>K–G₁</i> 为加速引出区，<i>G₁–G₂</i> 为碰撞加速区，<i>G₂–P</i> 施以反向拒斥电压 <i>U<sub>G2P</sub></i> 筛选到达板极的电子。</dd>
+        <dt>典型 Iₚ–V_G2 曲线与逐差法示意</dt>
+        <dd>手动测量时在 0–85 V 范围内逐点记录 60–80 个数据（每个波峰、波谷附近保留 2–3 点），绘制出规律起伏的 6 峰曲线并用逐差法求解氩原子第一激发电位。</dd>
+      </dl>
+      <div class="apparatus-gallery" aria-label="弗兰克-赫兹实验仪器实物与原理图">
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab9/fd-fh-i-panel.jpg" target="_blank" rel="noopener" title="查看 FD-FH-I 实验仪面板原图">
+            <img src="instruments/lab9/fd-fh-i-panel.jpg" loading="lazy" alt="FD-FH-I 型弗兰克-赫兹实验仪正面面板实物照片，左侧显示 Ip，右侧显示电压，配有档位与调节旋钮。">
+          </a>
+          <figcaption><strong>FD-FH-I 型弗兰克-赫兹实验仪</strong><p>电源开关左侧依次为 V<sub>G2</sub> 输出、自动/手动、快速/慢速与 I<sub>p</sub> 输出；中间上方为 I<sub>p</sub> 放大选择，下方为电压显示选择；右侧四旋钮为 V<sub>F</sub>、V<sub>G1</sub>、V<sub>P</sub>、V<sub>G2</sub> 调节。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab9/cs4125a-scope.jpg" target="_blank" rel="noopener" title="查看 CS-4125A 示波器原图">
+            <img src="instruments/lab9/cs4125a-scope.jpg" loading="lazy" alt="KENWOOD CS-4125A 双踪模拟示波器正面板实物图。">
+          </a>
+          <figcaption><strong>CS-4125A 型示波器</strong><p>先在自动扫描模式下接入示波器 X–Y 输入观察波形是否出现规则的 6 个波峰波谷，再切换至手动模式逐点读数记录。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab9/fh-tube-schematic.svg" target="_blank" rel="noopener" title="查看 F-H 管结构与电学原理图">
+            <img src="instruments/lab9/fh-tube-schematic.svg" loading="lazy" alt="充氩弗兰克-赫兹管结构与外电路原理示意图，标示 F、K、G1、G2、P 与 U_F、U_G1K、U_G2K、U_G2P。">
+          </a>
+          <figcaption><strong>充氩弗兰克-赫兹管结构原理图</strong><p>电极间分别加有灯丝加热电压 U<sub>F</sub>、第一栅压 U<sub>G1K</sub>、加速扫描电压 U<sub>G2K</sub>（V<sub>G2</sub>）和反向拒斥电压 U<sub>G2P</sub>（V<sub>p</sub>）。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab9/fh-curve-demo.svg" target="_blank" rel="noopener" title="查看典型氩原子特性曲线图">
+            <img src="instruments/lab9/fh-curve-demo.svg" loading="lazy" alt="典型氩原子 Ip-VG2 特性曲线，标记 U1 至 U6 六个波峰与逐差法公式。">
+          </a>
+          <figcaption><strong>典型氩原子 Iₚ–V_G2 特性曲线</strong><p>利用相邻波峰间距的 3 组逐差结果求解 V<sub>g</sub>，可消除阴极与栅极间接触电势差导致的水平平移。</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="2" hidden>
+      <small>实验原理 · 一</small>
+      <h2>玻尔原子理论与电子–氩原子碰撞能量交换</h2>
+      <p>原子从低能级向高能级跃迁，除吸收光子外，还可以通过与具有一定动能的电子发生非弹性碰撞进行能量交换来实现。</p>
+      <div class="figgrid">
+        <figure>
+          <svg viewBox="0 0 440 220" role="img" aria-label="弗兰克-赫兹实验电学原理简图：F、K、G1、G2、P 与各偏置电源">
+            <rect x="0" y="0" width="440" height="220" fill="#10272d"/>
+            <rect x="58" y="34" width="290" height="96" rx="44" fill="rgba(255,238,168,0.08)" stroke="#9ad5c8" stroke-width="2.2"/>
+            <!-- Filament F -->
+            <path d="M24 66 H78 C84 66 84 74 78 74 C84 74 84 82 78 82 C84 82 84 90 78 90 C84 90 84 98 78 98 H24 V66" fill="none" stroke="#ff7e5f" stroke-width="2.3"/>
+            <text x="16" y="86" fill="#ff9b7d" font-size="11" font-weight="700" text-anchor="middle">U<tspan dy="2" font-size="8.5">F</tspan></text>
+            <text x="72" y="87" fill="#ff9b7d" font-size="11" font-weight="700" text-anchor="end">F</text>
+            <!-- K, G1, G2, P -->
+            <line x1="94" y1="56" x2="94" y2="108" stroke="#e4f2eb" stroke-width="3.6"/>
+            <text x="94" y="49" fill="#e4f2eb" font-size="11.5" font-weight="700" text-anchor="middle">K</text>
+            <line x1="128" y1="52" x2="128" y2="112" stroke="#7fd8ca" stroke-width="3" stroke-dasharray="7 5"/>
+            <text x="128" y="46" fill="#7fd8ca" font-size="11.5" font-weight="700" text-anchor="middle">G₁</text>
+            <line x1="286" y1="52" x2="286" y2="112" stroke="#7fd8ca" stroke-width="3" stroke-dasharray="7 5"/>
+            <text x="286" y="46" fill="#7fd8ca" font-size="11.5" font-weight="700" text-anchor="middle">G₂</text>
+            <line x1="322" y1="56" x2="322" y2="108" stroke="#ffd27d" stroke-width="3.8"/>
+            <text x="322" y="49" fill="#ffd27d" font-size="11.5" font-weight="700" text-anchor="middle">P</text>
+            <!-- Ar & electron -->
+            <circle cx="212" cy="82" r="7" fill="#46c289" stroke="#c8f898" stroke-width="1"/>
+            <text x="212" y="102" fill="#c8f898" font-size="10.5" text-anchor="middle">Ar</text>
+            <circle cx="176" cy="82" r="3.6" fill="#ff6e62"/>
+            <line x1="158" y1="82" x2="196" y2="82" stroke="#ff6e62" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="176" y="73" fill="#ff9f94" font-size="10" text-anchor="middle">e⁻</text>
+            <!-- Wires -->
+            <path d="M94 108 V176 H286 V112 M128 112 V176 M286 176 H386 V82 H322" fill="none" stroke="#cfe4db" stroke-width="1.8"/>
+            <!-- Ammeter Ip -->
+            <circle cx="386" cy="126" r="16" fill="#15353a" stroke="#c8f898" stroke-width="2"/>
+            <text x="386" y="131" fill="#c8f898" font-size="12" font-weight="700" text-anchor="middle">I<tspan dy="2" font-size="9">p</tspan></text>
+            <!-- Battery labels -->
+            <g font-size="11" font-weight="700" text-anchor="middle">
+              <text x="111" y="196" fill="#ffd982">U_G1K</text>
+              <text x="208" y="196" fill="#76e0d2">U_G2K (V_G2)</text>
+              <text x="336" y="196" fill="#ff9f8e">U_G2P (V_p)</text>
+            </g>
+            <line x1="108" y1="168" x2="108" y2="184" stroke="#ffd27d" stroke-width="2"/>
+            <line x1="114" y1="164" x2="114" y2="188" stroke="#ffd27d" stroke-width="2.6"/>
+            <line x1="205" y1="168" x2="205" y2="184" stroke="#76e0d2" stroke-width="2"/>
+            <line x1="211" y1="164" x2="211" y2="188" stroke="#76e0d2" stroke-width="2.6"/>
+            <line x1="333" y1="164" x2="333" y2="188" stroke="#ff9f8e" stroke-width="2.6"/>
+            <line x1="339" y1="168" x2="339" y2="184" stroke="#ff9f8e" stroke-width="2"/>
+          </svg>
+          <figcaption>图 1　弗兰克-赫兹实验电学原理图</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 440 220" role="img" aria-label="氩原子基态与第一激发态能级跃迁与弹性/非弹性碰撞对比">
+            <rect x="0" y="0" width="440" height="220" fill="#10272d"/>
+            <!-- Ground & excited levels -->
+            <line x1="42" y1="158" x2="220" y2="158" stroke="#8fd6b4" stroke-width="3"/>
+            <line x1="42" y1="68" x2="220" y2="68" stroke="#ffd982" stroke-width="3"/>
+            <text x="42" y="176" fill="#8fd6b4" font-size="12" font-weight="700">基态 E₁</text>
+            <text x="42" y="58" fill="#ffd982" font-size="12" font-weight="700">第一激发态 E₂</text>
+            <!-- Absorption -->
+            <line x1="106" y1="154" x2="106" y2="73" stroke="#ff9f76" stroke-width="2.4"/>
+            <polygon points="106,69 100,80 112,80" fill="#ff9f76"/>
+            <text x="106" y="122" fill="#ffba9c" font-size="11" font-weight="700" text-anchor="end">吸收 ΔE </text>
+            <!-- Photon emission -->
+            <line x1="156" y1="72" x2="156" y2="153" stroke="#b99eff" stroke-width="2" stroke-dasharray="4 3"/>
+            <polygon points="156,157 150,146 162,146" fill="#b99eff"/>
+            <text x="164" y="114" fill="#cbb5ff" font-size="11" font-weight="700">hν = ΔE</text>
+            <text x="164" y="130" fill="#cbb5ff" font-size="10">λ ≈ 107.3 nm</text>
+            <!-- Right explanation boxes -->
+            <rect x="242" y="34" width="182" height="68" rx="8" fill="#17383e" stroke="#6cc2b6"/>
+            <text x="254" y="56" fill="#8ce0d5" font-size="12" font-weight="700">eU &lt; E₂ − E₁：弹性碰撞</text>
+            <text x="254" y="76" fill="#d4e8de" font-size="11">电子与 Ar 原子间几乎</text>
+            <text x="254" y="92" fill="#d4e8de" font-size="11">没有能量转移，能级不变</text>
+
+            <rect x="242" y="116" width="182" height="76" rx="8" fill="#2a2d24" stroke="#f2b85c"/>
+            <text x="254" y="138" fill="#ffd982" font-size="12" font-weight="700">eU ≥ E₂ − E₁：非弹性碰撞</text>
+            <text x="254" y="158" fill="#ece5cf" font-size="11">Ar 吸收 ΔE = 11.55 eV 跃迁</text>
+            <text x="254" y="174" fill="#ece5cf" font-size="11">至 E₂，多余能量留给电子</text>
+            <text x="254" y="186" fill="#ffaa80" font-size="10.5">临界条件：eU₀ = E₂ − E₁</text>
+          </svg>
+          <figcaption>图 2　氩原子能级与电子碰撞能量交换判据</figcaption>
+        </figure>
+      </div>
+      <h3>1. 玻尔原子理论的两个基本假设</h3>
+      <ol class="mathsteps">
+        <li><b>定态假设：</b>原子只能较长久地停留在一些稳定状态（简称“定态”），在这些状态时不发射也不吸收能量，各定态的能量彼此分隔；原子能量无论通过何种方式改变，只能从一个定态跃迁到另一个定态。</li>
+        <li><b>频率条件：</b>原子从一个定态跃迁到另一个定态而发射或吸收辐射能量时，辐射频率是一定的，满足：</li>
+      </ol>
+      <p class="equ">hν = E<sub>m</sub> − E<sub>n</sub>　<span>h 为普朗克常量（6.626 × 10⁻³⁴ J·s）</span></p>
+      <h3>2. 电子与氩原子碰撞时的能量交换过程</h3>
+      <p>设氩（Ar）原子的基态能量为 <i>E</i>₁，第一激发态能量为 <i>E</i>₂，从基态跃迁到第一激发态所需的临界能量为 Δ<i>E</i> = <i>E</i>₂ − <i>E</i>₁。初速度为零的电子经电位差 <i>U</i> 加速后获动能 <i>eU</i>：</p>
+      <ol class="mathsteps">
+        <li><b>若 <i>eU</i> &lt; <i>E</i>₂ − <i>E</i>₁：</b>电子与质量大得多的 Ar 原子只能发生<b>弹性碰撞</b>，二者之间几乎没有能量转移。</li>
+        <li><b>若 <i>eU</i> ≥ <i>E</i>₂ − <i>E</i>₁：</b>电子与 Ar 原子发生<b>非弹性碰撞</b>，Ar 原子吸收相当于 <i>E</i>₂ − <i>E</i>₁ 的那一份能量从基态跃迁到第一激发态，多余部分仍留给电子。</li>
+      </ol>
+      <p class="equ">eU₀ = E₂ − E₁　<span>U₀ 为氩原子第一激发电位（中肯电位），理论值 V_G理 = 11.55 V</span></p>
+    </div>
+
+    <div class="card prep-unit" data-panel="3" hidden>
+      <small>实验原理 · 二</small>
+      <h2>Iₚ–V_G2 特性曲线的形成与逐差法处理</h2>
+      <p>理解充氩管内三个功能区的电场作用，掌握如何由多峰起伏曲线利用逐差法精确测定第一激发电位并消除接触电势差影响。</p>
+      <h3>① 管内三分区与 Iₚ–V_G2 起伏曲线的形成</h3>
+      <ol class="mathsteps">
+        <li><b>K–G₁ 区（加速引出）：</b>电子由阴极热发射后迅速被电场 <i>U<sub>G1K</sub></i> 加速引出并获得初始能量。</li>
+        <li><b>G₁–G₂ 区（碰撞加速）：</b>电子在加速电压 <i>U<sub>G2K</sub></i>（即 <i>V<sub>G2</sub></i>）作用下继续获得能量，并不断与氩原子碰撞。能量小于 Δ<i>E</i> 时为弹性碰撞，大于 Δ<i>E</i> 时发生非弹性碰撞。</li>
+        <li><b>G₂–P 区（拒斥筛选）：</b>在 <i>G₂–P</i> 间加反向拒斥电压 <i>U<sub>G2P</sub></i>（<i>V<sub>p</sub></i>）。当 <i>eU<sub>G2</sub></i> &lt; Δ<i>E</i> 时电子带着足够能量进入拒斥区到达板极，<i>I<sub>p</sub></i> 随 <i>U<sub>G2</sub></i> 增大而上升形成第一个波峰；当 <i>eU<sub>G2</sub></i> 刚达 Δ<i>E</i> 并立即在 <i>G₂</i> 处发生非弹性碰撞时，电子失去几乎全部动能无法克服拒斥电压，被 <i>G₂</i> 吸收导致 <i>I<sub>p</sub></i> 骤降形成第一个波谷。继续增大 <i>U<sub>G2</sub></i>，电子依次发生 2 次、3 次……非弹性碰撞，形成规则起伏的 <i>I<sub>p</sub>–V<sub>G2</sub></i> 曲线。</li>
+      </ol>
+      <h3>② 逐差法计算第一激发电位与相对误差</h3>
+      <p>从 <i>I<sub>p</sub>–V<sub>G2</sub></i> 曲线上确定 6 个连续波峰对应的电压 <i>U</i>₁、<i>U</i>₂、<i>U</i>₃、<i>U</i>₄、<i>U</i>₅、<i>U</i>₆（这里 <i>n</i> = 3），利用报告第 66 页逐差法公式求第一激发电位 <i>V<sub>g</sub></i>：</p>
+      <p class="equ">V<sub>g</sub> = (1 / 9)[ (U₄ − U₁) + (U₅ − U₂) + (U₆ − U₃) ]　<span>通式：V<sub>g</sub> = [1 / (n · nΔx)] Σ<sub>i=1..n</sub> (y<sub>n+i</sub> − y<sub>i</sub>)</span></p>
+      <p class="equ">E<sub>r</sub> = | V<sub>g</sub> − V<sub>G理</sub> | / V<sub>G理</sub> × 100%　<span>理论值 V<sub>G理</sub> = 11.55 V</span></p>
+      <div class="rule-box">
+        <div class="rule-card">
+          <h4>操作安全与读数铁律</h4>
+          <p><code>预热时间</code>：20–30 分钟<br><code>实际 V_G2</code> = 表头示数 × 10<br><code>安全上限</code>：终止值 ≤ 90 V，测完归零</p>
+        </div>
+        <div class="rule-card">
+          <h4>表 9-1 数据采样建议</h4>
+          <p>手动每变化约 0.5 V 测量一点（或用手机视频辅助记录），选择 60–80 个点；<strong>每个波峰、波谷极值附近保留 2–3 个数据点</strong>。</p>
+        </div>
+      </div>
+      <details>
+        <summary>查看本页标准模拟算例参考数值</summary>
+        <p><strong>参数：</strong>仪器 08 号，<i>V<sub>f</sub></i> = 2.30 V，<i>V<sub>p</sub></i> = 7.50 V，<i>V<sub>G1</sub></i> = 2.00 V，<i>I<sub>p</sub></i> 档位 10 nA，<i>V<sub>G2</sub></i> 按表头示数（×10 V）录入 0.00–8.20（即 0–82 V），共 50 个典型数据点。</p>
+        <p><strong>6 个波峰：</strong><i>U</i>₁ = 18.0 V，<i>U</i>₂ = 29.5 V，<i>U</i>₃ = 41.0 V，<i>U</i>₄ = 52.8 V，<i>U</i>₅ = 64.4 V，<i>U</i>₆ = 76.2 V（第 1 峰因接触电势差平移至 18.0 V）。</p>
+        <p><strong>逐差计算：</strong><i>U</i>₄−<i>U</i>₁ = 34.8 V，<i>U</i>₅−<i>U</i>₂ = 34.9 V，<i>U</i>₆−<i>U</i>₃ = 35.2 V ⇒ <i>V<sub>g</sub></i> = 104.9 / 9 = 11.66 V，<i>E<sub>r</sub></i> = |11.66 − 11.55| / 11.55 × 100% = 0.91%，辐射波长 λ ≈ 106.4 nm。</p>
+      </details>
+    </div>
+
+    <div data-panel="4" hidden>
+      <div class="layout">
+        <article>
+          <div class="stage">
+            <div class="scenehead">
+              <small>弗兰克-赫兹演示台</small>
+              <span id="number"></span>
+            </div>
+            <h2 id="title"></h2>
+            <canvas id="scene" width="880" height="330" aria-label="电子与氩原子碰撞、FD-FH-I面板调节及逐差法接触电势差抵消互动动画"></canvas>
+            <p id="caption"></p>
+            <div class="controls">
+              <button id="play">播放演示</button>
+              <button id="back">上一步</button>
+              <button id="next">下一步</button>
+              <label>进度 <input type="range" id="timeline" min="0" max="100" value="0"></label>
+            </div>
+          </div>
+          <div class="card">
+            <small>动手验证</small>
+            <h3 id="question"></h3>
+            <div id="answers"></div>
+            <p id="feedback" role="status"></p>
+          </div>
+        </article>
+        <aside>
+          <div class="card menu">
+            <small>本次预习</small>
+            <h2>演示目录</h2>
+            <div id="lessons"></div>
+          </div>
+          <div class="card">
+            <small>教材导读</small>
+            <h3 id="pageName"></h3>
+            <p id="guide"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <details class="card" id="materials">
+      <summary>补充教学图</summary>
+      <label>添加补充教学图 <input type="file" id="material" accept="image/jpeg,image/png,image/webp"></label>
+      <img id="materialView" hidden alt="补充教学图">
+      <label>图片导读或观察任务<textarea id="materialText" placeholder="请学生在这张图上找到什么？"></textarea></label>
+      <button id="exportLesson">导出图文教学包</button>
+      <label>打开教师分享的图文教学包<input id="importLesson" type="file" accept=".json"></label>
+      <p id="packStatus" role="status"></p>
+    </details>
+  </section>
+
+  <section id="measure" hidden>
+    <section id="record">
+      <h2>表 9-1　氩的 Iₚ–V_G2 数据表</h2>
+      <label>数据来源 <select id="mode"><option value="real">课堂实测</option><option value="demo">模拟练习（标准算例）</option></select></label>
+      <label>实验日期 <input id="labDate" type="date"></label>
+      <label>专业 <input id="major"></label>
+      <label>仪器名称 <input id="instrument" placeholder="FD-FH-I / CS-4125A"></label>
+      <div id="readingHint" role="status"></div>
+
+      <div class="zero-row">
+        <label>仪器编号 <input id="instrumentId" placeholder="08"> 号</label>
+        <label><i>V<sub>f</sub></i> = <input id="paramVf" type="number" step="0.01" placeholder="2.30"> V</label>
+        <label><i>V<sub>p</sub></i> = <input id="paramVp" type="number" step="0.01" placeholder="7.50"> V</label>
+        <label><i>V<sub>G1</sub></i> = <input id="paramVg1" type="number" step="0.01" placeholder="2.00"> V</label>
+        <label><i>V<sub>G2</sub></i> 上限 = <input id="paramVg2Max" type="number" step="1" max="90" value="85"> V</label>
+        <label><i>I<sub>p</sub></i> 档位
+          <select id="paramIpRange">
+            <option value="1 μA">1 μA</option>
+            <option value="100 nA">100 nA</option>
+            <option value="10 nA" selected>10 nA</option>
+            <option value="1 nA">1 nA</option>
+          </select>
+        </label>
+        <label><i>V<sub>G2</sub></i> 录入单位
+          <select id="paramVg2Unit">
+            <option value="x10v" selected>表头示数 (×10 V)</option>
+            <option value="v">实际电压 (V)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="scroll">
+        <table id="fhDataTable" class="lab9-table">
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><small>注：用手机视频功能辅助实验记录，把 <i>V<sub>G2</sub></i> 对应的电流波峰波谷值摘取出来，每个波峰波谷的极值附近保留 2–3 个数据点；<b>注意 V<sub>G2</sub> 终止值严禁超过 90 V</b>。</small></p>
+
+      <h3>波峰电压提取与逐差法数据表</h3>
+      <div class="peak-actions">
+        <button type="button" id="extractPeaksBtn">从表 9-1 自动提取波峰</button>
+        <span id="peakStatus" role="status"></span>
+      </div>
+      <div class="scroll">
+        <table id="peaksTable" class="peak-table">
+          <thead>
+            <tr>
+              <th>项目</th>
+              <th><i>U</i>₁ / V</th><th><i>U</i>₂ / V</th><th><i>U</i>₃ / V</th>
+              <th><i>U</i>₄ / V</th><th><i>U</i>₅ / V</th><th><i>U</i>₆ / V</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <details>
+        <summary>数据处理与核对（查看参考答案前完成）</summary>
+        <p>请根据表 9-1 提取的 6 个波峰电压（<i>U</i>₁–<i>U</i>₆，单位 V）自行计算下列 4 项结果并核对（相对误差填写百分数数值如 <code>0.91</code>）：</p>
+        <label for="procedurePlan">测量方案与注意事项：简述开机预热、示波器 X–Y 调参、手动采样要点及 <i>V<sub>G2</sub></i> 倍率与归零要求。</label>
+        <textarea id="procedurePlan"></textarea>
+        <label for="work">写出逐差法求 <i>V<sub>g</sub></i> 与相对误差 <i>E<sub>r</sub></i> 的完整代入计算过程：</label>
+        <textarea id="work"></textarea>
+        <div class="check-grid">
+          <label>逐差项 <i>U</i>₄ − <i>U</i>₁ / V <input id="checkDiff1" type="number" step="any" placeholder="34.8"></label>
+          <label>逐差项 <i>U</i>₅ − <i>U</i>₂ / V <input id="checkDiff2" type="number" step="any" placeholder="34.9"></label>
+          <label>第一激发电位 <i>V<sub>g</sub></i> / V <input id="checkVg" type="number" step="any" placeholder="11.66"></label>
+          <label>相对误差 <i>E<sub>r</sub></i> / % <input id="checkEr" type="number" step="any" placeholder="0.91"></label>
+        </div>
+        <button id="check">核对计算结果</button>
+        <output id="mathFeedback" aria-live="polite"></output>
+        <details>
+          <summary>需要计算提示</summary>
+          若录入单位为表头示数（×10 V），先乘以 10 换算为实际电压 V；6 个波峰对应 <i>n</i> = 3，代入 <i>V<sub>g</sub></i> = (1/9)[(<i>U</i>₄−<i>U</i>₁)+(<i>U</i>₅−<i>U</i>₂)+(<i>U</i>₆−<i>U</i>₃)]，再按 <i>E<sub>r</sub></i> = |<i>V<sub>g</sub></i> − 11.55| / 11.55 × 100% 求相对误差。
+        </details>
+      </details>
+    </section>
+
+    <section>
+      <details>
+        <summary>Iₚ–V_G2 特性曲线与逐差结果自动汇总</summary>
+        <p>图中标出全部有效原始数据点及 6 个峰值电压 <i>U</i>₁–<i>U</i>₆ 位置，下方卡片自动汇总逐差法计算结果、相对误差及对应辐射波长。</p>
+        <div id="plot">在表 9-1 填写至少 2 组 (V_G2, I_p) 数据后自动绘制 I_p–V_G2 特性曲线。</div>
+        <h3>逐差法与误差汇总</h3>
+        <div id="stats"></div>
+      </details>
+    </section>
+
+    <section>
+      <h2>实验现象观察与误差分析</h2>
+      <label for="note">记录你在示波器与手动测量中观察到的波峰波谷变化规律、第一峰为何不在 11.55 V，以及影响 <i>V<sub>g</sub></i> 测量精度的主要误差来源。</label>
+      <textarea id="note"></textarea>
+    </section>
+  </section>
+
+  <section id="extension" hidden aria-labelledby="extensionTitle">
+    <div class="card coming-soon">
+      <span class="badge">暂未开放</span>
+      <h2 id="extensionTitle">扩展模块 · 未开放</h2>
+      <p>实验九「弗兰克-赫兹实验」的扩展演示与拓展讨论内容正在准备中，目前暂未开放。</p>
+      <p>你可以直接点击下方「下一环节 →」前往第 8 环节预览、打印或导出实验报告（不影响报告解锁）。</p>
+    </div>
+  </section>
+
+  <section id="report" hidden>
+    <div class="layout">
+      <article class="card">
+        <h2>导出实验报告</h2>
+        <fieldset id="thinking">
+          <legend>教材思考题</legend>
+        </fieldset>
+        <label>分析与讨论<textarea id="analysis" placeholder="可以从实验结果、实验背景、实验原理、实验仪器、实验方法、实验应用等方面进行分析与拓展讨论。"></textarea></label>
+        <label>上传电学原理图、坐标纸特性曲线或推导草稿<input type="file" id="figure" accept="image/jpeg,image/png,image/webp"></label>
+        <img id="figureView" hidden alt="学生上传的作品">
+        <button id="submit">生成作业文件</button>
+        <p id="submitStatus" role="status"></p>
+      </article>
+      <aside class="card">
+        <small>作业交接</small>
+        <h3>查看批注与订正</h3>
+        <p>草稿保存在当前浏览器。把生成的作业文件交给老师；收到批改文件后在此打开。需要订正时修改报告，再提交新版。</p>
+        <input id="receive" type="file" accept=".json">
+        <p id="returned" role="status"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="teacher" hidden>
+    <div class="card">
+      <small>教师工作台</small>
+      <h2>批改一份实验报告</h2>
+      <p>打开学生交来的弗兰克-赫兹实验作业文件，查看预习作答、表 9-1 原始读数、<i>I<sub>p</sub>–V<sub>G2</sub></i> 曲线、逐差法结果与思考题。批改文件可发回学生。</p>
+      <input id="incoming" type="file" accept=".json">
+      <p id="teacherMessage" role="status"></p>
+      <div id="grading" hidden>
+        <h3 id="studentName"></h3>
+        <div id="evidence"></div>
+        <label>批注位置
+          <select id="target">
+            <option>预习作答</option>
+            <option>表 9-1 原始读数</option>
+            <option>电学原理图与预测曲线</option>
+            <option>数据处理与逐差计算</option>
+            <option>教材思考题</option>
+            <option>分析与讨论</option>
+          </select>
+        </label>
+        <label>给学生的批注<textarea id="comment"></textarea></label>
+        <label>成绩（0–100）<input id="score" type="number" min="0" max="100"></label>
+        <label>处理结果
+          <select id="decision">
+            <option>退回订正</option>
+            <option>通过</option>
+          </select>
+        </label>
+        <button id="grade">导出批改文件</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="card" id="advance" hidden>
+    <button id="continue">下一环节 →</button>
+  </div>
+</main>
+
+<div id="pasteNotice" role="status" hidden></div>
+
+<template id="processingTemplate">
+  <section class="processing-sheet" aria-label="数据处理模板">
+    <p><strong>2. 数据处理（包括数据处理过程；绘图应标出图名、坐标轴对应的物理量及单位，原始数据点清晰；注意测量结果及其不确定度的有效位数）</strong></p>
+    <div>
+      <p><strong>（1）用计算机软件描绘 <i>I<sub>p</sub>–V<sub>G2</sub></i> 的关系曲线，确定出 <i>I<sub>p</sub></i> 极大时所对应的电压。</strong></p>
+      <p><strong>（2）用逐差法处理数据求出氩原子的第一激发电位 <i>V<sub>g</sub></i>（当有 6 个波峰时 <i>n</i> = 3）：</strong></p>
+      <p class="sheet-equation">
+        <math>
+          <msub><mi>V</mi><mi>g</mi></msub>
+          <mo>=</mo>
+          <mfrac><mn>1</mn><mrow><mi>n</mi><mo>×</mo><mi>n</mi><mi>Δ</mi><mi>x</mi></mrow></mfrac>
+          <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover>
+          <mo>(</mo><msub><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo>)</mo>
+          <mo>=</mo>
+          <mfrac><mn>1</mn><mn>9</mn></mfrac>
+          <mo>[</mo><mo>(</mo><msub><mi>U</mi><mn>4</mn></msub><mo>−</mo><msub><mi>U</mi><mn>1</mn></msub><mo>)</mo>
+          <mo>+</mo><mo>(</mo><msub><mi>U</mi><mn>5</mn></msub><mo>−</mo><msub><mi>U</mi><mn>2</mn></msub><mo>)</mo>
+          <mo>+</mo><mo>(</mo><msub><mi>U</mi><mn>6</mn></msub><mo>−</mo><msub><mi>U</mi><mn>3</mn></msub><mo>)</mo><mo>]</mo>
+        </math>
+        （V）
+      </p>
+    </div>
+    <div>
+      <p><strong>（3）用 <i>V<sub>g</sub></i> 的测量值与 <i>V<sub>G理</sub></i> = 11.55 V 进行比较，计算出相对误差 <i>E<sub>r</sub></i>：</strong></p>
+      <p class="sheet-equation">
+        <math>
+          <msub><mi>E</mi><mi>r</mi></msub>
+          <mo>=</mo>
+          <mfrac><mrow><mo>|</mo><msub><mi>V</mi><mi>g</mi></msub><mo>−</mo><msub><mi>V</mi><mtext>G理</mtext></msub><mo>|</mo></mrow><msub><mi>V</mi><mtext>G理</mtext></msub></mfrac>
+          <mo>×</mo><mn>100</mn><mo>%</mo>
+        </math>
+        　　结果表示：<i>V<sub>g</sub></i> = ______ V，<i>E<sub>r</sub></i> = ______ %
+      </p>
+    </div>
+  </section>
+</template>
+
+<footer>大学物理实验 · 近代物理实验室</footer>
+
+<dialog id="login">
+  <form>
+    <h2>进入弗兰克-赫兹实验室</h2>
+    <label>姓名<input name="student" required maxlength="50"></label>
+    <label>学号<input name="number" required maxlength="50"></label>
+    <label>课堂密码<input name="password" type="password" required></label>
+    <p role="status"></p>
+    <button>进入实验</button>
+    <button type="button" id="cancelLogin">返回书架</button>
+  </form>
+</dialog>
+
+<script src="course-config.js?v=20270101-lab9"></script>
+<script src="lab9-data.js?v=20270101-lab9"></script>
+<script src="lab9-validation.js?v=20270101-lab9"></script>
+<script src="lab9-sim.js?v=20270101-lab9"></script>
+<script src="lab9-measurement.js?v=20270101-lab9"></script>
+<script src="lab9-app.js?v=20270101-lab9"></script>
+</body>
+</html>
