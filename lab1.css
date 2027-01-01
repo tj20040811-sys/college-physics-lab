@@ -1,0 +1,194 @@
+/* 实验一 · 长度的测量 专用补充样式（复用 classroom.css 与 workbook.css） */
+.precision-demo{
+  display:grid;
+  gap:10px;
+  margin:14px 0;
+  padding:14px;
+  border-radius:10px;
+  background:#10272d;
+  border:1px solid #2e5156;
+}
+.precision-row{
+  display:grid;
+  grid-template-columns:84px 1fr auto;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  color:#dcebe3;
+}
+.precision-bar{
+  height:14px;
+  border-radius:999px;
+  background:#1c3d42;
+  overflow:hidden;
+  position:relative;
+}
+.precision-fill{
+  height:100%;
+  border-radius:999px;
+  animation:precision-pulse 4.8s ease-in-out infinite;
+  transform-origin:left center;
+}
+.precision-fill.ruler{width:100%;background:linear-gradient(90deg,#e99c4a,#f2c86b)}
+.precision-fill.caliper{width:42%;background:linear-gradient(90deg,#5fb58d,#9ce3a5);animation-delay:.35s}
+.precision-fill.micro{width:16%;background:linear-gradient(90deg,#6eb8f5,#b2e5ff);animation-delay:.7s}
+.precision-row strong{color:#ffdc8c;font-variant-numeric:tabular-nums;font-size:12.5px}
+.spectrum.paused .precision-fill{animation-play-state:paused}
+@keyframes precision-pulse{
+  0%,100%{opacity:.85;filter:brightness(1)}
+  50%{opacity:1;filter:brightness(1.16)}
+}
+@media(prefers-reduced-motion:reduce){.precision-fill{animation:none}}
+
+.zero-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 18px;
+  padding:10px 14px;
+  margin:10px 0 12px;
+  background:#f4f7f1;
+  border:1px solid #d4ded3;
+  border-radius:10px;
+  font-size:14px;
+  color:#203a32;
+}
+.zero-row label{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin:0;
+}
+.zero-row input{
+  width:5.8rem!important;
+  display:inline-block!important;
+  margin:0!important;
+  font-variant-numeric:tabular-nums;
+  padding:4px 6px!important;
+}
+.zero-row output{
+  font-weight:700;
+  color:#195443;
+  font-variant-numeric:tabular-nums;
+}
+
+.lab1-table th,.lab1-table td{
+  text-align:center;
+  padding:6px 5px;
+}
+.lab1-table th:first-child,.lab1-table td:first-child{
+  text-align:left;
+  font-weight:600;
+  min-width:118px;
+  color:#24453a;
+}
+.lab1-table td.computed{
+  font-variant-numeric:tabular-nums;
+  color:#1b4d3e;
+  font-weight:600;
+}
+.lab1-table tr.corrected-row td{
+  background:#f6faf3;
+}
+#measure .lab1-table input{
+  width:4.7rem;
+  font-variant-numeric:tabular-nums;
+  padding:4px 5px;
+  text-align:center;
+}
+.check-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:10px 18px;
+  margin:12px 0;
+}
+.check-grid label{
+  display:block!important;
+  margin:0!important;
+  font-size:14px;
+}
+.check-grid input{
+  width:100%!important;
+  max-width:260px!important;
+}
+.rule-box{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+  margin:14px 0;
+}
+.rule-card{
+  background:#f4f7f1;
+  border:1px solid #d4ded3;
+  border-radius:10px;
+  padding:14px 16px;
+}
+.rule-card h4{margin:0 0 6px;color:#1b4d3e;font-size:15px}
+.rule-card p{margin:.35em 0;font-size:14px}
+.rule-card code{
+  background:#e6ede2;
+  padding:1px 5px;
+  border-radius:4px;
+  font-size:13px;
+}
+
+.coming-soon{
+  text-align:center;
+  padding:clamp(32px,5vw,60px) 24px;
+}
+.coming-soon .badge{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:999px;
+  background:#ebe8d9;
+  color:#5b5336;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.coming-soon h2{margin:8px 0 12px}
+.coming-soon p{max-width:560px;margin:8px auto}
+
+#journey button.muted-step{
+  color:#607069;
+  background:#eceee8;
+  border-style:dashed;
+}
+#journey button.muted-step[aria-current=step]{
+  color:white;
+  background:#46625b;
+  border-style:solid;
+}
+
+.raw-sheet .raw-zero{
+  font-size:9pt;
+  margin:2mm 0 1.5mm;
+}
+.raw-sheet .lab1-table th:first-child,.raw-sheet .lab1-table td:first-child{
+  min-width:28mm;
+  font-size:8pt;
+}
+.lab1-stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:14px;
+  margin:10px 0;
+}
+.lab1-stat-card{
+  background:#f4f7f1;
+  border:1px solid #d4ded3;
+  border-radius:10px;
+  padding:12px 16px;
+}
+.lab1-stat-card h4{margin:0 0 6px;color:#1b4d3e}
+.lab1-stat-card p{margin:.3em 0;font-size:14px;font-variant-numeric:tabular-nums}
+
+@media(max-width:650px){
+  .precision-row{grid-template-columns:72px 1fr;gap:6px}
+  .precision-row strong{grid-column:2}
+  #measure .lab1-table input{width:4.2rem}
+}
+@media print{
+  .raw-sheet .lab1-table th,.raw-sheet .lab1-table td{height:7.5mm;font-size:8pt;padding:1mm}
+  .raw-sheet .handwriting-space{height:28mm}
+}

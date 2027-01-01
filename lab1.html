@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23194d40'/%3E%3Cpath d='M6 20h20M9 14v6M13 16v4M17 14v6M21 16v4M25 14v6' stroke='%23c6f894' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>长度的测量 · 大学物理实验一</title>
+<meta name="description" content="大学物理实验一：掌握游标卡尺和螺旋测微器的原理、分度值、读数方法与零点修正，填写表 1-1 与表 1-2，计算紫铜环和小钢球的体积及不确定度。">
+<link rel="stylesheet" href="classroom.css?v=20261217-lab8">
+<link rel="stylesheet" href="workbook.css?v=20261231-catalog">
+<link rel="stylesheet" href="lab1.css?v=20261231-lab1">
+</head>
+<body>
+<header>
+  <a class="brand" href="lab1.html#step-1"><b>◎</b> 大学物理实验 · 实验一</a>
+  <nav>
+    <a href="index.html#shelf">实验书架</a>
+    <a href="#teacher">教师批改</a>
+    <button id="logout" hidden>退出课堂</button>
+  </nav>
+</header>
+<nav id="journey" aria-label="实验环节" hidden></nav>
+<main>
+  <div class="mast">
+    <div>
+      <small>大学物理实验　/　实验一</small>
+      <h1>长度的测量</h1>
+    </div>
+    <div>
+      <span id="who"></span>
+      <p id="saveStatus" role="status" aria-live="polite">学习内容自动保存在本浏览器，同一学号登录可继续。</p>
+      <div id="draftTools">
+        <button type="button" id="backupDraft">备份草稿</button>
+        <button type="button" id="restoreDraft">恢复草稿</button>
+        <input type="file" id="draftFile" accept=".json,application/json" hidden>
+        <div id="draftStatus" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="learn">
+    <div id="entryForm"></div>
+
+    <div class="prep-unit" data-panel="0">
+      <div class="goal-sheet">
+        <div>
+          <small>大学物理实验报告 · 预习</small>
+          <h2>实验目的</h2>
+          <ol>
+            <li><b>巩固不确定度及有效位数的概念。</b>理解 A 类与 B 类不确定度分量、合成不确定度、传递公式及修约规则。</li>
+            <li><b>掌握分度值和读数方法。</b>区分游标卡尺（不估读）与螺旋测微器（估读到最小分度的 1/10）的读数规范与零点修正。</li>
+            <li><b>掌握游标卡尺和螺旋测微器的原理，了解其结构，并学会正确使用。</b>完成紫铜环（表 1-1）与小钢球（表 1-2）的等精度重复测量及体积计算。</li>
+          </ol>
+        </div>
+        <figure class="spectrum">
+          <figcaption>不同量具的测量精度与有效位数对比</figcaption>
+          <div class="precision-demo" aria-label="钢尺、游标卡尺与螺旋测微器仪器误差对比">
+            <div class="precision-row">
+              <span>钢尺</span>
+              <div class="precision-bar"><div class="precision-fill ruler"></div></div>
+              <strong>Δ仪 = 0.3 mm</strong>
+            </div>
+            <div class="precision-row">
+              <span>50 分度卡尺</span>
+              <div class="precision-bar"><div class="precision-fill caliper"></div></div>
+              <strong>Δ仪 = 0.02 mm</strong>
+            </div>
+            <div class="precision-row">
+              <span>螺旋测微器</span>
+              <div class="precision-bar"><div class="precision-fill micro"></div></div>
+              <strong>Δ仪 = 0.004 mm</strong>
+            </div>
+          </div>
+          <p>测量同一物体厚度（约 6.3 mm）：钢尺 2 位有效数字（6.3 mm），50 分度游标卡尺 3 位（6.36 mm），螺旋测微器 4 位（6.347 mm）。</p>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="1" hidden>
+      <small>实验准备</small>
+      <h2>实验仪器</h2>
+      <dl class="instruments">
+        <dt>游标卡尺（50 分度，Δ仪 = 0.02 mm = 0.002 cm）</dt>
+        <dd>由主尺 D、游标 E、外量爪 A 和 B（测长度/外径）、内量爪 A' 和 B'（测内径）及深度尺 F（测深度）组成，配有紧固螺钉。读数时不估读。</dd>
+        <dt>游标卡尺实物读数参考（6.96 mm）</dt>
+        <dd>观察游标零线左侧主尺读数为 6 mm，右侧游标第 48 条刻线（刻度 9 后的第 3 小格）与主尺对齐，48 × 0.02 = 0.96 mm，总读数 6.96 mm。常见卡尺规格有 50 分度（0.02 mm）、20 分度（0.05 mm）、10 分度（0.1 mm）。</dd>
+        <dt>螺旋测微器 / 千分尺（Δ仪 = 0.004 mm）</dt>
+        <dd>由测砧 A、固定套筒 B（含 1 mm 与 0.5 mm 刻度）、尺架 C、旋钮 D、微调棘轮旋钮 D'、可动微分筒 E、测微螺杆 F 和止动旋钮 G 组成。最小分度 0.01 mm，可估读至 0.001 mm。</dd>
+        <dt>待测紫铜环和小钢球（含零点检查参考）</dt>
+        <dd>待测紫铜圆环用游标卡尺测内径 D₁、外径 D₂ 和高度 H（单位 cm）；待测小钢球用螺旋测微器测直径 d（单位 mm）。测量前均须合拢量具记录零点读数 d₀。</dd>
+      </dl>
+      <div class="apparatus-gallery" aria-label="实验仪器结构与读数示例图">
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab1/caliper-structure.png" target="_blank" rel="noopener" title="查看游标卡尺结构原图">
+            <img src="instruments/lab1/caliper-structure.png" loading="lazy" alt="游标卡尺结构示意图，标注内侧量爪、外侧量爪、紧固螺钉与深度尺。">
+          </a>
+          <figcaption><strong>游标卡尺结构图</strong><p>外量爪测紫铜环外径与高度，内量爪测内径；移动游标前先拧松紧固螺钉，夹持时松紧适当以保护刀口。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab1/caliper-real.jpg" target="_blank" rel="noopener" title="查看游标卡尺实物读数原图">
+            <img src="instruments/lab1/caliper-real.jpg" loading="lazy" alt="50 分度游标卡尺实物读数照片，显示 6.96 mm。">
+          </a>
+          <figcaption><strong>游标卡尺实物读数（6.96 mm）</strong><p>读数 = 主尺读数 + 游尺读数，无需估读。测量前先检查主副尺零刻度线是否对齐。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab1/micrometer-structure.jpg" target="_blank" rel="noopener" title="查看螺旋测微器结构原图">
+            <img src="instruments/lab1/micrometer-structure.jpg" loading="lazy" alt="螺旋测微器结构标注图，示出测砧、测微螺杆、固定刻度、可动刻度、旋钮与微调棘轮。">
+          </a>
+          <figcaption><strong>螺旋测微器结构图</strong><p>靠近待测物时改用右侧微调棘轮旋柄 D'，听到“咔咔”两声后再读数，避免用力过猛。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab1/micrometer-zero.jpg" target="_blank" rel="noopener" title="查看螺旋测微器正负零点示意图">
+            <img src="instruments/lab1/micrometer-zero.jpg" loading="lazy" alt="螺旋测微器负零点 -0.020 mm 与正零点 +0.023 mm 读数对比示意图。">
+          </a>
+          <figcaption><strong>螺旋测微器正负零点读数</strong><p>负零点（0 线在准线上方）与正零点（0 线在准线下方）均按「测量值 = 读数 − d₀」修正。</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="2" hidden>
+      <small>实验原理 · 一</small>
+      <h2>游标卡尺与螺旋测微器的测量原理</h2>
+      <p>对照分度公式与刻线示意图，掌握两类精密长度量具的读数规则与零点修正方法。</p>
+      <div class="figgrid">
+        <figure>
+          <svg viewBox="0 0 440 215" role="img" aria-label="50 分度游标卡尺 21.44 mm 读数方法示意图">
+            <rect x="20" y="34" width="400" height="44" rx="4" fill="#e5e2d3" stroke="#7da398"/>
+            <rect x="132" y="78" width="276" height="48" rx="3" fill="#d3d7c6" stroke="#7da398"/>
+            <line x1="20" y1="78" x2="420" y2="78" stroke="#314a42" stroke-width="1.5"/>
+            <g stroke="#1f322c" stroke-width="1.2">
+              <line x1="36" y1="54" x2="36" y2="78"/><line x1="60" y1="62" x2="60" y2="78"/><line x1="84" y1="54" x2="84" y2="78"/><line x1="108" y1="62" x2="108" y2="78"/>
+              <line x1="132" y1="50" x2="132" y2="78" stroke="#c83e37" stroke-width="2.4"/>
+              <line x1="156" y1="64" x2="156" y2="78"/><line x1="180" y1="58" x2="180" y2="78"/><line x1="228" y1="58" x2="228" y2="78"/>
+              <line x1="274" y1="48" x2="274" y2="78" stroke="#f0786c" stroke-width="2.4"/>
+              <line x1="322" y1="58" x2="322" y2="78"/><line x1="370" y1="54" x2="370" y2="78"/>
+              <line x1="142" y1="78" x2="142" y2="104" stroke="#18624b" stroke-width="2.2"/>
+              <line x1="172" y1="78" x2="172" y2="96"/><line x1="202" y1="78" x2="202" y2="96"/><line x1="232" y1="78" x2="232" y2="96"/>
+              <line x1="274" y1="78" x2="274" y2="108" stroke="#f0786c" stroke-width="2.4"/>
+              <line x1="318" y1="78" x2="318" y2="96"/><line x1="362" y1="78" x2="362" y2="96"/>
+            </g>
+            <g fill="#223630" font-size="11.5" text-anchor="middle">
+              <text x="84" y="48">1</text><text x="132" y="46" fill="#c83e37">21mm</text><text x="274" y="44" fill="#c83e37">对齐</text><text x="370" y="48">5</text>
+              <text x="142" y="118" fill="#18624b">0</text><text x="202" y="118">2</text><text x="274" y="120" fill="#c83e37">22格</text><text x="362" y="118">8</text>
+            </g>
+            <g fill="#eaf4ed" font-size="13">
+              <text x="24" y="152">分度值 = 主尺最小分度 / 游标格数 = 1 / 50 = 0.02 mm</text>
+              <text x="24" y="176" fill="#ffdc8c">读数示例：L = 21 + 22 × 0.02 = 21.44 mm</text>
+              <text x="24" y="198" fill="#bfd7cc">仪器误差 Δ仪 = 0.02 mm = 0.002 cm（不估读）</text>
+            </g>
+          </svg>
+          <figcaption>图 1　50 分度游标卡尺分度原理与读数示意</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 440 215" role="img" aria-label="螺旋测微器 5.737 mm 读数方法示意图">
+            <rect x="28" y="42" width="194" height="72" rx="3" fill="#e5e3d6" stroke="#7da398"/>
+            <line x1="34" y1="78" x2="222" y2="78" stroke="#1e2f2a" stroke-width="2"/>
+            <g stroke="#1e2f2a" stroke-width="1.4">
+              <line x1="56" y1="54" x2="56" y2="78"/><line x1="80" y1="62" x2="80" y2="78"/><line x1="104" y1="62" x2="104" y2="78"/><line x1="128" y1="62" x2="128" y2="78"/><line x1="152" y1="62" x2="152" y2="78"/><line x1="176" y1="54" x2="176" y2="78"/>
+              <line x1="68" y1="78" x2="68" y2="94"/><line x1="92" y1="78" x2="92" y2="94"/><line x1="116" y1="78" x2="116" y2="94"/><line x1="140" y1="78" x2="140" y2="94"/><line x1="164" y1="78" x2="164" y2="94"/><line x1="188" y1="78" x2="188" y2="96" stroke="#c83e37" stroke-width="2.2"/>
+            </g>
+            <g fill="#1d2f29" font-size="11.5" text-anchor="middle">
+              <text x="56" y="50">0</text><text x="176" y="50">5</text><text x="188" y="108" fill="#c83e37">5.5</text>
+            </g>
+            <path d="M222 40 L244 26 L360 26 L360 130 L244 130 L222 116 Z" fill="#eceee6" stroke="#7da398"/>
+            <g stroke="#223630" stroke-width="1.3">
+              <line x1="224" y1="48" x2="250" y2="48"/><line x1="224" y1="60" x2="240" y2="60"/><line x1="224" y1="72" x2="240" y2="72"/><line x1="224" y1="84" x2="240" y2="84"/><line x1="224" y1="96" x2="240" y2="96"/><line x1="224" y1="108" x2="250" y2="108"/>
+            </g>
+            <line x1="210" y1="78" x2="250" y2="78" stroke="#c83e37" stroke-width="2.2"/>
+            <g fill="#223630" font-size="12">
+              <text x="258" y="52">25</text><text x="258" y="82" fill="#c83e37">23.7</text><text x="258" y="112">20</text>
+            </g>
+            <g fill="#eaf4ed" font-size="13">
+              <text x="24" y="152">分度值 = 螺距 / 微分筒格数 = 0.5 / 50 = 0.01 mm</text>
+              <text x="24" y="176" fill="#ffdc8c">读数示例：5.5 + 0.237 = 5.737 mm（估读到 0.001 mm）</text>
+              <text x="24" y="198" fill="#bfd7cc">仪器误差 Δ仪 = 0.004 mm　|　测量值 = 读数 − d₀</text>
+            </g>
+          </svg>
+          <figcaption>图 2　螺旋测微器分度原理与估读方法示意</figcaption>
+        </figure>
+      </div>
+      <h3>1. 游标卡尺的测量原理与读数方法</h3>
+      <p>主尺上的最小分度为 1 mm，50 分度游标总长等于主尺上的 49 mm，故游标每格为 0.98 mm，分度值为：</p>
+      <p class="equ">i = 主尺最小分度 / 游标总格数 = 1 mm / 50 = 0.02 mm　<span>一般取 Δ仪 = 0.02 mm = 0.002 cm</span></p>
+      <ol class="mathsteps">
+        <li><b>读整数：</b>看游标零线左边主尺上第一条分度线的数值，即为毫米整数部分。</li>
+        <li><b>读小数：</b>看游标零线右边第几条分度线与主尺分度线对齐，乘以 0.02 mm 即为小数部分（不估读）。</li>
+        <li><b>相加并修正零点：</b>测得长度 = 主尺读数 + 游标对齐格数 × 0.02 mm − 零点读数 d₀。</li>
+      </ol>
+      <h3>2. 螺旋测微器的测量原理与读数方法</h3>
+      <p>内部精密螺旋螺距为 0.5 mm，微分筒每转一周前进或后退 0.5 mm；微分筒圆周上有 50 个等分格，故最小分度值为：</p>
+      <p class="equ">i = 螺距 / 微分筒格数 = 0.5 mm / 50 = 0.01 mm　<span>可估读至 0.001 mm，Δ仪 = 0.004 mm</span></p>
+      <ol class="mathsteps">
+        <li><b>读固定套筒：</b>观察微分筒前沿所在位置，每格 0.5 mm，注意区分半毫米刻线是否已经露出。</li>
+        <li><b>读微分筒（含估读）：</b>以固定套筒水平刻线为读数准线，读出 0.5 mm 以下数值，估读到最小分度的 1/10（0.001 mm）。</li>
+        <li><b>零点修正：</b>实际测量值 = 读数 d' − 零点读数 d₀（若 d₀ 为负值，减去负值相当于加上 |d₀|）。</li>
+      </ol>
+    </div>
+
+    <div class="card prep-unit" data-panel="3" hidden>
+      <small>实验原理 · 二</small>
+      <h2>直接/间接测量量不确定度与有效数字修约</h2>
+      <p>按实验报告第 4–6 页与课堂统一规定，完成紫铜环和小钢球的合成不确定度与间接体积不确定度传递推导。</p>
+      <h3>① 紫铜环直接测量量与体积不确定度传递</h3>
+      <ol class="mathsteps">
+        <li>各直接测量量（内径 D₁、外径 D₂、高度 H，均测 N = 6 次，单位 cm）合成不确定度：Δ<sub>x</sub> = √(Δ<sub>A</sub>² + Δ<sub>B</sub>²) ≈ √(S<sub>x</sub>² + Δ<sub>仪</sub>²)，其中 S<sub>x</sub> = √[ ∑(xᵢ − x̄)² / (6 − 1) ]，Δ<sub>仪</sub> = 0.002 cm。</li>
+        <li>紫铜环体积公式：V̄ = (π / 4)(D̄₂² − D̄₁²) H̄（单位 cm³）。</li>
+        <li>对体积取自然对数再求全微分：ln V = ln(π/4) + ln(D₂² − D₁²) + ln H ⇒ dV/V = (2D₂ dD₂ − 2D₁ dD₁)/(D₂² − D₁²) + dH/H。按方和根合成相对不确定度：</li>
+      </ol>
+      <p class="equ">Δ<sub>V</sub>/V = √[ (2D₂Δ<sub>D₂</sub>/(D₂²−D₁²))² + (2D₁Δ<sub>D₁</sub>/(D₂²−D₁²))² + (Δ<sub>H</sub>/H)² ]　<span>Δ<sub>V</sub> = V̄ · (Δ<sub>V</sub>/V)</span></p>
+
+      <h3>② 小钢球直接测量量与体积不确定度传递</h3>
+      <ol class="mathsteps">
+        <li>直径 d（测 N = 6 次，单位 mm）合成不确定度：Δ<sub>d</sub> = √(S<sub>d</sub>² + Δ<sub>仪</sub>²)，其中 Δ<sub>仪</sub> = 0.004 mm。</li>
+        <li>小钢球体积公式：V̄ = (π / 6) d̄³（单位 mm³）。</li>
+        <li>取对数求微分得 dV/V = 3 dd/d，故相对不确定度传递公式与绝对不确定度为：</li>
+      </ol>
+      <p class="equ">Δ<sub>V</sub>/V = 3 Δ<sub>d</sub>/d　<span>Δ<sub>V</sub> = V̄ · (Δ<sub>V</sub>/V) = (π/2) d̄² Δ<sub>d</sub></span></p>
+
+      <h3>③ 有效数字与修约统一规定</h3>
+      <div class="rule-box">
+        <div class="rule-card">
+          <h4>测量值：四舍六入五凑偶</h4>
+          <p><code>2.435 → 2.44</code>　<code>17.405 → 17.40</code></p>
+          <p><code>0.37451 → 0.375</code>　<code>0.3745 → 0.374</code></p>
+        </div>
+        <div class="rule-card">
+          <h4>不确定度：只进不舍，隔零不进</h4>
+          <p>首位为 1、2、3 取 <b>2 位</b>有效数字；首位为 4–9 取 <b>1 位</b>有效数字。</p>
+          <p><code>0.42 → 0.5</code>　<code>0.402 → 0.4</code>　<code>0.322 → 0.33</code>　<code>0.3002 → 0.30</code></p>
+        </div>
+      </div>
+      <details>
+        <summary>对照 PPT 算例检查数量级与修约结果</summary>
+        <p><strong>例 1（小钢球，PPT 第 49–50 页）：</strong>d₀ = 0.008 mm，6 次读数 2.000, 2.003, 2.001, 2.008, 2.001, 2.005 mm ⇒ d̄ = 1.995 mm，S<sub>d</sub> = 0.00303 mm，Δ<sub>d</sub> = 0.00502 → 0.005 mm；V̄ = 4.1575 mm³（PPT 取 π ≈ 3.14 写为 4.155 mm³），Δ<sub>V</sub> = 0.0314 → 0.032 mm³，结果 <b>V = (4.158 ± 0.032) mm³</b>。</p>
+        <p><strong>例 2（金属环，PPT 第 51 页）：</strong>D₁ = (2.880 ± 0.004) cm，D₂ = (3.600 ± 0.004) cm，H = (2.575 ± 0.004) cm ⇒ V̄ = 9.4357 ≈ 9.436 cm³，Δ<sub>V</sub>/V = 0.81%，Δ<sub>V</sub> = 0.076 → 0.08 cm³，结果 <b>V = (9.44 ± 0.08) cm³</b>。</p>
+      </details>
+    </div>
+
+    <div data-panel="4" hidden>
+      <div class="layout">
+        <article>
+          <div class="stage">
+            <div class="scenehead">
+              <small>精密量具演示台</small>
+              <span id="number"></span>
+            </div>
+            <h2 id="title"></h2>
+            <canvas id="scene" width="880" height="330" aria-label="游标卡尺读数、螺旋测微器读数或正负零点误差教学动画"></canvas>
+            <p id="caption"></p>
+            <div class="controls">
+              <button id="play">播放演示</button>
+              <button id="back">上一步</button>
+              <button id="next">下一步</button>
+              <label>进度 <input type="range" id="timeline" min="0" max="100" value="0"></label>
+            </div>
+          </div>
+          <div class="card">
+            <small>动手验证</small>
+            <h3 id="question"></h3>
+            <div id="answers"></div>
+            <p id="feedback" role="status"></p>
+          </div>
+        </article>
+        <aside>
+          <div class="card menu">
+            <small>本次预习</small>
+            <h2>演示目录</h2>
+            <div id="lessons"></div>
+          </div>
+          <div class="card">
+            <small>教材导读</small>
+            <h3 id="pageName"></h3>
+            <p id="guide"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <details class="card" id="materials">
+      <summary>补充教学图</summary>
+      <label>添加补充教学图 <input type="file" id="material" accept="image/jpeg,image/png,image/webp"></label>
+      <img id="materialView" hidden alt="补充教学图">
+      <label>图片导读或观察任务<textarea id="materialText" placeholder="请学生在这张图上找到什么？"></textarea></label>
+      <button id="exportLesson">导出图文教学包</button>
+      <label>打开教师分享的图文教学包<input id="importLesson" type="file" accept=".json"></label>
+      <p id="packStatus" role="status"></p>
+    </details>
+  </section>
+
+  <section id="measure" hidden>
+    <section id="record">
+      <h2>数据记录（表 1-1 与表 1-2）</h2>
+      <label>数据来源 <select id="mode"><option value="real">课堂实测</option><option value="demo">模拟练习（PPT 算例）</option></select></label>
+      <label>实验日期 <input id="labDate" type="date"></label>
+      <label>专业 <input id="major"></label>
+      <label>仪器组号 <input id="instrument"></label>
+      <div id="readingHint" role="status"></div>
+
+      <h3>表 1-1　紫铜环测量实验记录表（单位：cm）</h3>
+      <div class="zero-row">
+        <label>零点值 d₀ = <input id="ringZeroMm" type="number" step="0.02" min="-2" max="2" value="0.00"> mm</label>
+        <span>= <output id="ringZeroCm">0.000</output> cm</span>
+        <span>； Δ仪 = 0.02 mm = 0.002 cm</span>
+      </div>
+      <div class="scroll">
+        <table id="ringTable" class="lab1-table">
+          <thead>
+            <tr>
+              <th>测量量</th>
+              <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th>
+              <th>平均值</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><small>注：测量工具为游标卡尺，请将毫米读数换算为 cm 后填入表 1-1。</small></p>
+
+      <h3>表 1-2　小钢球测量实验记录表（单位：mm）</h3>
+      <div class="zero-row">
+        <label>零点值 d₀ = <input id="ballZeroMm" type="number" step="0.001" min="-1" max="1" value="0.000"> mm</label>
+        <span>； Δ仪 = 0.004 mm</span>
+      </div>
+      <div class="scroll">
+        <table id="ballTable" class="lab1-table">
+          <thead>
+            <tr>
+              <th>测量量</th>
+              <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th>
+              <th>d̄</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><small>注：测量工具为螺旋测微器（估读至 0.001 mm）；模拟练习和课堂实测数据分别保存在当前浏览器中。</small></p>
+    </section>
+
+    <section>
+      <details>
+        <summary>数据处理与核对（查看参考答案前完成）</summary>
+        <p>请根据表 1-1 和表 1-2 数据手工计算紫铜环与小钢球的体积及不确定度，填入下面 4 个核对框进行检验（中间过程多保留一位有效数字）。</p>
+        <label for="procedurePlan">测量方案与注意事项：简述游标卡尺与螺旋测微器测零点、夹紧与读数时的注意事项。</label>
+        <textarea id="procedurePlan"></textarea>
+        <label for="work">写出紫铜环与小钢球直接量平均值、合成不确定度、体积及其不确定度的完整代入计算过程：</label>
+        <textarea id="work"></textarea>
+        <div class="check-grid">
+          <label>紫铜环体积 V̄ / cm³ <input id="ringVolInput" type="number" step="any" placeholder="9.436"></label>
+          <label>紫铜环不确定度 ΔV / cm³ <input id="ringUncInput" type="number" step="any" placeholder="0.07"></label>
+          <label>小钢球体积 V̄ / mm³ <input id="ballVolInput" type="number" step="any" placeholder="4.158"></label>
+          <label>小钢球不确定度 ΔV / mm³ <input id="ballUncInput" type="number" step="any" placeholder="0.032"></label>
+        </div>
+        <button id="check">核对计算结果</button>
+        <output id="mathFeedback" aria-live="polite"></output>
+        <details>
+          <summary>需要计算提示</summary>
+          紫铜环：V̄ = π/4 (D̄₂² − D̄₁²) H̄（cm³），ΔV = V̄ · √[(2D₂ΔD₂/(D₂²−D₁²))² + (2D₁ΔD₁/(D₂²−D₁²))² + (ΔH/H)²]。<br>
+          小钢球：V̄ = π/6 d̄³（mm³），ΔV/V = 3Δd/d，ΔV = V̄ · (3Δd/d)。
+        </details>
+      </details>
+    </section>
+
+    <section>
+      <details>
+        <summary>测量偏差分布图与不确定度自动计算</summary>
+        <p>展示 6 次等精度测量相对平均值的离散分布（阴影表示 ±Δ 合成不确定度区间）。</p>
+        <div id="plot">填写表 1-1 或表 1-2 后显示偏差分布图。</div>
+        <h3>紫铜环与小钢球计算结果汇总</h3>
+        <div id="stats"></div>
+      </details>
+    </section>
+
+    <section>
+      <h2>实验现象观察与误差分析</h2>
+      <label for="note">记录你在测量中遇到的零点偏移情况、不同方位重复测量的离散程度及主要误差来源。</label>
+      <textarea id="note"></textarea>
+    </section>
+  </section>
+
+  <section id="extension" hidden aria-labelledby="extensionTitle">
+    <div class="card coming-soon">
+      <span class="badge">暂未开放</span>
+      <h2 id="extensionTitle">扩展模块 · 未开放</h2>
+      <p>实验一「长度的测量」的扩展演示与拓展讨论内容正在准备中，目前暂未开放。</p>
+      <p>你可以直接点击下方「下一环节 →」前往第 8 环节预览、打印或导出实验报告（不影响报告解锁）。</p>
+    </div>
+  </section>
+
+  <section id="report" hidden>
+    <div class="layout">
+      <article class="card">
+        <h2>导出实验报告</h2>
+        <fieldset id="thinking">
+          <legend>教材思考题</legend>
+        </fieldset>
+        <label>分析与讨论<textarea id="analysis" placeholder="可以从实验结果、实验背景、实验原理、实验仪器、实验方法、实验应用等方面进行分析与拓展讨论。"></textarea></label>
+        <label>上传读数示意图或推导草稿<input type="file" id="figure" accept="image/jpeg,image/png,image/webp"></label>
+        <img id="figureView" hidden alt="学生上传的作品">
+        <button id="submit">生成作业文件</button>
+        <p id="submitStatus" role="status"></p>
+      </article>
+      <aside class="card">
+        <small>作业交接</small>
+        <h3>查看批注与订正</h3>
+        <p>草稿保存在当前浏览器。把生成的作业文件交给老师；收到批改文件后在此打开。需要订正时修改报告，再提交新版。</p>
+        <input id="receive" type="file" accept=".json">
+        <p id="returned" role="status"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="teacher" hidden>
+    <div class="card">
+      <small>教师工作台</small>
+      <h2>批改一份实验报告</h2>
+      <p>打开学生交来的长度测量作业文件，查看预习作答、表 1-1 与表 1-2 原始读数、体积与不确定度计算及思考题。批改文件可发回学生。</p>
+      <input id="incoming" type="file" accept=".json">
+      <p id="teacherMessage" role="status"></p>
+      <div id="grading" hidden>
+        <h3 id="studentName"></h3>
+        <div id="evidence"></div>
+        <label>批注位置
+          <select id="target">
+            <option>预习作答</option>
+            <option>表 1-1 与表 1-2 原始读数</option>
+            <option>读数方法示意图</option>
+            <option>数据处理与不确定度</option>
+            <option>教材思考题</option>
+            <option>分析与讨论</option>
+          </select>
+        </label>
+        <label>给学生的批注<textarea id="comment"></textarea></label>
+        <label>成绩（0–100）<input id="score" type="number" min="0" max="100"></label>
+        <label>处理结果
+          <select id="decision">
+            <option>退回订正</option>
+            <option>通过</option>
+          </select>
+        </label>
+        <button id="grade">导出批改文件</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="card" id="advance" hidden>
+    <button id="continue">下一环节 →</button>
+  </div>
+</main>
+
+<div id="pasteNotice" role="status" hidden></div>
+
+<template id="processingTemplate">
+  <section class="processing-sheet" aria-label="数据处理模板">
+    <p><strong>2. 数据处理（需写清数据处理过程；注意测量结果及其不确定度的有效位数）</strong></p>
+    <div>
+      <p><strong>（1）紫铜环测量数据处理：</strong></p>
+      <p>① 计算各直接测量量的平均值和不确定度（Δ<sub>仪</sub> = 0.002 cm）：</p>
+      <p class="sheet-equation">
+        <math><mover><msub><mi>D</mi><mn>1</mn></msub><mo>¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>6</mn></munderover><msub><mi>D</mi><mrow><mn>1</mn><mi>i</mi></mrow></msub></math>；　
+        <math><mover><msub><mi>D</mi><mn>2</mn></msub><mo>¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>6</mn></munderover><msub><mi>D</mi><mrow><mn>2</mn><mi>i</mi></mrow></msub></math>；　
+        <math><mover><mi>H</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>6</mn></munderover><msub><mi>H</mi><mi>i</mi></msub></math>
+      </p>
+      <p class="sheet-equation">
+        <math><msub><mi>Δ</mi><mi>x</mi></msub><mo>=</mo><msqrt><msubsup><mi>S</mi><mi>x</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>Δ</mi><mtext>仪</mtext><mn>2</mn></msubsup></msqrt></math>，
+        <math><msub><mi>S</mi><mi>x</mi></msub><mo>=</mo><msqrt><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>6</mn></munderover><msup><mrow><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo>¯</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>6</mn><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt></math>
+      </p>
+      <p>② 计算间接测量量体积及其不确定度：</p>
+      <p class="sheet-equation">
+        <math><mover><mi>V</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>(</mo><msup><mover><msub><mi>D</mi><mn>2</mn></msub><mo>¯</mo></mover><mn>2</mn></msup><mo>−</mo><msup><mover><msub><mi>D</mi><mn>1</mn></msub><mo>¯</mo></mover><mn>2</mn></msup><mo>)</mo><mover><mi>H</mi><mo>¯</mo></mover></math>；　
+        <math><mfrac><msub><mi>Δ</mi><mi>V</mi></msub><mi>V</mi></mfrac><mo>=</mo><msqrt><msup><mrow><mo>(</mo><mfrac><mrow><mn>2</mn><msub><mi>D</mi><mn>2</mn></msub></mrow><mrow><msubsup><mi>D</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>D</mi><mn>1</mn><mn>2</mn></msubsup></mrow></mfrac><msub><mi>Δ</mi><msub><mi>D</mi><mn>2</mn></msub></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mfrac><mrow><mn>2</mn><msub><mi>D</mi><mn>1</mn></msub></mrow><mrow><msubsup><mi>D</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>D</mi><mn>1</mn><mn>2</mn></msubsup></mrow></mfrac><msub><mi>Δ</mi><msub><mi>D</mi><mn>1</mn></msub></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mfrac><msub><mi>Δ</mi><mi>H</mi></msub><mi>H</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup></msqrt></math>
+      </p>
+      <p>③ 写出紫铜环体积测量结果：V = V̄ ± Δ<sub>V</sub>（单位：cm³）。</p>
+    </div>
+    <div>
+      <p><strong>（2）小钢球测量数据处理：</strong></p>
+      <p>① 计算直接测量量的平均值及不确定度（Δ<sub>仪</sub> = 0.004 mm）：</p>
+      <p class="sheet-equation">
+        <math><mover><mi>d</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>6</mn></munderover><msub><mi>d</mi><mi>i</mi></msub></math>；　
+        <math><msub><mi>Δ</mi><mi>d</mi></msub><mo>=</mo><msqrt><msubsup><mi>S</mi><mi>d</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>Δ</mi><mtext>仪</mtext><mn>2</mn></msubsup></msqrt></math>
+      </p>
+      <p>② 计算间接测量量体积及其不确定度：</p>
+      <p class="sheet-equation">
+        <math><mover><mi>V</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mi>π</mi><mn>6</mn></mfrac><msup><mover><mi>d</mi><mo>¯</mo></mover><mn>3</mn></msup></math>；　
+        <math><mfrac><msub><mi>Δ</mi><mi>V</mi></msub><mi>V</mi></mfrac><mo>=</mo><mn>3</mn><mfrac><msub><mi>Δ</mi><mi>d</mi></msub><mi>d</mi></mfrac></math>；　
+        <math><msub><mi>Δ</mi><mi>V</mi></msub><mo>=</mo><mover><mi>V</mi><mo>¯</mo></mover><mo>·</mo><mfrac><msub><mi>Δ</mi><mi>V</mi></msub><mi>V</mi></mfrac></math>
+      </p>
+      <p>③ 写出小钢球体积测量结果：V = V̄ ± Δ<sub>V</sub>（单位：mm³）。</p>
+    </div>
+  </section>
+</template>
+
+<footer>大学物理实验 · 力学与基础测量实验室</footer>
+
+<dialog id="login">
+  <form>
+    <h2>进入长度测量实验室</h2>
+    <label>姓名<input name="student" required maxlength="50"></label>
+    <label>学号<input name="number" required maxlength="50"></label>
+    <label>课堂密码<input name="password" type="password" required></label>
+    <p role="status"></p>
+    <button>进入实验</button>
+    <button type="button" id="cancelLogin">返回书架</button>
+  </form>
+</dialog>
+
+<script src="course-config.js?v=20261231-lab1"></script>
+<script src="lab1-data.js?v=20261231-lab1"></script>
+<script src="lab1-validation.js?v=20261231-lab1"></script>
+<script src="lab1-sim.js?v=20261231-lab1"></script>
+<script src="lab1-measurement.js?v=20261231-lab1"></script>
+<script src="lab1-app.js?v=20261231-lab1"></script>
+</body>
+</html>

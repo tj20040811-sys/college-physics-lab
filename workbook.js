@@ -4,23 +4,24 @@ const el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text
 const action=(text,fn)=>{const button=el("button",text);button.onclick=fn;return button;};
 
 const catalogItems=[
-  ["实验一","长度的测量",1],
-  ["实验二","金属弹性模量的测量",11],
-  ["实验三","用扭摆法测定物体的转动惯量",19],
-  ["实验四","惠斯通电桥测中值电阻和开尔文电桥测低值电阻",27],
-  ["实验五","示波器的原理和使用",35],
-  ["实验六","非均匀磁场的测量",41],
-  ["实验七","分光计的调节和使用",47],
-  ["实验八","用牛顿环测透镜的曲率半径",55],
-  ["实验九","弗兰克-赫兹实验",63]
+  ["绪论","大学物理实验绪论",null,null],
+  ["实验一","长度的测量",1,"lab1.html#learn"],
+  ["实验二","金属弹性模量的测量",11,null],
+  ["实验三","用扭摆法测定物体的转动惯量",19,null],
+  ["实验四","惠斯通电桥测中值电阻和开尔文电桥测低值电阻",27,null],
+  ["实验五","示波器的原理和使用",35,null],
+  ["实验六","非均匀磁场的测量",41,null],
+  ["实验七","分光计的调节和使用",47,null],
+  ["实验八","用牛顿环测透镜的曲率半径",55,"#learn"],
+  ["实验九","弗兰克-赫兹实验",63,null]
 ];
-catalogItems.forEach(([num,title,page],i)=>{
+catalogItems.forEach(([num,title,page,href])=>{
   const li=el("li");
   li.append(el("span",num));
-  const open=i===7;
+  const open=Boolean(href);
   const item=el(open?"a":"span",open?title+" →":title+" · 未开放");
-  if(open)item.href="#learn";
-  item.title="教材第 "+page+" 页";
+  if(open)item.href=href;
+  item.title=page?"教材第 "+page+" 页":"绪论 · 暂未开放";
   li.append(item);
   by("catalog").append(li);
 });
