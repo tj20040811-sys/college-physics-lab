@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23194d40'/%3E%3Ccircle cx='10' cy='16' r='6' stroke='%23c6f894' fill='none' stroke-width='2'/%3E%3Ccircle cx='22' cy='16' r='6' stroke='%23ffdc8c' fill='none' stroke-width='2'/%3E%3Cline x1='4' y1='16' x2='28' y2='16' stroke='%238fe0d8' stroke-width='1.5' stroke-dasharray='2 2'/%3E%3C/svg%3E">
+<title>非均匀磁场的测量 · 大学物理实验六</title>
+<meta name="description" content="大学物理实验六：了解电磁感应法测磁场原理与非均匀磁场探测线圈设计，完成表 6-1 圆形电流轴线磁场比较表与表 6-2 亥姆霍兹线圈 7×7 分布测量，自动绘制 B_m–x 曲线并检验 ±2.0% 均匀区。">
+<link rel="stylesheet" href="classroom.css?v=20261217-lab8">
+<link rel="stylesheet" href="workbook.css?v=20261231-catalog">
+<link rel="stylesheet" href="lab6.css?v=20270101-lab6b">
+</head>
+<body>
+<header>
+  <a class="brand" href="lab6.html#step-1"><b>◎</b> 大学物理实验 · 实验六</a>
+  <nav>
+    <a href="index.html#shelf">实验书架</a>
+    <a href="#teacher">教师批改</a>
+    <button id="logout" hidden>退出课堂</button>
+  </nav>
+</header>
+<nav id="journey" aria-label="实验环节" hidden></nav>
+<main>
+  <div class="mast">
+    <div>
+      <small>大学物理实验　/　实验六</small>
+      <h1>非均匀磁场的测量</h1>
+    </div>
+    <div>
+      <span id="who"></span>
+      <p id="saveStatus" role="status" aria-live="polite">学习内容自动保存在本浏览器，同一学号登录可继续。</p>
+      <div id="draftTools">
+        <button type="button" id="backupDraft">备份草稿</button>
+        <button type="button" id="restoreDraft">恢复草稿</button>
+        <input type="file" id="draftFile" accept=".json,application/json" hidden>
+        <div id="draftStatus" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="learn">
+    <div id="entryForm"></div>
+
+    <div class="prep-unit" data-panel="0">
+      <div class="goal-sheet">
+        <div>
+          <small>大学物理实验报告 · 预习</small>
+          <h2>实验目的</h2>
+          <ol>
+            <li><b>了解感应法测量磁场的原理。</b>理解交变磁场中闭合探测线圈产生感应电动势的物理机制，掌握利用极大值 <i>U<sub>m</sub></i> 判定磁场大小与方向的方法。</li>
+            <li><b>测量圆形电流轴线上的磁场分布，把实验结果和理论计算进行比较。</b>绘制 <i>B<sub>m</sub>–x</i> 对比曲线并分析各测点的相对误差 <i>E<sub>r</sub></i>。</li>
+            <li><b>测量亥姆霍兹线圈所产生的均匀磁场的范围。</b>在坐标板中心 7×7 网格内测定 49 点读数，以 ±2.0% 为判据检验均匀区。</li>
+          </ol>
+        </div>
+        <figure class="spectrum">
+          <figcaption>单线圈轴向衰减 vs 亥姆霍兹线圈均匀平台（±2.0%）</figcaption>
+          <div class="mag-hero-demo" aria-label="圆形电流轴线磁场与亥姆霍兹均匀区及探测电动势示意">
+            <div class="mag-curve-bars">
+              <div class="mag-bar-row">
+                <span>单线圈 Bₘ(x)</span>
+                <div class="mag-track"><div class="mag-fill decay"></div></div>
+                <strong>4.44 → 1.83</strong>
+              </div>
+              <div class="mag-bar-row">
+                <span>双线圈中心区</span>
+                <div class="mag-track"><div class="mag-fill plateau"></div></div>
+                <strong>±1.28% 匀强</strong>
+              </div>
+              <div class="mag-bar-row">
+                <span>感应电压 U(θ)</span>
+                <div class="mag-track"><div class="mag-fill emf"></div></div>
+                <strong>Uₘ |cos θ|</strong>
+              </div>
+            </div>
+            <div class="mag-formula">Bₘ测 = 5.958×10⁻⁴ · Uₘ / (Nd₀²)　|　N = 6100 匝　d₀ ≈ 12.0 mm</div>
+          </div>
+          <p>现代精密磁场测量广泛服务于粒子加速器、受控热核聚变与宇航工程；感应法是最经典的交变磁场测量手段。</p>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="1" hidden>
+      <small>实验准备</small>
+      <h2>实验仪器</h2>
+      <dl class="instruments">
+        <dt>ZE-1A 型非均匀磁场测量仪（面板与接线柱）</dt>
+        <dd>内置两个完全相同的共轴圆形线圈（I 和 II，各 <i>N</i>₀ = 500 匝、平均半径 <i>R̄</i> = 0.100 m）、标准取样电阻 <i>R<sub>s</sub></i> 以及切换开关 <i>K</i>₂（拨向 5–6 监测电流取样电压，拨向 9–10 测量探测线圈感应电动势）。</dd>
+        <dt>ZE-2 磁场描绘仪信号源</dt>
+        <dd>提供稳定的交变励磁电源输出（右侧“电压输出”口），并内置交流毫伏表测量通道（“测量”口），面板可切换输出 V 与测量 mV 显示。</dd>
+        <dt>探测线圈（N = 6100 匝）</dt>
+        <dd>采用优化几何设计的小型感应线圈，塑料底座上标有黑色箭头以指示线圈轴线方向；内部引线较细，操作时需轻拿轻放。</dd>
+        <dt>共轴圆形线圈（亥姆霍兹线圈）</dt>
+        <dd>两个完全相同的圆形线圈共轴平行放置，间距恰好等于平均半径 <i>d</i> = <i>R</i> = 0.100 m，各 <i>N</i>₀ = 500 匝；通以同向等大电流时中心区域形成高度均匀的磁场。</dd>
+        <dt>坐标测量板（轴线孔位与 7×7 网格）</dt>
+        <dd>插于两共轴线圈之间的透明定位板，含轴线 0–9 cm 刻度孔位（测表 6-1）与中心 7×7 方阵定位孔（测表 6-2 共 49 个测点），确保探测线圈精确定位。</dd>
+        <dt>ZE-1A 内部电路与 K₂ 切换原理图</dt>
+        <dd>清晰标注线圈 I（1–2）、线圈 II（3–4）、标准电阻 <i>R<sub>s</sub></i>（5–6）、毫伏表口（7–8）及探测线圈输入（9–10）的接线逻辑，接线前务必断电。</dd>
+      </dl>
+      <div class="apparatus-gallery" aria-label="非均匀磁场测量实验仪器实物图">
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab6/ze1a-panel.png" target="_blank" rel="noopener" title="查看 ZE-1A 非均匀磁场测量仪面板原图">
+            <img src="instruments/lab6/ze1a-panel.png" loading="lazy" alt="ZE-1A 型非均匀磁场测量仪正面面板照片，包含接线柱 1 至 10、切换开关 K2 与电路简图。">
+          </a>
+          <figcaption><strong>ZE-1A 型非均匀磁场测量仪</strong><p>红色与黑色接线柱分别对应线圈 I（1–2）、线圈 II（3–4）、标准电阻 R<sub>s</sub>（5–6）、毫伏表（7–8）和探测线圈（9–10）。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab6/ze2-source.png" target="_blank" rel="noopener" title="查看 ZE-2 磁场描绘仪信号源原图">
+            <img src="instruments/lab6/ze2-source.png" loading="lazy" alt="ZE-2 磁场描绘仪信号源照片，含数码管、电压调节旋钮、V/mV 切换开关及输出/测量端口。">
+          </a>
+          <figcaption><strong>ZE-2 磁场描绘仪信号源</strong><p>电压输出端供给线圈励磁电流，测量端经 K₂ 分别监测 R<sub>s</sub> 电压（锁定电流）与探测线圈电动势 U<sub>m</sub>。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab6/probe-coil.jpg" target="_blank" rel="noopener" title="查看探测线圈实物原图">
+            <img src="instruments/lab6/probe-coil.jpg" loading="lazy" alt="探测线圈实物照片，圆盘底座上有黑色指向箭头标识线圈轴线方向。">
+          </a>
+          <figcaption><strong>探测线圈</strong><p>注意观察线圈上标注的匝数 N 与外径 d₀ 参数；底座黑色箭头与线圈法线平行，读数极大值时箭头指向即磁场方向。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab6/coils-board.jpg" target="_blank" rel="noopener" title="查看共轴圆形线圈与坐标板原图">
+            <img src="instruments/lab6/coils-board.jpg" loading="lazy" alt="两个共轴圆形线圈（亥姆霍兹线圈）及其间的透明定位坐标测量板整体照片。">
+          </a>
+          <figcaption><strong>共轴圆形线圈与坐标板</strong><p>两线圈间距恰好等于其平均半径 R = 0.100 m，中间竖直放置带定位圆孔的坐标测量板。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab6/coord-grid.jpg" target="_blank" rel="noopener" title="查看坐标板 7×7 网格特写原图">
+            <img src="instruments/lab6/coord-grid.jpg" loading="lazy" alt="坐标测量板特写，可见轴线 0–10 cm 刻度孔位和中心 7×7 方阵定位孔。">
+          </a>
+          <figcaption><strong>坐标测量板特写</strong><p>轴线刻度 0–9 cm 用于单线圈磁场分布（表 6-1）；中心 7×7 方阵孔位用于双线圈均匀性检验（表 6-2）。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab6/circuit-diagram.jpg" target="_blank" rel="noopener" title="查看 ZE-1A 内部电路原理图原图">
+            <img src="instruments/lab6/circuit-diagram.jpg" loading="lazy" alt="ZE-1A 内部电路图，标明线圈 I、II、标准电阻 Rs、K2 开关及各接线柱编号。">
+          </a>
+          <figcaption><strong>内部电路与 K₂ 切换原理图</strong><p>单线圈测量时仅接通线圈 I 与 R<sub>s</sub> 串联；双线圈测量时将线圈 I、II 同向串联后再与 R<sub>s</sub> 串联。</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="2" hidden>
+      <small>实验原理 · 一</small>
+      <h2>电磁感应法测磁场与非均匀探测线圈设计</h2>
+      <p>当通电导线中的交变电流在周围产生变化磁场时，位于其中的闭合探测线圈因磁通量发生变化而感应出电动势，测量其极大值即可确定磁感应强度。</p>
+      <div class="figgrid">
+        <figure>
+          <svg viewBox="0 0 440 215" role="img" aria-label="均匀交变磁场中探测线圈法线与磁场夹角 θ 示意图">
+            <rect x="0" y="0" width="440" height="215" fill="#10272d"/>
+            <g stroke="#70d8c8" stroke-width="1.8" opacity="0.72">
+              <line x1="28" y1="54" x2="278" y2="54"/><polyline points="268,49 278,54 268,59" fill="none"/>
+              <line x1="28" y1="92" x2="278" y2="92"/><polyline points="268,87 278,92 268,97" fill="none"/>
+              <line x1="28" y1="130" x2="278" y2="130"/><polyline points="268,125 278,130 268,135" fill="none"/>
+              <line x1="28" y1="168" x2="278" y2="168"/><polyline points="268,163 278,168 268,173" fill="none"/>
+            </g>
+            <g transform="translate(152,112) rotate(-28)">
+              <rect x="-18" y="-36" width="36" height="72" rx="5" fill="#d9a14a" fill-opacity="0.32" stroke="#ffd27d" stroke-width="2.2"/>
+              <line x1="0" y1="0" x2="68" y2="0" stroke="#c8f898" stroke-width="2.8"/>
+              <polyline points="58,-6 68,0 58,6" fill="none" stroke="#c8f898" stroke-width="2.8"/>
+              <text x="52" y="-10" fill="#c8f898" font-size="11.5">n̂（箭头）</text>
+            </g>
+            <path d="M194,112 A42,42 0 0,0 189,92" fill="none" stroke="#ffdc79" stroke-width="1.8"/>
+            <text x="204" y="102" fill="#ffdc79" font-size="12.5">θ</text>
+            <text x="292" y="64" fill="#9be8dc" font-size="12.5" font-weight="700">交变磁场 B(t)</text>
+            <text x="292" y="96" fill="#dcebe3" font-size="12">U = Uₘ |cos θ|</text>
+            <text x="292" y="122" fill="#c8f898" font-size="11">θ=0°/180° ⇒ U 最大</text>
+            <text x="292" y="144" fill="#ffaa80" font-size="11">θ=±90° ⇒ U = 0</text>
+            <text x="28" y="198" fill="#b7d4c8" font-size="11.5">缓慢转动探测线圈找到极大值 Uₘ，此时箭头指向即 B 方向</text>
+          </svg>
+          <figcaption>图 1　均匀交变磁场中大小与方向的判定原理</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 440 215" role="img" aria-label="非均匀磁场探测线圈优化几何尺寸示意图">
+            <rect x="0" y="0" width="440" height="215" fill="#10272d"/>
+            <rect x="86" y="54" width="110" height="92" rx="4" fill="#d9a14a" fill-opacity="0.35" stroke="#ffd27d" stroke-width="2.2"/>
+            <rect x="122" y="54" width="38" height="92" fill="#10272d" stroke="#8fd4c6" stroke-width="1.8"/>
+            <line x1="141" y1="32" x2="141" y2="176" stroke="#9ac8bf" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <line x1="86" y1="162" x2="196" y2="162" stroke="#ffd27d" stroke-width="1.5"/>
+            <text x="141" y="178" fill="#ffd27d" font-size="12" text-anchor="middle">外径 d₀</text>
+            <line x1="122" y1="42" x2="160" y2="42" stroke="#8fd4c6" stroke-width="1.5"/>
+            <text x="141" y="34" fill="#8fd4c6" font-size="11.5" text-anchor="middle">内径 d₁ = d₀/3</text>
+            <line x1="70" y1="54" x2="70" y2="146" stroke="#c8f898" stroke-width="1.5"/>
+            <text x="62" y="104" fill="#c8f898" font-size="11.5" text-anchor="end">l ≈ 0.68d₀</text>
+            <text x="224" y="68" fill="#dff0e6" font-size="13" font-weight="700">消除二阶空间梯度误差</text>
+            <text x="224" y="96" fill="#ffdc8c" font-size="12.5">d₁ = d₀ / 3 ,  l ≈ 0.68 d₀</text>
+            <text x="224" y="122" fill="#9ee6b2" font-size="12.5">等效面积 S̄ = (13/108) π d₀²</text>
+            <text x="224" y="150" fill="#a6e4ff" font-size="12">f = 1000 Hz（MKS 制）</text>
+            <text x="224" y="174" fill="#ffaa80" font-size="12.5" font-weight="700">Bₘ测 = 5.958×10⁻⁴ · Uₘ/(Nd₀²)</text>
+          </svg>
+          <figcaption>图 2　测量非均匀磁场的探测线圈优化设计截面</figcaption>
+        </figure>
+      </div>
+      <h3>1. 均匀交变磁场中大小与方向的判定</h3>
+      <p>设探测线圈匝数为 <i>N</i>、有效截面积为 <i>S</i>，置于正弦交变磁场 <i>B</i>(<i>t</i>) = <i>B<sub>m</sub></i> sin(<i>ωt</i>) 中。当线圈轴线法线与磁场方向夹角为 <i>θ</i> 时，磁通量 Φ = <i>B<sub>m</sub> S</i> cos<i>θ</i> sin(<i>ωt</i>)。由法拉第电磁感应定律，感应电动势为：</p>
+      <p class="equ">ε = −N dΦ/dt = −NωBₘS cosθ cos(ωt)　⇒　有效值 U = (ωNBS / √2) |cosθ| = Uₘ |cosθ|</p>
+      <p>实验时在待测点缓慢均匀左右转动探测线圈，毫伏表读数达到极大值 <i>U<sub>m</sub></i> 时，<i>θ</i> = 0° 或 180°，此时线圈底座黑色箭头方向即待测交变磁场的方向，且由 <i>U<sub>m</sub></i> 即可算出磁感应强度峰值 <i>B<sub>m</sub></i>。</p>
+      <h3>2. 非均匀磁场探测线圈的设计</h3>
+      <p>在非均匀磁场中，轴对称磁场在中心附近可泰勒展开含二阶梯度项（∝ <i>z</i>² − <i>r</i>²/2）。若探测线圈尺寸设计不当，感应电动势反映的是平均磁通而非几何中心点磁场。通过优化线圈内外径与长度比例，可使二阶空间误差项相互抵消：</p>
+      <ol class="mathsteps">
+        <li>取内径与外径之比 <i>d</i>₁ / <i>d</i>₀ = 1/3，长度与外径之比 <i>l</i> / <i>d</i>₀ ≈ 0.68，此时线圈平均截面积 <i>S̄</i> = (13/108)<i>πd</i>₀²。</li>
+        <li>代入电源频率 <i>f</i> = 1000 Hz（<i>ω</i> = 2<i>πf</i>）与 <i>π</i> ≈ 3.14，化简得本实验使用的 MKS 制计算公式：</li>
+      </ol>
+      <p class="equ">Bₘ测 = 5.958 × 10⁻⁴ × Uₘ / (N d₀²)　（T）　<span>Uₘ 单位 V，d₀ 单位 m，N = 6100 匝</span></p>
+    </div>
+
+    <div class="card prep-unit" data-panel="3" hidden>
+      <small>实验原理 · 二</small>
+      <h2>圆形电流轴线磁场与亥姆霍兹线圈</h2>
+      <p>根据毕奥-萨伐尔定律，给出单圆线圈轴线上磁感应强度理论公式，以及两共轴圆线圈满足亥姆霍兹条件时的磁场特点。</p>
+      <h3>① 沿圆形电流中心轴线的磁场分布</h3>
+      <p>单圆线圈平均半径 <i>R̄</i> = 0.100 m，匝数 <i>N</i>₀ = 500 匝，轴线上距圆心 <i>x</i> 处磁感应强度理论计算公式（课件第 8、14 页，使用 MKS 制）为：</p>
+      <p class="equ">Bₘ计 = μ₀ N₀ R̄² I / [ √2 (R̄² + x²)³ᐟ² ]　（T）　<span>μ₀ = 4π×10⁻⁷ H/m</span></p>
+      <p>相对误差：<i>E<sub>r</sub></i> = |<i>B<sub>m</sub></i><sub>测</sub> − <i>B<sub>m</sub></i><sub>计</sub>| / <i>B<sub>m</sub></i><sub>计</sub> × 100%。其中励磁电流有效值 <i>I</i> 由标准取样电阻 <i>R<sub>s</sub></i> 两端电压 <i>U<sub>Rs</sub></i> 确定（<i>I</i> = <i>U<sub>Rs</sub></i> / <i>R<sub>s</sub></i>）。</p>
+      <h3>② 亥姆霍兹线圈产生的均匀磁场</h3>
+      <p>两个完全相同的圆形线圈共轴平行放置，间距恰好等于平均半径 <i>d</i> = <i>R</i>，通以方向相同、大小相等的电流 <i>I</i>，即构成亥姆霍兹线圈。两线圈磁场在线圈之间相互叠加补偿：</p>
+      <ol class="mathsteps">
+        <li><b>在圆心 O₁、O₂ 处：</b><i>B</i><sub>O</sub> = μ₀N₀I/(2R) + μ₀N₀IR²/[2(R²+R²)³ᐟ²] = <b>0.677 μ₀N₀I / R</b></li>
+        <li><b>在两线圈中点 P 处：</b><i>B</i><sub>P</sub> = 2 × μ₀N₀IR²/[2(R²+(R/2)²)³ᐟ²] = <b>0.716 μ₀N₀I / R</b></li>
+        <li><b>在 P 两侧各 R/4 的 Q₁、Q₂ 处：</b><i>B</i><sub>Q</sub> = <b>0.712 μ₀N₀I / R</b>（与 P 点相差仅约 0.5%！）</li>
+      </ol>
+      <div class="rule-box">
+        <div class="rule-card">
+          <h4>单位统一提醒（MKS 制）</h4>
+          <p><code>Uₘ(V) = Uₘ(mV) × 10⁻³</code><br><code>d₀(m) = d₀(mm) × 10⁻³</code><br><code>x(m) = x(cm) × 10⁻²</code></p>
+        </div>
+        <div class="rule-card">
+          <h4>表 6-2 均匀区判据</h4>
+          <p>取 49 个测量值 <i>U<sub>m</sub></i> 的最大值与最小值，相对偏差 <code>±(Uₘₐₓ−Uₘᵢₙ)/(Uₘₐₓ+Uₘᵢₙ) ≤ ±2.0%</code> 即可认为是均匀的。</p>
+        </div>
+      </div>
+      <details>
+        <summary>查看本页标准模拟算例参考数值</summary>
+        <p><strong>参数：</strong><i>N</i> = 6100 匝，<i>d</i>₀ = 12.0 mm（<i>Nd</i>₀² = 0.8784 m²），<i>N</i>₀ = 500 匝，<i>R̄</i> = 0.100 m，<i>R<sub>s</sub></i> = 1.0 Ω。单线圈 <i>U<sub>Rs</sub></i> = 10.0 mV（<i>I</i>₁ = 10.0 mA）；双线圈 <i>U<sub>Rs</sub></i> = 5.0 mV（<i>I</i>₂ = 5.0 mA）。</p>
+        <p><strong>表 6-1：</strong><i>x</i> = 0.00 cm 时 <i>U<sub>m</sub></i> = 64.8 mV ⇒ <i>B<sub>m</sub></i><sub>测</sub> = 4.395×10⁻⁵ T，<i>B<sub>m</sub></i><sub>计</sub> = 4.443×10⁻⁵ T（<i>E<sub>r</sub></i> = 1.07%）；<i>x</i> = 5.00 cm 时 <i>B<sub>m</sub></i><sub>测</sub> = 3.147×10⁻⁵ T。</p>
+        <p><strong>表 6-2：</strong>49 点 <i>U<sub>m</sub></i> 位于 46.4–47.6 mV，相对偏差 ±1.28% ≤ ±2.0%，满足均匀区判据。</p>
+      </details>
+    </div>
+
+    <div data-panel="4" hidden>
+      <div class="layout">
+        <article>
+          <div class="stage">
+            <div class="scenehead">
+              <small>非均匀磁场演示台</small>
+              <span id="number"></span>
+            </div>
+            <h2 id="title"></h2>
+            <canvas id="scene" width="880" height="330" aria-label="探测线圈旋转找极值、ZE-1A接线切换与亥姆霍兹线圈间距效应互动动画"></canvas>
+            <p id="caption"></p>
+            <div class="controls">
+              <button id="play">播放演示</button>
+              <button id="back">上一步</button>
+              <button id="next">下一步</button>
+              <label>进度 <input type="range" id="timeline" min="0" max="100" value="0"></label>
+            </div>
+          </div>
+          <div class="card">
+            <small>动手验证</small>
+            <h3 id="question"></h3>
+            <div id="answers"></div>
+            <p id="feedback" role="status"></p>
+          </div>
+        </article>
+        <aside>
+          <div class="card menu">
+            <small>本次预习</small>
+            <h2>演示目录</h2>
+            <div id="lessons"></div>
+          </div>
+          <div class="card">
+            <small>教材导读</small>
+            <h3 id="pageName"></h3>
+            <p id="guide"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <details class="card" id="materials">
+      <summary>补充教学图</summary>
+      <label>添加补充教学图 <input type="file" id="material" accept="image/jpeg,image/png,image/webp"></label>
+      <img id="materialView" hidden alt="补充教学图">
+      <label>图片导读或观察任务<textarea id="materialText" placeholder="请学生在这张图上找到什么？"></textarea></label>
+      <button id="exportLesson">导出图文教学包</button>
+      <label>打开教师分享的图文教学包<input id="importLesson" type="file" accept=".json"></label>
+      <p id="packStatus" role="status"></p>
+    </details>
+  </section>
+
+  <section id="measure" hidden>
+    <section id="record">
+      <h2>数据记录（表 6-1 与表 6-2）</h2>
+      <label>数据来源 <select id="mode"><option value="real">课堂实测</option><option value="demo">模拟练习（标准算例）</option></select></label>
+      <label>实验日期 <input id="labDate" type="date"></label>
+      <label>专业 <input id="major"></label>
+      <label>仪器组号 <input id="instrument"></label>
+      <div id="readingHint" role="status"></div>
+
+      <div class="zero-row">
+        <label>探测线圈匝数 <i>N</i> = <input id="paramN" type="number" step="1" min="100" value="6100"> 匝</label>
+        <label>外径 <i>d</i>₀ = <input id="paramD0Mm" type="number" step="0.1" min="1" value="12.0"> mm</label>
+        <span>⇒ <i>Nd</i>₀² = <output id="Nd02Out">—</output></span>
+        <button type="button" id="inferD0Btn">由 x=0 反推 d₀</button>
+      </div>
+      <div class="zero-row">
+        <label>大线圈 <i>N</i>₀ = <input id="paramN0" type="number" step="1" min="10" value="500"> 匝</label>
+        <label>平均半径 <i>R̄</i> = <input id="paramRm" type="number" step="0.001" min="0.01" value="0.100"> m</label>
+        <label>标准电阻 <i>R<sub>s</sub></i> = <input id="paramRs" type="number" step="0.1" min="0.1" value="1.0"> Ω</label>
+        <label>单线圈 <i>U<sub>Rs1</sub></i> = <input id="paramURs1Mv" type="number" step="0.1" min="0.1" value="10.0"> mV（<output id="I1Out">—</output>）</label>
+        <label>双线圈 <i>U<sub>Rs2</sub></i> = <input id="paramURs2Mv" type="number" step="0.1" min="0.1" value="5.0"> mV（<output id="I2Out">—</output>）</label>
+      </div>
+
+      <h3>表 6-1　<i>B<sub>m</sub></i><sub>测</sub> 与 <i>B<sub>m</sub></i><sub>计</sub> 比较表（单线圈沿轴线测量）</h3>
+      <div class="scroll">
+        <table id="axialTable" class="lab6-table">
+          <thead>
+            <tr>
+              <th>距原点距离 <i>x</i> / cm</th>
+              <th>0.00</th><th>1.00</th><th>2.00</th><th>3.00</th><th>4.00</th>
+              <th>5.00</th><th>6.00</th><th>7.00</th><th>8.00</th><th>9.00</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><small>注：测量圆形电流的磁场沿其轴线的分布，其中 <i>B<sub>m</sub></i><sub>测</sub> = 5.958×10⁻⁴ × <i>U<sub>m</sub></i> / (<i>Nd</i>₀²)（MKS 制）；测量全程保持大线圈取样电压为 10 mV。</small></p>
+
+      <h3>表 6-2　共轴线圈磁场分布（<i>U<sub>m</sub></i> / mV，双线圈取样电压 5 mV）</h3>
+      <div class="scroll">
+        <table id="helmholtzTable" class="helmholtz-table">
+          <thead>
+            <tr>
+              <th><i>n<sub>y</sub></i> \ <i>n<sub>x</sub></i></th>
+              <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><small>注：按仪器坐标板测量两共轴圆形线圈中心 7×7 共 49 个测点的感应电动势极大值 <i>U<sub>m</sub></i>（mV），绿色单元格表示相对均值偏差在 ±2.0% 以内。</small></p>
+    </section>
+
+    <section>
+      <details>
+        <summary>数据处理与核对（查看参考答案前完成）</summary>
+        <p>请根据表 6-1 和表 6-2 自行计算下列 4 项结果并核对（磁感应强度单位为 10⁻⁵ T，相对差值填写正数百分比值如 <code>1.28</code>）：</p>
+        <div class="check-grid">
+          <label>x = 0.00 cm 处 <i>B<sub>m</sub></i><sub>测</sub> / (10⁻⁵ T) <input id="checkBmMeas0" type="number" step="any" placeholder="4.395"></label>
+          <label>x = 0.00 cm 处 <i>B<sub>m</sub></i><sub>计</sub> / (10⁻⁵ T) <input id="checkBmCalc0" type="number" step="any" placeholder="4.443"></label>
+          <label>x = 5.00 cm 处 <i>B<sub>m</sub></i><sub>测</sub> / (10⁻⁵ T) <input id="checkBmMeas5" type="number" step="any" placeholder="3.147"></label>
+          <label>表 6-2 极差相对偏差 ±(%) <input id="checkUniformityPct" type="number" step="any" placeholder="1.28"></label>
+        </div>
+        <button id="check">核对计算结果</button>
+        <output id="mathFeedback" aria-live="polite"></output>
+        <details>
+          <summary>需要计算提示</summary>
+          将 <i>U<sub>m</sub></i>(mV)×10⁻³ 换算为 V、<i>d</i>₀(mm)×10⁻³ 换算为 m，代入 <i>B<sub>m</sub></i><sub>测</sub> = 5.958×10⁻⁴·<i>U<sub>m</sub></i>/(<i>Nd</i>₀²)。理论值 <i>B<sub>m</sub></i><sub>计</sub> = <i>μ</i>₀<i>N</i>₀<i>R̄</i>²<i>I</i>/[√2(<i>R̄</i>²+<i>x</i>²)³ᐟ²]，表 6-2 极差相对偏差为 (<i>U</i><sub>max</sub> − <i>U</i><sub>min</sub>)/(<i>U</i><sub>max</sub> + <i>U</i><sub>min</sub>)×100%。
+        </details>
+      </details>
+    </section>
+
+    <section>
+      <details>
+        <summary>Bₘ–x 对比曲线与亥姆霍兹 7×7 热力图自动绘制</summary>
+        <p>左图将单线圈实测值 <i>B<sub>m</sub></i><sub>测</sub> 与理论计算值 <i>B<sub>m</sub></i><sub>计</sub> 绘制在同一张图中方便比较；右图展示共轴线圈 49 点分布与 ±2.0% 均匀区判定。</p>
+        <div class="dual-plots">
+          <div id="plot">填写表 6-1 的毫伏表读数 U_m 后显示 B_m–x 对比曲线。</div>
+          <div id="helmholtzPlot">填写表 6-2 的 7×7 网格读数 U_m 后显示亥姆霍兹线圈均匀区热力图。</div>
+        </div>
+        <h3>计算结果与均匀性汇总</h3>
+        <div id="stats"></div>
+      </details>
+    </section>
+
+    <section>
+      <h2>实验现象观察与误差分析</h2>
+      <label for="note">记录转动探测线圈寻找极大值时的读数变化规律、坐标板各点磁场强弱分布以及导致 <i>B<sub>m</sub></i><sub>测</sub> 与 <i>B<sub>m</sub></i><sub>计</sub> 差异的主要误差来源。</label>
+      <textarea id="note"></textarea>
+    </section>
+  </section>
+
+  <section id="extension" hidden aria-labelledby="extensionTitle">
+    <div class="card coming-soon">
+      <span class="badge">暂未开放</span>
+      <h2 id="extensionTitle">扩展模块 · 未开放</h2>
+      <p>实验六「非均匀磁场的测量」的扩展演示与拓展讨论内容正在准备中，目前暂未开放。</p>
+      <p>你可以直接点击下方「下一环节 →」前往第 8 环节预览、打印或导出实验报告（不影响报告解锁）。</p>
+    </div>
+  </section>
+
+  <section id="report" hidden>
+    <div class="layout">
+      <article class="card">
+        <h2>导出实验报告</h2>
+        <fieldset id="thinking">
+          <legend>教材思考题</legend>
+        </fieldset>
+        <label>分析与讨论<textarea id="analysis" placeholder="可以从实验结果、实验背景、实验原理、实验仪器、实验方法、实验应用等方面进行分析与拓展讨论。"></textarea></label>
+        <label>上传探测线圈设计图、Bₘ–x 拟合图或推导草稿<input type="file" id="figure" accept="image/jpeg,image/png,image/webp"></label>
+        <img id="figureView" hidden alt="学生上传的作品">
+        <button id="submit">生成作业文件</button>
+        <p id="submitStatus" role="status"></p>
+      </article>
+      <aside class="card">
+        <small>作业交接</small>
+        <h3>查看批注与订正</h3>
+        <p>草稿保存在当前浏览器。把生成的作业文件交给老师；收到批改文件后在此打开。需要订正时修改报告，再提交新版。</p>
+        <input id="receive" type="file" accept=".json">
+        <p id="returned" role="status"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="teacher" hidden>
+    <div class="card">
+      <small>教师工作台</small>
+      <h2>批改一份实验报告</h2>
+      <p>打开学生交来的非均匀磁场作业文件，查看预习作答、表 6-1 与表 6-2 原始读数、<i>B<sub>m</sub>–x</i> 对比曲线、49 点均匀性结果及思考题。批改文件可发回学生。</p>
+      <input id="incoming" type="file" accept=".json">
+      <p id="teacherMessage" role="status"></p>
+      <div id="grading" hidden>
+        <h3 id="studentName"></h3>
+        <div id="evidence"></div>
+        <label>批注位置
+          <select id="target">
+            <option>预习作答</option>
+            <option>表 6-1~6-2 原始读数</option>
+            <option>磁场判定与探测线圈示意图</option>
+            <option>数据处理与曲线比较</option>
+            <option>教材思考题</option>
+            <option>分析与讨论</option>
+          </select>
+        </label>
+        <label>给学生的批注<textarea id="comment"></textarea></label>
+        <label>成绩（0–100）<input id="score" type="number" min="0" max="100"></label>
+        <label>处理结果
+          <select id="decision">
+            <option>退回订正</option>
+            <option>通过</option>
+          </select>
+        </label>
+        <button id="grade">导出批改文件</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="card" id="advance" hidden>
+    <button id="continue">下一环节 →</button>
+  </div>
+</main>
+
+<div id="pasteNotice" role="status" hidden></div>
+
+<template id="processingTemplate">
+  <section class="processing-sheet" aria-label="数据处理模板">
+    <p><strong>2. 数据处理（写数据处理过程；绘图要标出图名、坐标轴对应的物理量及单位；注意测量结果及相对误差的有效位数）</strong></p>
+    <div>
+      <p><strong>（1）完成表 6-1 中 Bₘ测、Bₘ计 与 Eᵣ 的计算（MKS 制）：</strong></p>
+      <p class="sheet-equation">
+        <math><msub><mi>B</mi><mrow><mi>m</mi><mtext>测</mtext></mrow></msub><mo>=</mo><mn>5.958</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><mfrac><msub><mi>U</mi><mi>m</mi></msub><mrow><mi>N</mi><msubsup><mi>d</mi><mn>0</mn><mn>2</mn></msubsup></mrow></mfrac></math>（T），　
+        <math><msub><mi>B</mi><mrow><mi>m</mi><mtext>计</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><msub><mi>N</mi><mn>0</mn></msub><msup><mover><mi>R</mi><mo>¯</mo></mover><mn>2</mn></msup><mi>I</mi></mrow><mrow><msqrt><mn>2</mn></msqrt><msup><mrow><mo>(</mo><msup><mover><mi>R</mi><mo>¯</mo></mover><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow></mfrac></math>（T），　
+        <math><msub><mi>E</mi><mi>r</mi></msub><mo>=</mo><mfrac><mrow><mo>|</mo><msub><mi>B</mi><mrow><mi>m</mi><mtext>测</mtext></mrow></msub><mo>−</mo><msub><mi>B</mi><mrow><mi>m</mi><mtext>计</mtext></mrow></msub><mo>|</mo></mrow><msub><mi>B</mi><mrow><mi>m</mi><mtext>计</mtext></mrow></msub></mfrac><mo>×</mo><mn>100</mn><mo>%</mo></math>
+      </p>
+    </div>
+    <div>
+      <p><strong>（2）以 Bₘ 为纵坐标、x 为横坐标绘制 Bₘ–x 对比曲线（测量值与计算值画在同一张图上）。</strong></p>
+      <p><strong>（3）分析共轴线圈中心区域磁场的均匀性：</strong>取表 6-2 中 49 个测量值 <i>U<sub>m</sub></i> 的最大值与最小值，相差 ±2.0% 以内即可认为是均匀的。</p>
+      <p class="sheet-equation">
+        <math><mo>±</mo><msub><mi>δ</mi><mi>U</mi></msub><mo>=</mo><mo>±</mo><mfrac><mrow><msub><mi>U</mi><mtext>max</mtext></msub><mo>−</mo><msub><mi>U</mi><mtext>min</mtext></msub></mrow><mrow><msub><mi>U</mi><mtext>max</mtext></msub><mo>+</mo><msub><mi>U</mi><mtext>min</mtext></msub></mrow></mfrac><mo>×</mo><mn>100</mn><mo>%</mo></math>
+      </p>
+    </div>
+  </section>
+</template>
+
+<footer>大学物理实验 · 电磁学实验室</footer>
+
+<dialog id="login">
+  <form>
+    <h2>进入非均匀磁场实验室</h2>
+    <label>姓名<input name="student" required maxlength="50"></label>
+    <label>学号<input name="number" required maxlength="50"></label>
+    <label>课堂密码<input name="password" type="password" required></label>
+    <p role="status"></p>
+    <button>进入实验</button>
+    <button type="button" id="cancelLogin">返回书架</button>
+  </form>
+</dialog>
+
+<script src="course-config.js?v=20270101-lab6"></script>
+<script src="lab6-data.js?v=20270101-lab6"></script>
+<script src="lab6-validation.js?v=20270101-lab6"></script>
+<script src="lab6-sim.js?v=20270101-lab6"></script>
+<script src="lab6-measurement.js?v=20270101-lab6"></script>
+<script src="lab6-app.js?v=20270101-lab6b"></script>
+</body>
+</html>
