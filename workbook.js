@@ -6,7 +6,7 @@ const action=(text,fn)=>{const button=el("button",text);button.onclick=fn;return
 const catalogItems=[
   ["绪论","大学物理实验绪论",null,null],
   ["实验一","长度的测量",1,"lab1.html#learn"],
-  ["实验二","金属弹性模量的测量",11,null],
+  ["实验二","金属弹性模量的测量",11,"lab2.html#learn"],
   ["实验三","用扭摆法测定物体的转动惯量",19,null],
   ["实验四","惠斯通电桥测中值电阻和开尔文电桥测低值电阻",27,null],
   ["实验五","示波器的原理和使用",35,null],

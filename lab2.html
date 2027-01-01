@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23194d40'/%3E%3Cpath d='M9 6v14M9 20l6-4v8M19 8v16M15 20l10-9' stroke='%23c6f894' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>金属弹性模量的测量 · 大学物理实验二</title>
+<meta name="description" content="大学物理实验二：掌握拉伸法测量金属丝弹性模量与光杠杆双反射放大原理，完成表 2-1 至表 2-3 实验记录，用逐差法和计算机作图法求弹性模量 E 及不确定度。">
+<link rel="stylesheet" href="classroom.css?v=20261217-lab8">
+<link rel="stylesheet" href="workbook.css?v=20261231-catalog">
+<link rel="stylesheet" href="lab2.css?v=20270101-lab2">
+</head>
+<body>
+<header>
+  <a class="brand" href="lab2.html#step-1"><b>◎</b> 大学物理实验 · 实验二</a>
+  <nav>
+    <a href="index.html#shelf">实验书架</a>
+    <a href="#teacher">教师批改</a>
+    <button id="logout" hidden>退出课堂</button>
+  </nav>
+</header>
+<nav id="journey" aria-label="实验环节" hidden></nav>
+<main>
+  <div class="mast">
+    <div>
+      <small>大学物理实验　/　实验二</small>
+      <h1>金属弹性模量的测量</h1>
+    </div>
+    <div>
+      <span id="who"></span>
+      <p id="saveStatus" role="status" aria-live="polite">学习内容自动保存在本浏览器，同一学号登录可继续。</p>
+      <div id="draftTools">
+        <button type="button" id="backupDraft">备份草稿</button>
+        <button type="button" id="restoreDraft">恢复草稿</button>
+        <input type="file" id="draftFile" accept=".json,application/json" hidden>
+        <div id="draftStatus" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="learn">
+    <div id="entryForm"></div>
+
+    <div class="prep-unit" data-panel="0">
+      <div class="goal-sheet">
+        <div>
+          <small>大学物理实验报告 · 预习</small>
+          <h2>实验目的</h2>
+          <ol>
+            <li><b>掌握用拉伸法测量金属丝弹性模量的原理和方法。</b>理解正应力、正应变及胡克定律的物理含义。</li>
+            <li><b>掌握用光杠杆放大法测量长度微小变化量的方法。</b>掌握双反射光路几何关系与放大率 4<i>R</i>/<i>b</i>。</li>
+            <li><b>掌握用逐差法处理实验数据。</b>学会对增减砝码标尺读数取平均并作逐差计算。</li>
+            <li><b>学习用计算机作图法处理数据。</b>能用 Excel 或 Origin 绘制 <i>n<sub>i</sub></i>–<i>m</i> 散点图并线性拟合求弹性模量 <i>E</i>。</li>
+          </ol>
+          <table class="material-table" aria-label="常规金属材料的杨氏模量参考值">
+            <thead>
+              <tr><th>材料</th><th>Fe（铁/钢）</th><th>Cu（铜）</th><th>Al（铝）</th><th>Au（金）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>杨氏模量 <i>E</i> / (N·m⁻²)</td><td>~2.0×10¹¹</td><td>~1.0×10¹¹</td><td>~7.0×10¹⁰</td><td>~7.9×10¹⁰</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="spectrum">
+          <figcaption>光杠杆双反射放大效果对比（钢丝 · L≈65 cm, d≈0.8 mm）</figcaption>
+          <div class="lever-demo" aria-label="钢丝微小伸长量经光杠杆放大前后量级对比">
+            <div class="lever-bars">
+              <div class="lever-row">
+                <span>真实伸长 ΔL</span>
+                <div class="lever-track"><div class="lever-fill wire"></div></div>
+                <strong>≈ 0.06 mm / kg</strong>
+              </div>
+              <div class="lever-row">
+                <span>镜面转角 θ</span>
+                <div class="lever-track"><div class="lever-fill angle"></div></div>
+                <strong>光路偏转 4θ</strong>
+              </div>
+              <div class="lever-row">
+                <span>标尺读数 δn</span>
+                <div class="lever-track"><div class="lever-fill scale"></div></div>
+                <strong>≈ 4.6 mm / kg</strong>
+              </div>
+            </div>
+            <div class="lever-formula">放大率 4R / b ≈ 76 倍　|　E = 16FLR / (πbd²δn)</div>
+          </div>
+          <p>弹性模量是表征固体材料抵抗弹性变形能力的固有参数（宏观上相当于弹簧刚度，微观上反映原子/分子间键合强度）。</p>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="1" hidden>
+      <small>实验准备</small>
+      <h2>实验仪器</h2>
+      <dl class="instruments">
+        <dt>弹性模量测量仪（支架、金属丝与砝码组）</dt>
+        <dd>由金属立柱支架、待测金属丝、上下夹头、载重平台、砝码托盘及 1.000 kg 标准砝码组成。底部有三颗调平螺钉，确保钢丝铅直受力。</dd>
+        <dt>金属丝下夹头与光杠杆平台</dt>
+        <dd>金属丝下端通过夹头固定，载荷增加时夹头随金属丝微小下移；夹头外侧为光滑平面，用于放置光杠杆后足，两侧金属槽放置光杠杆前两足。</dd>
+        <dt>光杠杆与竖直毫米标尺</dt>
+        <dd>光杠杆带有竖直平面反射镜与三只尖足（前两足连线到后足的垂直距离为臂长 <i>b</i>），配合自带照明的竖直毫米标尺（Δ仪 = 0.03 cm）使用。</dd>
+        <dt>望远镜与辅助调节反射镜</dt>
+        <dd>望远镜用于观察光杠杆镜中标尺的像（含十字叉丝及上下视距丝）；侧旁固定有辅助调节反射镜，与光杠杆镜共同构成双反射折返光路（总偏转 4<i>θ</i>）。</dd>
+        <dt>望远镜目镜视场（叉丝与上下视距丝）</dt>
+        <dd>调节目镜看清十字叉丝、调节物镜看清标尺并消除视差；同时可读出上视距丝 <i>x</i>₂ 与下视距丝 <i>x</i>₁，按 <i>R</i> = (1/3)(<i>x</i>₂ − <i>x</i>₁)×100 测定镜尺距。</dd>
+        <dt>螺旋测微器、游标卡尺与钢卷尺</dt>
+        <dd>螺旋测微器（Δ仪 = 0.004 mm）测金属丝直径 <i>d</i>（6 次）；游标卡尺（Δ<i>b</i> = 0.5 mm）测臂长 <i>b</i>；钢卷尺（Δ<i>L</i> = 5 mm）测两夹点间长度 <i>L</i>。</dd>
+      </dl>
+      <div class="apparatus-gallery" aria-label="金属弹性模量测量实验仪器实物图">
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab2/apparatus-full.jpg" target="_blank" rel="noopener" title="查看弹性模量测量仪原图">
+            <img src="instruments/lab2/apparatus-full.jpg" loading="lazy" alt="弹性模量测量仪正面实物图，包含支架、钢丝、光杠杆、竖直标尺与砝码。">
+          </a>
+          <figcaption><strong>弹性模量测量仪整机</strong><p>底座调平后确保钢丝铅直悬垂；加减砝码时应轻放轻取，防止支架晃动和金属丝摆动。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab2/wire-chuck.jpg" target="_blank" rel="noopener" title="查看下夹头特写原图">
+            <img src="instruments/lab2/wire-chuck.jpg" loading="lazy" alt="金属丝下夹头与光杠杆后足放置平台特写照片。">
+          </a>
+          <figcaption><strong>下夹头与光杠杆支承平台</strong><p>金属丝穿过夹头中心夹紧，光杠杆后足轻放在平台光滑面上，前两足卡入固定槽内。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab2/optical-lever.jpg" target="_blank" rel="noopener" title="查看光杠杆与标尺原图">
+            <img src="instruments/lab2/optical-lever.jpg" loading="lazy" alt="光杠杆平面镜与竖直照明毫米标尺实物特写照片。">
+          </a>
+          <figcaption><strong>光杠杆反射镜与竖直标尺</strong><p>光杠杆镜面应尽量调至铅直，标尺刻度从 0 cm 向上递增；初始读数 <i>n</i>₀ 需调至 5 cm 以下。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab2/telescope-front.jpg" target="_blank" rel="noopener" title="查看望远镜与辅助镜原图">
+            <img src="instruments/lab2/telescope-front.jpg" loading="lazy" alt="望远镜与侧旁辅助调节反射镜实物照片。">
+          </a>
+          <figcaption><strong>望远镜与辅助调节反射镜</strong><p>左侧黑色板后为辅助调节反射镜，与光杠杆平面镜形成双反射光路，使偏转角增至 4<i>θ</i>。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab2/telescope-view.jpg" target="_blank" rel="noopener" title="查看望远镜视场读数原图">
+            <img src="instruments/lab2/telescope-view.jpg" loading="lazy" alt="望远镜目镜中清晰的标尺刻度、中央十字叉丝及上下视距丝实拍图。">
+          </a>
+          <figcaption><strong>望远镜视场实拍图</strong><p>目镜中清晰可见标尺刻度与上下两根短视距丝（图中约为 13.7 cm 与 9.5 cm），用于视距法计算镜尺距 <i>R</i>。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab2/tools-box.jpg" target="_blank" rel="noopener" title="查看长度测量工具盒原图">
+            <img src="instruments/lab2/tools-box.jpg" loading="lazy" alt="螺旋测微器、游标卡尺和钢卷尺实物照片。">
+          </a>
+          <figcaption><strong>辅助长度量具</strong><p>根据不同长度量级与误差贡献选用不同精度量具：千分尺测 <i>d</i>、卡尺测 <i>b</i>、钢卷尺测 <i>L</i>。</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="2" hidden>
+      <small>实验原理 · 一</small>
+      <h2>拉伸法与光杠杆双反射放大原理</h2>
+      <p>利用胡克定律建立弹性模量 <i>E</i> 的表达式，并通过双反射光杠杆把微小的金属丝伸长量放大数十倍后读出。</p>
+      <div class="figgrid">
+        <figure>
+          <svg viewBox="0 0 440 215" role="img" aria-label="金属丝拉伸胡克定律示意图">
+            <rect x="0" y="0" width="440" height="215" fill="#10272d"/>
+            <rect x="92" y="18" width="110" height="12" rx="2" fill="#63807c"/>
+            <line x1="147" y1="30" x2="147" y2="122" stroke="#d5e5de" stroke-width="5"/>
+            <line x1="147" y1="122" x2="147" y2="152" stroke="#ffcf75" stroke-width="5" stroke-dasharray="5,3"/>
+            <rect x="131" y="152" width="32" height="24" rx="4" fill="#d4a44d" stroke="#ffe199"/>
+            <text x="147" y="168" fill="#1c2719" font-size="11" font-weight="700" text-anchor="middle">F=mg</text>
+            <line x1="108" y1="30" x2="108" y2="122" stroke="#9be5b0" stroke-width="1.3"/>
+            <text x="96" y="80" fill="#9be5b0" font-size="12" text-anchor="end">L</text>
+            <line x1="176" y1="122" x2="176" y2="152" stroke="#ffcf75" stroke-width="1.5"/>
+            <text x="184" y="141" fill="#ffcf75" font-size="12">ΔL</text>
+            <text x="236" y="54" fill="#dff0e6" font-size="13.5" font-weight="700">胡克定律（弹性限度内）</text>
+            <text x="236" y="86" fill="#ffdc8c" font-size="15">F / S = E · (ΔL / L)</text>
+            <text x="236" y="114" fill="#b8d8cb" font-size="13">截面积：S = πd² / 4</text>
+            <text x="236" y="148" fill="#a5f0be" font-size="14.5" font-weight="700">E = 4FL / (πd²ΔL)</text>
+            <text x="236" y="176" fill="#9abcb0" font-size="11.5">例：L=65 cm, d=0.8 mm, F=9.8 N</text>
+            <text x="236" y="194" fill="#9abcb0" font-size="11.5">真实伸长 ΔL 极小，需光杠杆放大</text>
+          </svg>
+          <figcaption>图 1　用拉伸法测量金属丝弹性模量的力学模型</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 440 215" role="img" aria-label="双反射光杠杆放大光路几何示意图">
+            <rect x="0" y="0" width="440" height="215" fill="#10272d"/>
+            <!-- Scale -->
+            <rect x="114" y="24" width="10" height="148" fill="#eef0e5" stroke="#6f877f"/>
+            <text x="119" y="17" fill="#dff0e6" font-size="10.5" text-anchor="middle">标尺</text>
+            <!-- Optical lever mirror -->
+            <line x1="94" y1="68" x2="94" y2="152" stroke="#658682" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <line x1="87" y1="68" x2="101" y2="152" stroke="#85e0ff" stroke-width="3.2"/>
+            <text x="72" y="64" fill="#85e0ff" font-size="10.5" text-anchor="middle">光杠杆镜</text>
+            <!-- Lever arm -->
+            <line x1="34" y1="158" x2="98" y2="152" stroke="#dcece3" stroke-width="2.5"/>
+            <line x1="34" y1="158" x2="34" y2="174" stroke="#f2c66d" stroke-width="1.5"/>
+            <text x="34" y="188" fill="#ffdc8c" font-size="10.5" text-anchor="middle">ΔL</text>
+            <text x="66" y="171" fill="#a8d8c4" font-size="10.5" text-anchor="middle">b</text>
+            <!-- Aux mirror -->
+            <line x1="316" y1="54" x2="316" y2="146" stroke="#93e5c7" stroke-width="3.6"/>
+            <text x="316" y="45" fill="#93e5c7" font-size="10.5" text-anchor="middle">调节反射镜</text>
+            <!-- Telescope -->
+            <rect x="356" y="140" width="54" height="22" rx="4" fill="#60805c" stroke="#bfd6b2"/>
+            <text x="383" y="133" fill="#cfe3c5" font-size="10.5" text-anchor="middle">望远镜</text>
+            <!-- Folded rays -->
+            <polyline points="356,151 96,120 315,104 92,92 124,42" fill="none" stroke="#ffae69" stroke-width="1.9"/>
+            <polyline points="356,151 96,120 315,126 95,126 124,148" fill="none" stroke="#ffe188" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <text x="134" y="152" fill="#ffe188" font-size="10.5">n₀</text>
+            <text x="134" y="46" fill="#ffae69" font-size="10.5">n₁</text>
+            <text x="206" y="84" fill="#ffae69" font-size="11.5" font-weight="700" text-anchor="middle">总偏转角 4θ</text>
+            <!-- R dimension -->
+            <line x1="98" y1="184" x2="316" y2="184" stroke="#9fc4b6" stroke-width="1.3"/>
+            <text x="207" y="200" fill="#b8d9cb" font-size="11.5" text-anchor="middle">R（光杠杆镜到调节反射镜距离）</text>
+          </svg>
+          <figcaption>图 2　双反射光杠杆放大光路（放大率 4R/b）</figcaption>
+        </figure>
+      </div>
+      <h3>1. 用拉伸法测量金属丝的弹性模量</h3>
+      <p>设金属丝原长为 <i>L</i>、直径为 <i>d</i>（横截面积 <i>S</i> = π<i>d</i>²/4），在弹性限度内受铅直拉力 <i>F</i> 作用后伸长 Δ<i>L</i>。由胡克定律：</p>
+      <p class="equ">F / S = E · (ΔL / L)　⇒　E = 4FL / (πd²ΔL)　<span>E 仅与材料结构、成分、工艺和温度有关</span></p>
+      <h3>2. 用光杠杆放大法测量微小长度变化</h3>
+      <p>光杠杆前两足置于固定槽，后足放在随钢丝下移的夹头上，臂长为 <i>b</i>。钢丝伸长 δ<i>L</i> 时镜面转过微角 <i>θ</i> ≈ tan<i>θ</i> = δ<i>L</i>/<i>b</i>。因光线在光杠杆平面镜与望远镜旁的辅助调节反射镜之间发生<strong>两次反射</strong>，出射光线总偏转角为 4<i>θ</i>：</p>
+      <p class="equ">δn ≈ R · tan(4θ) ≈ 4Rθ = (4R / b)·δL　⇒　δL = (b / 4R)·δn</p>
+      <ol class="mathsteps">
+        <li><b>光杠杆放大率：</b><i>K</i> = 4<i>R</i> / <i>b</i>（与普通单反射 2<i>R</i>/<i>b</i> 不同，本实验双反射放大率加倍）。</li>
+        <li><b>金属丝弹性模量计算公式：</b>将 δ<i>L</i> = (<i>b</i>/4<i>R</i>)·δ<i>n</i> 代入拉伸法公式得：<b><i>E</i> = 16<i>FLR</i> / (π<i>bd</i>²δ<i>n</i>)</b>。</li>
+        <li><b>视距法测镜尺距 <i>R</i>：</b>读取望远镜上、下视距丝所对标尺读数 <i>x</i>₂、<i>x</i>₁（cm），则 <b><i>R</i> = (1/3)(<i>x</i>₂ − <i>x</i>₁) × 100</b>（cm）。</li>
+      </ol>
+    </div>
+
+    <div class="card prep-unit" data-panel="3" hidden>
+      <small>实验原理 · 二</small>
+      <h2>逐差法、不确定度合成与计算机作图法</h2>
+      <p>按照大学物理实验报告（上册）第 13–15 页与课件要求，完成直接/间接测量不确定度计算与线性拟合分析。</p>
+      <h3>① 逐差法求平均标尺变化量 δn</h3>
+      <ol class="mathsteps">
+        <li>对同一砝码质量下的增力读数 <i>n<sub>i</sub></i> 与减力读数 <i>n<sub>i</sub></i><sup>#</sup> 取平均值：<i>n̄<sub>i</sub></i> = (<i>n<sub>i</sub></i> + <i>n<sub>i</sub></i><sup>#</sup>) / 2（<i>i</i> = 1, 2, …, 10）。</li>
+        <li>将 10 组平均读数分为前后两组配对作差：<b>δ<i>n</i>'<sub><i>i</i></sub> = <i>n̄</i><sub><i>i</i>+5</sub> − <i>n̄<sub>i</sub></i></b>（<i>i</i> = 1, 2, …, 5，对应增加 5 块砝码）。</li>
+        <li>求平均逐差值与单块砝码引起的标尺变化量：<b>δ<i>n</i> = (1/5)·δ<i>n</i>'̄</b>（cm）。</li>
+      </ol>
+      <h3>② 直接测量量与间接测量量的不确定度合成</h3>
+      <ol class="mathsteps">
+        <li><b>直径 <i>d</i>（<i>n</i> = 6 次，mm）：</b><i>d<sub>i</sub></i> = <i>d</i>'<sub><i>i</i></sub> − <i>d</i>₀，<i>S<sub>d</sub></i> = √[ ∑(<i>d<sub>i</sub></i> − <i>d̄</i>)² / (6−1) ]，<b>Δ<sub><i>d</i></sub> = √(<i>S<sub>d</sub></i>² + Δ<sub>仪</sub>²)</b>（Δ<sub>仪</sub> = 0.004 mm）。</li>
+        <li><b>逐差值 δ<i>n</i>'（5 组，cm）：</b><i>S</i><sub>δ<i>n</i>'</sub> = √[ ∑(δ<i>n</i>'<sub><i>i</i></sub> − δ<i>n</i>'̄)² / (5−1) ]，<b>Δ<sub>δ<i>n</i>'</sub> = √(<i>S</i><sub>δ<i>n</i>'</sub>² + Δ<sub>仪</sub>²)</b>（<strong>Δ<sub>仪</sub> = 0.03 cm</strong>，注意原实验报告第 14 页印刷错标为 mm，已按课件第 18、20 页订正为 cm）。</li>
+        <li><b>其余量仪器误差：</b>Δ<sub><i>L</i></sub> = 5 mm，Δ<sub><i>R</i></sub> = 20 mm（2 cm），Δ<sub><i>b</i></sub> = 0.5 mm，Δ<sub><i>m</i></sub>/<i>m</i> = 3.0%。</li>
+        <li><b>相对不确定度合成：</b>Δ<sub><i>E</i></sub> / <i>E</i> = √[ (Δ<sub><i>L</i></sub>/<i>L</i>)² + (Δ<sub><i>R</i></sub>/<i>R</i>)² + (Δ<sub><i>b</i></sub>/<i>b</i>)² + 4(Δ<sub><i>d</i></sub>/<i>d̄</i>)² + (Δ<sub>δ<i>n</i>'</sub>/δ<i>n</i>'̄)² + (Δ<sub><i>m</i></sub>/<i>m</i>)² ]，绝对不确定度 Δ<sub><i>E</i></sub> = <i>Ē</i>·(Δ<sub><i>E</i></sub>/<i>E</i>)。</li>
+      </ol>
+      <h3>③ 计算机作图法（Excel / Origin 线性拟合）</h3>
+      <p>以砝码总质量 <i>m</i>（kg）为横轴、标尺平均读数 <i>n̄<sub>i</sub></i>（cm）为纵轴绘制散点图并作直线拟合，理论关系为：</p>
+      <p class="equ">n<sub>i</sub> = [16LRg / (πbd²E)]·m + n₀　⇒　斜率 k = 16LRg / (πbd²E)　⇒　E = 16LRg / (πbd²k)</p>
+      <div class="rule-box">
+        <div class="rule-card">
+          <h4>作图规范要求</h4>
+          <p>标出<b>图名</b>、<b>坐标轴物理量及单位</b>、<b>原始数据点</b>清晰，并写出<b>线性拟合方程</b>（如 <code>y = kx + n₀</code>）。</p>
+        </div>
+        <div class="rule-card">
+          <h4>有效数字与不确定度修约</h4>
+          <p>测量值遵循“四舍六入五凑偶”；不确定度首位 <code>1、2、3</code> 取 2 位有效数字，<code>4–9</code> 取 1 位有效数字，只进不舍、隔零不进。</p>
+        </div>
+      </div>
+      <details>
+        <summary>查看本页标准模拟算例参考数值</summary>
+        <p><strong>参数：</strong><i>d̄</i> = 0.826 mm（Δ<sub><i>d</i></sub> ≈ 0.005 mm），<i>L</i> = 655 mm，<i>R</i> = 1400 mm（<i>x</i>₁ = 9.50 cm, <i>x</i>₂ = 13.70 cm），<i>b</i> = 73.90 mm，<i>m</i> = 1000 g（Δ<i>m</i>/<i>m</i> = 3.0%）。</p>
+        <p><strong>逐差结果：</strong>δ<i>n</i>'̄ = 2.290 cm，δ<i>n</i> = 0.4580 cm ⇒ <i>Ē</i> ≈ 1.982×10¹¹ Pa，Δ<sub><i>E</i></sub>/<i>E</i> ≈ 3.88%，Δ<sub><i>E</i></sub> ≈ 0.077 → 0.08×10¹¹ Pa，<b><i>E</i> = (1.98 ± 0.08)×10¹¹ Pa</b>。</p>
+        <p><strong>作图拟合：</strong>斜率 <i>k</i> ≈ 0.4580 cm/kg（单位换算 ×10⁻² m/kg 后），得 <i>E</i><sub>图解</sub> ≈ 1.982×10¹¹ Pa。</p>
+      </details>
+    </div>
+
+    <div data-panel="4" hidden>
+      <div class="layout">
+        <article>
+          <div class="stage">
+            <div class="scenehead">
+              <small>光杠杆与弹性模量演示台</small>
+              <span id="number"></span>
+            </div>
+            <h2 id="title"></h2>
+            <canvas id="scene" width="880" height="330" aria-label="光杠杆双反射放大、望远镜调焦消视差与增减砝码逐差法教学动画"></canvas>
+            <p id="caption"></p>
+            <div class="controls">
+              <button id="play">播放演示</button>
+              <button id="back">上一步</button>
+              <button id="next">下一步</button>
+              <label>进度 <input type="range" id="timeline" min="0" max="100" value="0"></label>
+            </div>
+          </div>
+          <div class="card">
+            <small>动手验证</small>
+            <h3 id="question"></h3>
+            <div id="answers"></div>
+            <p id="feedback" role="status"></p>
+          </div>
+        </article>
+        <aside>
+          <div class="card menu">
+            <small>本次预习</small>
+            <h2>演示目录</h2>
+            <div id="lessons"></div>
+          </div>
+          <div class="card">
+            <small>教材导读</small>
+            <h3 id="pageName"></h3>
+            <p id="guide"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <details class="card" id="materials">
+      <summary>补充教学图</summary>
+      <label>添加补充教学图 <input type="file" id="material" accept="image/jpeg,image/png,image/webp"></label>
+      <img id="materialView" hidden alt="补充教学图">
+      <label>图片导读或观察任务<textarea id="materialText" placeholder="请学生在这张图上找到什么？"></textarea></label>
+      <button id="exportLesson">导出图文教学包</button>
+      <label>打开教师分享的图文教学包<input id="importLesson" type="file" accept=".json"></label>
+      <p id="packStatus" role="status"></p>
+    </details>
+  </section>
+
+  <section id="measure" hidden>
+    <section id="record">
+      <h2>数据记录（表 2-1、表 2-2 与表 2-3）</h2>
+      <label>数据来源 <select id="mode"><option value="real">课堂实测</option><option value="demo">模拟练习（标准算例）</option></select></label>
+      <label>实验日期 <input id="labDate" type="date"></label>
+      <label>专业 <input id="major"></label>
+      <label>仪器组号 <input id="instrument"></label>
+      <div id="readingHint" role="status"></div>
+
+      <h3>表 2-1　用螺旋测微器测金属丝直径 <i>d</i>（单位：mm）</h3>
+      <div class="zero-row">
+        <label>螺旋测微器零点值 <i>d</i>₀ = <input id="dZeroMm" type="number" step="0.001" min="-1" max="1" value="0.000"> mm</label>
+        <span>；分度值 0.01 mm；Δ仪 = 0.004 mm</span>
+      </div>
+      <div class="scroll">
+        <table id="diameterTable" class="lab2-table">
+          <thead>
+            <tr>
+              <th>测量量 / mm</th>
+              <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th>
+              <th><i>d̄</i> / mm</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3>表 2-2　测量 <i>L</i>、<i>R</i>、<i>b</i> 与单块砝码质量</h3>
+      <div class="zero-row">
+        <label>游标卡尺零点 <i>d</i>₀ = <input id="caliperZeroMm" type="number" step="0.02" min="-2" max="2" value="0.00"> mm</label>
+        <span id="caliperNote">Δb = 0.5 mm</span>
+        <label>视距丝 <i>x</i>₁ = <input id="x1" type="number" step="0.01" placeholder="9.50"> cm</label>
+        <label><i>x</i>₂ = <input id="x2" type="number" step="0.01" placeholder="13.70"> cm</label>
+        <span>⇒ <i>R</i> = <output id="stadiaOut">—</output></span>
+        <button type="button" id="applyStadia">按视距法填入 R</button>
+      </div>
+      <div class="scroll">
+        <table id="paramTable" class="lab2-table lab2-params">
+          <thead>
+            <tr>
+              <th><i>L</i> / mm</th><th>Δ<sub><i>L</i></sub> / mm</th>
+              <th><i>R</i> / mm</th><th>Δ<sub><i>R</i></sub> / mm</th>
+              <th><i>b</i> / mm</th><th>Δ<sub><i>b</i></sub> / mm</th>
+              <th><i>m</i> / g</th><th>Δ<i>m</i>/<i>m</i> (%)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3>表 2-3　增减砝码时，望远镜中标尺相应的读数（单位：cm）</h3>
+      <div class="scroll">
+        <table id="scaleTable" class="lab2-table">
+          <thead>
+            <tr>
+              <th rowspan="2">次 <i>i</i></th>
+              <th rowspan="2">砝码 / kg</th>
+              <th colspan="3">望远镜读数 / cm</th>
+              <th rowspan="2" class="pair-sep">次 <i>i</i>+5</th>
+              <th rowspan="2">砝码 / kg</th>
+              <th colspan="3">望远镜读数 / cm</th>
+              <th rowspan="2">逐差值 δ<i>n</i>'<sub><i>i</i></sub> / cm</th>
+            </tr>
+            <tr>
+              <th><i>n<sub>i</sub></i>（加）</th><th><i>n<sub>i</sub></i><sup>#</sup>（减）</th><th><i>n̄<sub>i</sub></i></th>
+              <th><i>n</i><sub><i>i</i>+5</sub>（加）</th><th><i>n</i><sub><i>i</i>+5</sub><sup>#</sup>（减）</th><th><i>n̄</i><sub><i>i</i>+5</sub></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><small>注：开始减力前应多加 1.000 kg 砝码平衡 2 min 后再减掉；每次加减后等待约 30 s 再读数。标尺仪器误差 Δ仪 = 0.03 cm。</small></p>
+    </section>
+
+    <section>
+      <details>
+        <summary>数据处理与核对（查看参考答案前完成）</summary>
+        <p>请分别用<strong>逐差法</strong>和<strong>线性拟合（作图法）</strong>计算弹性模量（以 10¹¹ Pa 为单位输入 <i>E</i> 与 Δ<sub><i>E</i></sub>，斜率 <i>k</i> 单位为 cm/kg）：</p>
+        <div class="check-grid">
+          <label>逐差法 <i>Ē</i> / (10¹¹ Pa) <input id="eMeanInput" type="number" step="any" placeholder="1.982"></label>
+          <label>不确定度 Δ<sub><i>E</i></sub> / (10¹¹ Pa) <input id="eUncInput" type="number" step="any" placeholder="0.08"></label>
+          <label>拟合直线斜率 <i>k</i> / (cm·kg⁻¹) <input id="slopeInput" type="number" step="any" placeholder="0.458"></label>
+          <label>作图法 <i>E</i><sub>图解</sub> / (10¹¹ Pa) <input id="eFitInput" type="number" step="any" placeholder="1.982"></label>
+        </div>
+        <button id="check">核对计算结果</button>
+        <output id="mathFeedback" aria-live="polite"></output>
+        <details>
+          <summary>需要计算提示</summary>
+          逐差法：δ<i>n</i> = (1/5)·δ<i>n</i>'̄（cm），换算 <i>L, R, b, d</i> 为 m、δ<i>n</i> 为 m 后代入 <i>Ē</i> = 16<i>FLR</i> / (π<i>bd̄</i>²δ<i>n</i>)，其中 <i>F</i> = (<i>m</i>/1000)×9.80 N。<br>
+          作图法：斜率 <i>k</i>（cm/kg）换算为 <i>k</i>×10⁻² m/kg 后代入 <i>E</i> = 16<i>LRg</i> / (π<i>bd̄</i>²·<i>k</i><sub>SI</sub>)。
+        </details>
+      </details>
+    </section>
+
+    <section>
+      <details>
+        <summary>计算机作图法拟合图与 6 项不确定度贡献分析</summary>
+        <p>以砝码质量 <i>m</i> (kg) 为横轴、标尺平均读数 <i>n̄<sub>i</sub></i> (cm) 为纵轴自动拟合直线，并给出各直接测量量对总相对不确定度的平方贡献占比。</p>
+        <div id="plot">填写表 2-3 的增减砝码标尺读数后显示线性拟合图。</div>
+        <h3>计算结果汇总与误差分配</h3>
+        <div id="stats"></div>
+      </details>
+    </section>
+
+    <section>
+      <h2>实验现象观察与误差分析</h2>
+      <label for="note">记录调平与消除视差过程、增减砝码读数差异（弹性滞后）以及测量中遇到的主要误差来源。</label>
+      <textarea id="note"></textarea>
+    </section>
+  </section>
+
+  <section id="extension" hidden aria-labelledby="extensionTitle">
+    <div class="card coming-soon">
+      <span class="badge">暂未开放</span>
+      <h2 id="extensionTitle">扩展模块 · 未开放</h2>
+      <p>实验二「金属弹性模量的测量」的扩展演示与拓展讨论内容正在准备中，目前暂未开放。</p>
+      <p>你可以直接点击下方「下一环节 →」前往第 8 环节预览、打印或导出实验报告（不影响报告解锁）。</p>
+    </div>
+  </section>
+
+  <section id="report" hidden>
+    <div class="layout">
+      <article class="card">
+        <h2>导出实验报告</h2>
+        <fieldset id="thinking">
+          <legend>教材思考题</legend>
+        </fieldset>
+        <label>分析与讨论<textarea id="analysis" placeholder="可以从实验结果、实验背景、实验原理、实验仪器、实验方法、实验应用等方面进行分析与拓展讨论。"></textarea></label>
+        <label>上传光杠杆光路草图、Excel/Origin 拟合图或推导草稿<input type="file" id="figure" accept="image/jpeg,image/png,image/webp"></label>
+        <img id="figureView" hidden alt="学生上传的作品">
+        <button id="submit">生成作业文件</button>
+        <p id="submitStatus" role="status"></p>
+      </article>
+      <aside class="card">
+        <small>作业交接</small>
+        <h3>查看批注与订正</h3>
+        <p>草稿保存在当前浏览器。把生成的作业文件交给老师；收到批改文件后在此打开。需要订正时修改报告，再提交新版。</p>
+        <input id="receive" type="file" accept=".json">
+        <p id="returned" role="status"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="teacher" hidden>
+    <div class="card">
+      <small>教师工作台</small>
+      <h2>批改一份实验报告</h2>
+      <p>打开学生交来的金属弹性模量作业文件，查看预习作答、表 2-1 至表 2-3 原始读数、逐差法与线性拟合结果及思考题。批改文件可发回学生。</p>
+      <input id="incoming" type="file" accept=".json">
+      <p id="teacherMessage" role="status"></p>
+      <div id="grading" hidden>
+        <h3 id="studentName"></h3>
+        <div id="evidence"></div>
+        <label>批注位置
+          <select id="target">
+            <option>预习作答</option>
+            <option>表 2-1~2-3 原始读数</option>
+            <option>光杠杆原理示意图</option>
+            <option>数据处理与不确定度</option>
+            <option>教材思考题</option>
+            <option>分析与讨论</option>
+          </select>
+        </label>
+        <label>给学生的批注<textarea id="comment"></textarea></label>
+        <label>成绩（0–100）<input id="score" type="number" min="0" max="100"></label>
+        <label>处理结果
+          <select id="decision">
+            <option>退回订正</option>
+            <option>通过</option>
+          </select>
+        </label>
+        <button id="grade">导出批改文件</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="card" id="advance" hidden>
+    <button id="continue">下一环节 →</button>
+  </div>
+</main>
+
+<div id="pasteNotice" role="status" hidden></div>
+
+<template id="processingTemplate">
+  <section class="processing-sheet" aria-label="数据处理模板">
+    <p><strong>2. 数据处理（含数据处理过程；绘图要标出图名、坐标轴对应的物理量及单位；注意测量结果及其不确定度的有效位数）</strong></p>
+    <div>
+      <p><strong>（1）代入数据计算金属丝的弹性模量（逐差法）：</strong></p>
+      <p class="sheet-equation">
+        <math><mover><mi>E</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><mn>16</mn><mi>F</mi><mi>L</mi><mi>R</mi></mrow><mrow><mi>π</mi><mi>b</mi><msup><mover><mi>d</mi><mo>¯</mo></mover><mn>2</mn></msup><msub><mi>δ</mi><mi>n</mi></msub></mrow></mfrac></math>（式中 <i>F</i> 为 1 kg 力，<i>F</i> = <i>mg</i>）；　
+        <math><mover><mi>d</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>6</mn></munderover><msub><mi>d</mi><mi>i</mi></msub></math>；　
+        <math><msub><mi>δ</mi><mi>n</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mover><msubsup><mi>δ</mi><msub><mi>n</mi><mi>i</mi></msub><mo>'</mo></msubsup><mo>¯</mo></mover></math>
+      </p>
+    </div>
+    <div>
+      <p><strong>（2）计算直接测量量的不确定度：</strong></p>
+      <p class="sheet-equation">
+        <math><msub><mi>Δ</mi><mi>d</mi></msub><mo>=</mo><msqrt><msubsup><mi>S</mi><mi>d</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>Δ</mi><mtext>仪</mtext><mn>2</mn></msubsup></msqrt></math>（Δ<sub>仪</sub> = 0.004 mm），　
+        <math><msub><mi>S</mi><mi>d</mi></msub><mo>=</mo><msqrt><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>6</mn></munderover><msup><mrow><mo>(</mo><msub><mi>d</mi><mi>i</mi></msub><mo>−</mo><mover><mi>d</mi><mo>¯</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>6</mn><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt></math>
+      </p>
+      <p class="sheet-equation">
+        <math><msub><mi>Δ</mi><msubsup><mi>δ</mi><mi>n</mi><mo>'</mo></msubsup></msub><mo>=</mo><msqrt><msubsup><mi>S</mi><msubsup><mi>δ</mi><mi>n</mi><mo>'</mo></msubsup><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>Δ</mi><mtext>仪</mtext><mn>2</mn></msubsup></msqrt></math>（Δ<sub>仪</sub> = 0.03 cm），　
+        <math><msub><mi>S</mi><msubsup><mi>δ</mi><mi>n</mi><mo>'</mo></msubsup></msub><mo>=</mo><msqrt><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>5</mn></munderover><msup><mrow><mo>(</mo><msubsup><mi>δ</mi><msub><mi>n</mi><mi>i</mi></msub><mo>'</mo></msubsup><mo>−</mo><mover><msubsup><mi>δ</mi><msub><mi>n</mi><mi>i</mi></msub><mo>'</mo></msubsup><mo>¯</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>5</mn><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt></math>
+      </p>
+    </div>
+    <div>
+      <p><strong>（3）计算间接测量量的不确定度与结果表示：</strong></p>
+      <p class="sheet-equation">
+        <math><mfrac><msub><mi>Δ</mi><mi>E</mi></msub><mi>E</mi></mfrac><mo>=</mo><msqrt><msup><mrow><mo>(</mo><mfrac><msub><mi>Δ</mi><mi>L</mi></msub><mi>L</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mfrac><msub><mi>Δ</mi><mi>R</mi></msub><mi>R</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mfrac><msub><mi>Δ</mi><mi>b</mi></msub><mi>b</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>4</mn><msup><mrow><mo>(</mo><mfrac><msub><mi>Δ</mi><mi>d</mi></msub><mover><mi>d</mi><mo>¯</mo></mover></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mfrac><msub><mi>Δ</mi><msubsup><mi>δ</mi><mi>n</mi><mo>'</mo></msubsup></msub><mover><msubsup><mi>δ</mi><mi>n</mi><mo>'</mo></msubsup><mo>¯</mo></mover></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mfrac><msub><mi>Δ</mi><mi>m</mi></msub><mi>m</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup></msqrt></math>
+      </p>
+      <p>（4）测量结果表示：<i>E</i> = <i>Ē</i> ± Δ<sub><i>E</i></sub>（单位：Pa）　　（5）作图法斜率：<i>k</i> = 16<i>LRg</i> / (π<i>bd</i>²<i>E</i>)</p>
+    </div>
+  </section>
+</template>
+
+<footer>大学物理实验 · 力学与基础测量实验室</footer>
+
+<dialog id="login">
+  <form>
+    <h2>进入金属弹性模量实验室</h2>
+    <label>姓名<input name="student" required maxlength="50"></label>
+    <label>学号<input name="number" required maxlength="50"></label>
+    <label>课堂密码<input name="password" type="password" required></label>
+    <p role="status"></p>
+    <button>进入实验</button>
+    <button type="button" id="cancelLogin">返回书架</button>
+  </form>
+</dialog>
+
+<script src="course-config.js?v=20270101-lab2"></script>
+<script src="lab2-data.js?v=20270101-lab2"></script>
+<script src="lab2-validation.js?v=20270101-lab2"></script>
+<script src="lab2-sim.js?v=20270101-lab2"></script>
+<script src="lab2-measurement.js?v=20270101-lab2"></script>
+<script src="lab2-app.js?v=20270101-lab2"></script>
+</body>
+</html>
