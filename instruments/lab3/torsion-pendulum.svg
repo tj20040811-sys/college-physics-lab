@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="扭摆仪主机结构图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13343a"/>
+      <stop offset="100%" stop-color="#0d252a"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c9aa0"/>
+      <stop offset="50%" stop-color="#dcecef"/>
+      <stop offset="100%" stop-color="#5d797f"/>
+    </linearGradient>
+    <linearGradient id="darkMetal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a2c30"/>
+      <stop offset="55%" stop-color="#354e54"/>
+      <stop offset="100%" stop-color="#142326"/>
+    </linearGradient>
+    <linearGradient id="diskGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#223236"/>
+      <stop offset="40%" stop-color="#485d63"/>
+      <stop offset="100%" stop-color="#192529"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="14" fill="url(#bg)"/>
+  <g stroke="#1d4248" stroke-width="1">
+    <path d="M0 84H640M0 168H640M0 252H640M0 336H640"/>
+    <path d="M128 0V420M256 0V420M384 0V420M512 0V420"/>
+  </g>
+
+  <!-- Title -->
+  <text x="24" y="34" fill="#eaf4ed" font-family="system-ui,Microsoft YaHei,sans-serif" font-size="18" font-weight="700">扭摆仪主机结构示意图</text>
+  <text x="24" y="55" fill="#9fc4b6" font-family="system-ui,Microsoft YaHei,sans-serif" font-size="12.5">1-垂直轴　2-螺旋弹簧（蜗卷游丝）　3-气泡水平仪</text>
+
+  <!-- Base tripod -->
+  <path d="M180 356 L300 314 L420 356 L402 368 L300 342 L198 368 Z" fill="#d9dfd6" stroke="#7d9692" stroke-width="1.5"/>
+  <rect x="286" y="256" width="28" height="80" rx="4" fill="url(#metal)" stroke="#4c686e" stroke-width="1.2"/>
+
+  <!-- Leveling screws -->
+  <g>
+    <rect x="176" y="340" width="28" height="12" rx="4" fill="url(#metal)" stroke="#445c61"/>
+    <rect x="184" y="352" width="12" height="22" fill="#89a1a4"/>
+    <rect x="178" y="370" width="24" height="6" rx="3" fill="#2c4347"/>
+
+    <rect x="396" y="340" width="28" height="12" rx="4" fill="url(#metal)" stroke="#445c61"/>
+    <rect x="404" y="352" width="12" height="22" fill="#89a1a4"/>
+    <rect x="398" y="370" width="24" height="6" rx="3" fill="#2c4347"/>
+
+    <rect x="286" y="352" width="28" height="11" rx="4" fill="url(#metal)" stroke="#445c61"/>
+    <rect x="294" y="363" width="12" height="18" fill="#89a1a4"/>
+    <rect x="288" y="378" width="24" height="6" rx="3" fill="#2c4347"/>
+  </g>
+
+  <!-- C-frame clamp bracket -->
+  <path d="M214 190 H332 V206 H232 V246 H332 V262 H214 Q202 262 202 250 V202 Q202 190 214 190 Z" fill="url(#darkMetal)" stroke="#6c8d91" stroke-width="1.4"/>
+
+  <!-- Bubble level (3) -->
+  <g>
+    <ellipse cx="222" cy="186" rx="18" ry="6.5" fill="#d9eadc" stroke="#6f9288" stroke-width="1.4"/>
+    <circle cx="222" cy="186" r="3.4" fill="#95d89e" stroke="#2c6f47" stroke-width="1"/>
+  </g>
+
+  <!-- Vertical shaft (1) -->
+  <rect x="292" y="132" width="16" height="128" fill="url(#metal)" stroke="#445d62" stroke-width="1.2"/>
+
+  <!-- Spiral spring (2) -->
+  <g transform="translate(300,226)">
+    <rect x="-34" y="-14" width="68" height="28" rx="6" fill="#182a2e" stroke="#7c9aa0" stroke-width="1.2"/>
+    <path d="M-26 0 H26 M-28 -5 H28 M-28 5 H28 M-24 -10 H24 M-24 10 H24" stroke="#ffcf6b" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Carrier disk -->
+  <g>
+    <path d="M214 114 V142 A86 24 0 0 0 386 142 V114 Z" fill="url(#diskGrad)" stroke="#7ea2a8" stroke-width="1.5"/>
+    <ellipse cx="300" cy="114" rx="86" ry="24" fill="#324c52" stroke="#9ad0df" stroke-width="1.6"/>
+    <ellipse cx="300" cy="114" rx="66" ry="17" fill="#20353a" stroke="#698b91" stroke-width="1.2"/>
+    <circle cx="300" cy="114" r="5" fill="#cfe6ea"/>
+    <!-- Light blocking pin -->
+    <rect x="380" y="128" width="44" height="7" rx="3.5" fill="url(#metal)" stroke="#4f6c72" stroke-width="1"/>
+    <!-- Tighten arrow on disk -->
+    <path d="M262 145 Q300 156 340 145" fill="none" stroke="#ffdc8c" stroke-width="2.4" stroke-linecap="round"/>
+    <polygon points="346,143 335,139 338,149" fill="#ffdc8c"/>
+    <text x="275" y="160" fill="#ffdc8c" font-family="system-ui,Microsoft YaHei,sans-serif" font-size="11" font-weight="600">沿箭头拉紧方向</text>
+  </g>
+
+  <!-- Rotation angle indicator arc -->
+  <path d="M224 88 A92 32 0 0 1 376 88" fill="none" stroke="#c6f894" stroke-width="2" stroke-dasharray="5 4"/>
+  <polygon points="380,91 370,84 373,95" fill="#c6f894"/>
+  <text x="242" y="80" fill="#c6f894" font-family="system-ui,Microsoft YaHei,sans-serif" font-size="12.5" font-weight="600">初始摆角 θ₀ ≈ 90°–120°</text>
+
+  <!-- Callouts -->
+  <g font-family="system-ui,Microsoft YaHei,sans-serif" font-size="13.5">
+    <!-- 1 vertical shaft -->
+    <line x1="308" y1="184" x2="432" y2="184" stroke="#9ad0df" stroke-width="1.5"/>
+    <circle cx="308" cy="184" r="3.5" fill="#9ad0df"/>
+    <rect x="434" y="166" width="178" height="36" rx="8" fill="#1a4248" stroke="#9ad0df" stroke-width="1.2"/>
+    <text x="448" y="189" fill="#eaf4ed" font-weight="600">① 垂直轴（刚体转轴）</text>
+
+    <!-- 2 spiral spring -->
+    <line x1="334" y1="226" x2="432" y2="236" stroke="#ffdc8c" stroke-width="1.5"/>
+    <circle cx="334" cy="226" r="3.5" fill="#ffdc8c"/>
+    <rect x="434" y="218" width="182" height="36" rx="8" fill="#2c3a2d" stroke="#ffdc8c" stroke-width="1.2"/>
+    <text x="448" y="241" fill="#ffdc8c" font-weight="600">② 螺旋弹簧（M = −Kθ）</text>
+
+    <!-- 3 bubble level -->
+    <line x1="205" y1="184" x2="146" y2="146" stroke="#9ce3a5" stroke-width="1.5"/>
+    <circle cx="205" cy="184" r="3.5" fill="#9ce3a5"/>
+    <rect x="24" y="122" width="146" height="44" rx="8" fill="#183f37" stroke="#9ce3a5" stroke-width="1.2"/>
+    <text x="38" y="142" fill="#9ce3a5" font-weight="600">③ 气泡水平仪</text>
+    <text x="38" y="159" fill="#c7e4d5" font-size="11.5">气泡居中代表水平</text>
+
+    <!-- Blocking pin -->
+    <line x1="418" y1="131" x2="438" y2="112" stroke="#dcecef" stroke-width="1.5"/>
+    <circle cx="418" cy="131" r="3.5" fill="#dcecef"/>
+    <rect x="438" y="96" width="174" height="34" rx="8" fill="#1b3a40" stroke="#7ea2a8" stroke-width="1.2"/>
+    <text x="452" y="118" fill="#eaf4ed" font-weight="600">挡光杆（配光电门）</text>
+
+    <!-- Leveling screws -->
+    <line x1="414" y1="364" x2="452" y2="330" stroke="#b8d5c9" stroke-width="1.5"/>
+    <circle cx="414" cy="364" r="3.5" fill="#b8d5c9"/>
+    <rect x="434" y="302" width="182" height="46" rx="8" fill="#1a373c" stroke="#769993" stroke-width="1.2"/>
+    <text x="448" y="322" fill="#eaf4ed" font-weight="600">三颗调平底脚螺钉</text>
+    <text x="448" y="339" fill="#b8d5c9" font-size="11.5">调至水平以减小轴摩擦</text>
+
+    <!-- Bottom warning -->
+    <rect x="24" y="378" width="592" height="28" rx="6" fill="#2d2616" stroke="#c89a3c" stroke-width="1"/>
+    <text x="38" y="397" fill="#ffdc8c" font-size="12">提示：起初必须沿着箭头（拉紧）方向转动载物盘与弹簧；装卸金属盘或细杆时按箭头方向操作，切勿强行拆卸。</text>
+  </g>
+</svg>
