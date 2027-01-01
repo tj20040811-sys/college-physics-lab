@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-label="惠斯通直流单臂电桥标准电路与平衡条件示意图">
+  <rect width="680" height="400" rx="14" fill="#10272d"/>
+  <g stroke="rgba(180,220,200,0.06)" stroke-width="1">
+    <path d="M40 0V400M80 0V400M120 0V400M160 0V400M200 0V400M240 0V400M280 0V400M320 0V400M360 0V400M400 0V400M440 0V400M480 0V400M520 0V400M560 0V400M600 0V400M640 0V400"/>
+    <path d="M0 40H680M0 80H680M0 120H680M0 160H680M0 200H680M0 240H680M0 280H680M0 320H680M0 360H680"/>
+  </g>
+  <text x="28" y="34" fill="#dff0e6" font-size="18" font-weight="700" font-family="system-ui,'Microsoft YaHei',sans-serif">惠斯通单臂电桥（QJ23 型）工作原理电路图</text>
+
+  <!-- Bridge diamond lines -->
+  <g fill="none" stroke="#9fc8bc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="90" y1="175" x2="146" y2="136"/>
+    <line x1="194" y1="103" x2="245" y2="68"/>
+    <line x1="245" y1="68" x2="296" y2="103"/>
+    <line x1="344" y1="136" x2="400" y2="175"/>
+    <line x1="90" y1="175" x2="146" y2="214"/>
+    <line x1="194" y1="247" x2="245" y2="282"/>
+    <line x1="245" y1="282" x2="296" y2="247"/>
+    <line x1="344" y1="214" x2="400" y2="175"/>
+
+    <line x1="245" y1="68" x2="245" y2="122"/>
+    <line x1="245" y1="168" x2="245" y2="200"/>
+    <line x1="245" y1="200" x2="262" y2="230" stroke="#ffcf75" stroke-width="2.8"/>
+    <line x1="245" y1="234" x2="245" y2="282"/>
+
+    <polyline points="90,175 90,342 184,342"/>
+    <line x1="184" y1="342" x2="218" y2="328" stroke="#ffcf75" stroke-width="2.8"/>
+    <line x1="222" y1="342" x2="268" y2="342"/>
+    <polyline points="282,342 400,342 400,175"/>
+  </g>
+
+  <g transform="translate(170,120) rotate(-34.6)">
+    <rect x="-30" y="-11" width="60" height="22" rx="4" fill="#1b3f44" stroke="#8ad8e8" stroke-width="2.2"/>
+  </g>
+  <g transform="translate(320,120) rotate(34.6)">
+    <rect x="-30" y="-11" width="60" height="22" rx="4" fill="#2b3d35" stroke="#ffcf75" stroke-width="2.4"/>
+  </g>
+  <g transform="translate(170,230) rotate(34.6)">
+    <rect x="-30" y="-11" width="60" height="22" rx="4" fill="#1b3f44" stroke="#8ad8e8" stroke-width="2.2"/>
+  </g>
+  <g transform="translate(320,230) rotate(-34.6)">
+    <rect x="-30" y="-11" width="60" height="22" rx="4" fill="#1f453a" stroke="#a6f0b0" stroke-width="2.4"/>
+  </g>
+  <line x1="300" y1="258" x2="344" y2="202" stroke="#cced99" stroke-width="2.2"/>
+  <polygon points="348,197 338,202 344,208" fill="#cced99"/>
+
+  <circle cx="245" cy="145" r="23" fill="#143238" stroke="#9be6c0" stroke-width="2.4"/>
+  <text x="245" y="151" fill="#e8f7ee" font-size="18" font-weight="700" text-anchor="middle" font-family="Georgia,serif">G</text>
+
+  <line x1="268" y1="324" x2="268" y2="360" stroke="#ffdf8e" stroke-width="2.4"/>
+  <line x1="282" y1="333" x2="282" y2="351" stroke="#ffdf8e" stroke-width="4.4"/>
+
+  <g fill="#dff0e6">
+    <circle cx="90" cy="175" r="4.5"/>
+    <circle cx="400" cy="175" r="4.5"/>
+    <circle cx="245" cy="68" r="4.5"/>
+    <circle cx="245" cy="282" r="4.5"/>
+    <circle cx="245" cy="200" r="3.2" fill="#ffcf75"/>
+    <circle cx="245" cy="234" r="3.2" fill="#ffcf75"/>
+    <circle cx="184" cy="342" r="3.2" fill="#ffcf75"/>
+    <circle cx="222" cy="342" r="3.2" fill="#ffcf75"/>
+  </g>
+
+  <g fill="#eef7f1" font-size="15" font-weight="700" font-family="system-ui,'Microsoft YaHei',sans-serif">
+    <text x="72" y="180" text-anchor="end">A</text>
+    <text x="416" y="180">B</text>
+    <text x="245" y="54" text-anchor="middle">C</text>
+    <text x="245" y="304" text-anchor="middle">D</text>
+    <text x="138" y="106" fill="#9de3f2">R₁</text>
+    <text x="348" y="106" fill="#ffdf8e">Rₓ (待测)</text>
+    <text x="134" y="264" fill="#9de3f2">R₂</text>
+    <text x="352" y="264" fill="#b4f4be">R₀ (四位比较臂)</text>
+    <text x="268" y="222" fill="#ffcf75" font-size="13.5">开关 G（跃按）</text>
+    <text x="198" y="366" fill="#ffcf75" font-size="13.5" text-anchor="middle">开关 B（勿锁住）</text>
+    <text x="275" y="378" fill="#ffdf8e" font-size="14" text-anchor="middle">E</text>
+  </g>
+
+  <g fill="#9be5b0" font-size="12.5" font-family="system-ui,sans-serif">
+    <text x="112" y="144">I₁ ↗</text>
+    <text x="112" y="218">I₂ ↘</text>
+  </g>
+
+  <rect x="448" y="64" width="208" height="292" rx="12" fill="#153238" stroke="#487169" stroke-width="1.6"/>
+  <text x="466" y="92" fill="#cced99" font-size="15" font-weight="700" font-family="system-ui,'Microsoft YaHei',sans-serif">平衡条件与核心公式</text>
+  <line x1="466" y1="104" x2="638" y2="104" stroke="#365c57"/>
+  <g fill="#e4f3ea" font-size="13.5" font-family="system-ui,'Microsoft YaHei',sans-serif">
+    <text x="466" y="130">① 平衡条件（U_C = U_D）：</text>
+    <text x="476" y="154" fill="#ffdf8e" font-size="15" font-weight="700">R₁ / R₂ = Rₓ / R₀</text>
+    <text x="476" y="178" fill="#b4f4be" font-size="15" font-weight="700">Rₓ = (R₁ / R₂)·R₀ = C·R₀</text>
+    <text x="466" y="206">② 比例臂倍率：C = R₁ / R₂</text>
+    <text x="476" y="226" fill="#a8c9bc" font-size="12">使 R₀ 读满 4 位有效数字</text>
+    <text x="466" y="256">③ 电桥灵敏度：</text>
+    <text x="476" y="280" fill="#9de3f2" font-size="14.5" font-weight="700">s = Δn / (ΔR₀ / R₀)</text>
+    <text x="466" y="310">④ 不确定度估算：</text>
+    <text x="474" y="334" fill="#ffba8c" font-size="13.5" font-weight="700">ΔRₓ = Rₓ·a% + Rₓ·0.2/s</text>
+  </g>
+</svg>

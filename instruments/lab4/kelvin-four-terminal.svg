@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-label="四端钮电阻接线与开尔文双臂电桥原理电路图">
+  <rect width="680" height="400" rx="14" fill="#10272d"/>
+  <g stroke="rgba(180,220,200,0.06)" stroke-width="1">
+    <path d="M40 0V400M80 0V400M120 0V400M160 0V400M200 0V400M240 0V400M280 0V400M320 0V400M360 0V400M400 0V400M440 0V400M480 0V400M520 0V400M560 0V400M600 0V400M640 0V400"/>
+    <path d="M0 40H680M0 80H680M0 120H680M0 160H680M0 200H680M0 240H680M0 280H680M0 320H680M0 360H680"/>
+  </g>
+  <text x="26" y="32" fill="#dff0e6" font-size="17" font-weight="700" font-family="system-ui,'Microsoft YaHei',sans-serif">四端钮电阻与开尔文双臂电桥（QJ44 型）消除附加电阻原理</text>
+
+  <!-- Left panel: Four-terminal resistor -->
+  <rect x="22" y="48" width="240" height="330" rx="12" fill="#132e34" stroke="#3f6661" stroke-width="1.5"/>
+  <text x="142" y="74" fill="#cced99" font-size="14.5" font-weight="700" text-anchor="middle" font-family="system-ui,'Microsoft YaHei',sans-serif">① 四端钮低值电阻</text>
+
+  <rect x="92" y="138" width="100" height="34" rx="4" fill="#2c4b41" stroke="#ffcf75" stroke-width="2.4"/>
+  <text x="142" y="128" fill="#ffdf8e" font-size="15" font-weight="700" text-anchor="middle">Rₓ（金属棒）</text>
+
+  <g stroke="#9de3f2" stroke-width="2.2" fill="none">
+    <line x1="36" y1="155" x2="54" y2="155"/>
+    <polyline points="54,155 58,148 64,162 70,148 76,162 80,155"/>
+    <line x1="80" y1="155" x2="92" y2="155"/>
+
+    <line x1="192" y1="155" x2="204" y2="155"/>
+    <polyline points="204,155 208,148 214,162 220,148 226,162 230,155"/>
+    <line x1="230" y1="155" x2="248" y2="155"/>
+  </g>
+  <text x="34" y="146" fill="#9de3f2" font-size="13" font-weight="700">C₁</text>
+  <text x="242" y="146" fill="#9de3f2" font-size="13" font-weight="700">C₂</text>
+  <text x="67" y="140" fill="#ff9e80" font-size="12" text-anchor="middle">r₁</text>
+  <text x="217" y="140" fill="#ff9e80" font-size="12" text-anchor="middle">r₂</text>
+
+  <circle cx="114" cy="155" r="4.2" fill="#cced99"/>
+  <circle cx="170" cy="155" r="4.2" fill="#cced99"/>
+  <g stroke="#cced99" stroke-width="2" fill="none">
+    <line x1="114" y1="155" x2="114" y2="196"/>
+    <polyline points="114,196 108,200 120,206 108,212 120,218 114,222"/>
+    <line x1="114" y1="222" x2="114" y2="246"/>
+
+    <line x1="170" y1="155" x2="170" y2="196"/>
+    <polyline points="170,196 164,200 176,206 164,212 176,218 170,222"/>
+    <line x1="170" y1="222" x2="170" y2="246"/>
+  </g>
+  <text x="114" y="264" fill="#cced99" font-size="13.5" font-weight="700" text-anchor="middle">P₁</text>
+  <text x="170" y="264" fill="#cced99" font-size="13.5" font-weight="700" text-anchor="middle">P₂</text>
+  <text x="96" y="214" fill="#ff9e80" font-size="12" text-anchor="end">r₁'</text>
+  <text x="188" y="214" fill="#ff9e80" font-size="12">r₂'</text>
+
+  <g fill="#cfe3d9" font-size="12" font-family="system-ui,'Microsoft YaHei',sans-serif">
+    <text x="34" y="294">• 外侧 C₁、C₂ 接电流回路：</text>
+    <text x="42" y="312" fill="#9bc2b5">r₁、r₂ 被转移出被测段 Rₓ</text>
+    <text x="34" y="336">• 内侧 P₁、P₂ 接高阻比率臂：</text>
+    <text x="42" y="354" fill="#9bc2b5">r₁'、r₂' 串联大电阻可忽略</text>
+  </g>
+
+  <!-- Right panel: Actual Kelvin Double Bridge -->
+  <rect x="276" y="48" width="382" height="330" rx="12" fill="#132e34" stroke="#3f6661" stroke-width="1.5"/>
+  <text x="467" y="74" fill="#cced99" font-size="14.5" font-weight="700" text-anchor="middle" font-family="system-ui,'Microsoft YaHei',sans-serif">② 实际双臂电桥电路（R₁/R₂ = R₃/R₄）</text>
+
+  <g fill="none" stroke="#9fc8bc" stroke-width="2.1">
+    <polyline points="328,242 328,108 378,108"/>
+    <line x1="434" y1="108" x2="500" y2="108"/>
+    <polyline points="556,108 606,108 606,242"/>
+
+    <polyline points="376,242 376,184 398,184"/>
+    <line x1="444" y1="184" x2="490" y2="184"/>
+    <polyline points="536,184 558,184 558,242"/>
+
+    <line x1="467" y1="108" x2="467" y2="128"/>
+    <line x1="467" y1="164" x2="467" y2="184"/>
+
+    <polyline points="300,242 300,298 446,298"/>
+    <polyline points="462,298 634,298 634,242 614,242"/>
+    <line x1="300" y1="242" x2="320" y2="242"/>
+    <line x1="386" y1="242" x2="440" y2="242"/>
+    <line x1="494" y1="242" x2="548" y2="242"/>
+  </g>
+
+  <rect x="378" y="98" width="56" height="20" rx="3" fill="#1b3f44" stroke="#8ad8e8" stroke-width="2"/>
+  <rect x="500" y="98" width="56" height="20" rx="3" fill="#1b3f44" stroke="#8ad8e8" stroke-width="2"/>
+  <rect x="398" y="174" width="46" height="20" rx="3" fill="#1b3f44" stroke="#9be6c0" stroke-width="2"/>
+  <rect x="490" y="174" width="46" height="20" rx="3" fill="#1b3f44" stroke="#9be6c0" stroke-width="2"/>
+  <rect x="320" y="232" width="66" height="20" rx="3" fill="#2c4b41" stroke="#ffcf75" stroke-width="2.2"/>
+  <rect x="440" y="233" width="54" height="18" rx="3" fill="#3a3330" stroke="#ff9e80" stroke-width="1.8"/>
+  <rect x="548" y="232" width="66" height="20" rx="3" fill="#1f453a" stroke="#a6f0b0" stroke-width="2.2"/>
+
+  <circle cx="467" cy="146" r="18" fill="#143238" stroke="#9be6c0" stroke-width="2.2"/>
+  <text x="467" y="152" fill="#e8f7ee" font-size="15" font-weight="700" text-anchor="middle" font-family="Georgia,serif">G</text>
+
+  <line x1="446" y1="284" x2="446" y2="312" stroke="#ffdf8e" stroke-width="2.2"/>
+  <line x1="462" y1="290" x2="462" y2="306" stroke="#ffdf8e" stroke-width="4.2"/>
+
+  <g fill="#dff0e6">
+    <circle cx="467" cy="108" r="3.5"/>
+    <circle cx="467" cy="184" r="3.5"/>
+    <circle cx="328" cy="242" r="3.2" fill="#cced99"/>
+    <circle cx="376" cy="242" r="3.2" fill="#cced99"/>
+    <circle cx="558" cy="242" r="3.2" fill="#cced99"/>
+    <circle cx="606" cy="242" r="3.2" fill="#cced99"/>
+  </g>
+
+  <g fill="#eef7f1" font-size="13.5" font-weight="700" font-family="system-ui,'Microsoft YaHei',sans-serif" text-anchor="middle">
+    <text x="406" y="92" fill="#9de3f2">R₁</text>
+    <text x="528" y="92" fill="#9de3f2">R₂</text>
+    <text x="467" y="100">D</text>
+    <text x="421" y="168" fill="#9be6c0">R₃</text>
+    <text x="513" y="168" fill="#9be6c0">R₄</text>
+    <text x="467" y="202">B</text>
+    <text x="353" y="269" fill="#ffdf8e">Rₓ</text>
+    <text x="467" y="269" fill="#ff9e80">r (跨线)</text>
+    <text x="581" y="269" fill="#b4f4be">R₀</text>
+    <text x="434" y="316" fill="#ffdf8e">E</text>
+  </g>
+
+  <rect x="294" y="324" width="346" height="42" rx="8" fill="#183a40" stroke="#4f7c73"/>
+  <text x="467" y="342" fill="#ffdf8e" font-size="13" font-weight="700" text-anchor="middle" font-family="system-ui,'Microsoft YaHei',sans-serif">同步满足 R₁/R₂ = R₃/R₄ ⇒ Rₓ = (R₁/R₂)·R₀</text>
+  <text x="467" y="359" fill="#a8d1c2" font-size="11.5" text-anchor="middle" font-family="system-ui,'Microsoft YaHei',sans-serif">金属棒电阻率：ρ = R̄ₓ · πd² / (4l)　|　ΔRₓ = a% × R_max</text>
+</svg>

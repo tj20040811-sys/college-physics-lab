@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23194d40'/%3E%3Cpolygon points='16,5 27,16 16,27 5,16' stroke='%23c6f894' fill='none' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23ffcf75'/%3E%3C/svg%3E">
+<title>惠斯通电桥测中值电阻和开尔文电桥测低值电阻 · 大学物理实验四</title>
+<meta name="description" content="大学物理实验四：掌握惠斯通单臂电桥测中值电阻与灵敏度计算、开尔文双臂电桥四端钮测低值电阻及金属棒电阻率，完成表 4-1 至表 4-3 实测记录、报告导出与教师批改。">
+<link rel="stylesheet" href="classroom.css?v=20261217-lab8">
+<link rel="stylesheet" href="workbook.css?v=20261231-catalog">
+<link rel="stylesheet" href="lab4.css?v=20270101-lab4">
+</head>
+<body>
+<header>
+  <a class="brand" href="lab4.html#step-1"><b>◎</b> 大学物理实验 · 实验四</a>
+  <nav>
+    <a href="index.html#shelf">实验书架</a>
+    <a href="#teacher">教师批改</a>
+    <button id="logout" hidden>退出课堂</button>
+  </nav>
+</header>
+<nav id="journey" aria-label="实验环节" hidden></nav>
+<main>
+  <div class="mast">
+    <div>
+      <small>大学物理实验　/　实验四</small>
+      <h1>惠斯通电桥测中值电阻和开尔文电桥测低值电阻</h1>
+    </div>
+    <div>
+      <span id="who"></span>
+      <p id="saveStatus" role="status" aria-live="polite">学习内容自动保存在本浏览器，同一学号登录可继续。</p>
+      <div id="draftTools">
+        <button type="button" id="backupDraft">备份草稿</button>
+        <button type="button" id="restoreDraft">恢复草稿</button>
+        <input type="file" id="draftFile" accept=".json,application/json" hidden>
+        <div id="draftStatus" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="learn">
+    <div id="entryForm"></div>
+
+    <div class="prep-unit" data-panel="0">
+      <div class="goal-sheet">
+        <div>
+          <small>大学物理实验报告 · 预习</small>
+          <h2>实验目的</h2>
+          <ol>
+            <li><b>了解惠斯通电桥和开尔文电桥的电路特点和基本原理。</b>理解单臂平衡条件与双臂四端钮消除附加电阻的机理。</li>
+            <li><b>了解电桥灵敏度。</b>掌握电桥灵敏度 <i>s</i> = Δ<i>n</i> / (Δ<i>R</i><sub>0</sub> / <i>R</i><sub>0</sub>) 的测量方法及其对不确定度的影响。</li>
+            <li><b>学会用惠斯通电桥测中值电阻，用开尔文电桥测低值电阻。</b>熟练操作 QJ23 型与 QJ44 型箱式电桥，并结合螺旋测微器测定金属棒电阻率 <i>ρ</i>。</li>
+          </ol>
+        </div>
+        <figure class="spectrum">
+          <figcaption>直流电桥调平衡示意 · 单臂与双臂测量范围</figcaption>
+          <div class="bridge-hero-demo" aria-label="检流计指针在反向区间逼近下逐渐归零的动画示意">
+            <div class="bridge-meter">
+              <div class="bridge-scale-arc"></div>
+              <span class="bridge-zero-mark">0 · 平衡 U_C = U_D</span>
+              <div class="bridge-needle"></div>
+              <div class="bridge-pivot"></div>
+            </div>
+            <div class="bridge-ranges">
+              <div class="bridge-range-pill"><strong>QJ23 单臂（惠斯通）</strong>1 ~ 10⁶ Ω 中值电阻</div>
+              <div class="bridge-range-pill"><strong>QJ44 双臂（开尔文）</strong>&lt; 1 Ω 低值电阻</div>
+            </div>
+            <div class="bridge-formula">Rₓ = (R₁ / R₂)·R₀　|　s = Δn / (ΔR₀ / R₀)</div>
+          </div>
+          <p>直流电桥通过检流计“指零”实现比较法精密测量，消除电源内阻波动对读数的直接影响。</p>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="1" hidden>
+      <small>实验准备</small>
+      <h2>实验仪器</h2>
+      <dl class="instruments">
+        <dt>QJ23a 型箱式直流单臂电桥（惠斯通电桥）</dt>
+        <dd>包含内置检流计（选“内接”）、比例臂倍率盘（×10⁻³–×10³）、四位十进比较臂 R₀（×1000、×100、×10、×1）、电源选择开关、调零与灵敏度旋钮及 B、G 按钮。内置检流计准确度等级在仪器背面表 2 中查读。</dd>
+        <dt>QJ44 型箱式直流双臂电桥（开尔文电桥）</dt>
+        <dd>设有四个接线端钮（外侧电流端 C₁、C₂，内侧电位端 P₁、P₂）、倍率盘（×100、×10、×1、×0.1、×0.01）、步进粗调盘（0–0.1 Ω）、滑线细调盘（0–0.01 Ω）以及 B、G 跃按开关，专测 1 Ω 以下低值电阻。</dd>
+        <dt>待测中值电阻（3 个）与万用表</dt>
+        <dd>待测中值电阻标称约 240 Ω、2.40 kΩ、24.0 kΩ；先用万用表欧姆档粗测阻值，以便选取单臂电桥倍率 C 使 R₀ 读满 4 位有效数字。</dd>
+        <dt>待测金属棒、导线与螺旋测微器（千分尺）</dt>
+        <dd>低值待测铜/金属棒（约 0.0025–0.003 Ω）、连接导线以及螺旋测微器（测量金属棒直径 6 次并记录零点值 d₀，用于计算金属棒电阻率 ρ）。</dd>
+      </dl>
+      <div class="apparatus-gallery" aria-label="电桥实验仪器实物照片与电路原理图">
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab4/qj23a-bridge.jpg" target="_blank" rel="noopener" title="查看 QJ23a 单臂电桥原图">
+            <img src="instruments/lab4/qj23a-bridge.jpg" loading="lazy" alt="QJ23a 型箱式直流单臂电桥面板实物图，标注内接选择、倍率选择、四位 R0 旋钮、灵敏度调零、B/G 按钮与待测 Rx 端钮。">
+          </a>
+          <figcaption><strong>QJ23a 型直流单臂电桥</strong><p>拨至“内接”，初调灵敏度置最小；根据粗测值选倍率，让 R₀ 的 ×1000 位不为零以读满 4 位有效数字。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab4/qj44-bridge.jpg" target="_blank" rel="noopener" title="查看 QJ44 双臂电桥原图">
+            <img src="instruments/lab4/qj44-bridge.jpg" loading="lazy" alt="QJ44 型直流双臂电桥面板实物图，包含 C1/C2 与 P1/P2 接线柱、倍率盘、粗调盘、细调大转盘及 B/G 开关。">
+          </a>
+          <figcaption><strong>QJ44 型直流双臂电桥</strong><p>B 和 G 必须“点按”，严禁按下锁住！测量完毕确认按钮已回弹解锁（可逆时针微转抬起）。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab4/wheatstone-circuit.svg" target="_blank" rel="noopener" title="查看惠斯通电桥电路图">
+            <img src="instruments/lab4/wheatstone-circuit.svg" loading="lazy" alt="惠斯通单臂电桥标准菱形电路图，标注 R1、R2、R0、Rx、G、B、E 及平衡条件公式。">
+          </a>
+          <figcaption><strong>惠斯通电桥电路结构</strong><p>通过调节 R₀ 使 C、D 等电位、检流计指零，实现无电流分流的精准比值测量。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/lab4/kelvin-four-terminal.svg" target="_blank" rel="noopener" title="查看开尔文四端钮电路图">
+            <img src="instruments/lab4/kelvin-four-terminal.svg" loading="lazy" alt="四端钮低值电阻及实际开尔文双臂电桥电路图，展示如何将附加电阻转移出 Rx。">
+          </a>
+          <figcaption><strong>四端钮与双臂电桥结构</strong><p>外侧 C₁、C₂ 走大电流，内侧 P₁、P₂ 引出电位至高阻比率臂，彻底消除接触电阻误差。</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="2" hidden>
+      <small>实验原理 · 一</small>
+      <h2>惠斯通单臂电桥与电桥灵敏度</h2>
+      <p>直流单臂电桥（惠斯通电桥）是测量 1 ~ 10⁶ Ω 中值电阻最经典的方法，核心在于利用“指零平衡法”比较待测电阻 <i>R</i><sub>x</sub> 与标准可变电阻 <i>R</i><sub>0</sub>。</p>
+      <div class="figgrid">
+        <figure>
+          <img src="instruments/lab4/wheatstone-circuit.svg" alt="惠斯通单臂电桥电路与平衡公式" style="width:100%;border-radius:10px;border:1px solid #cdd8ce">
+          <figcaption>图 1　惠斯通单臂电桥电路图（A–C–B 与 A–D–B 构成四臂桥路）</figcaption>
+        </figure>
+      </div>
+      <h3>1. 平衡条件、倍率与测量公式</h3>
+      <p>调节比较臂电阻 <i>R</i><sub>0</sub>，当 <i>C</i>、<i>D</i> 两点电位相等（<i>U</i><sub>C</sub> = <i>U</i><sub>D</sub>）时，检流计 <i>G</i> 中无电流通过（指针指零），电桥达到平衡。此时必有 <i>I</i><sub>1</sub><i>R</i><sub>1</sub> = <i>I</i><sub>2</sub><i>R</i><sub>2</sub> 与 <i>I</i><sub>1</sub><i>R</i><sub>x</sub> = <i>I</i><sub>2</sub><i>R</i><sub>0</sub>，两式相除得：</p>
+      <p class="equ">R₁ / R₂ = Rₓ / R₀　⇒　Rₓ = (R₁ / R₂) · R₀ = C · R₀　<span>倍率 C = R₁ / R₂</span></p>
+      <p>比例臂之比 <b><i>C</i> = <i>R</i><sub>1</sub> / <i>R</i><sub>2</sub></b> 称为电桥的<b>倍率</b>。实验中应根据万用表粗测值合理选择倍率，使四位十进比较臂 <i>R</i><sub>0</sub> 的首位（×1000 盘）不为零，以读满 4 位有效数字。</p>
+      <h3>2. 电桥灵敏度与单臂电桥不确定度</h3>
+      <p>电桥平衡后，将比较臂 <i>R</i><sub>0</sub> 微微改变 Δ<i>R</i><sub>0</sub>，若检流计指针稳定偏离零位 Δ<i>n</i> 格（本实验取 <b>Δ<i>n</i> = 5.0 格</b>），定义电桥灵敏度为：</p>
+      <p class="equ">s = Δn / (ΔRₓ / Rₓ) = Δn / (ΔR₀ / R₀)　<span>ΔR₀ 为偏离 Δn 格时的变化量</span></p>
+      <p>计入仪器准确度等级 <i>a</i>（在 QJ23 仪器背面表 2 中查读）与人眼对检流计偏转的最小分辨极限（<b>0.2 小格</b>），待测电阻的不确定度为：</p>
+      <p class="equ">ΔRₓ = Rₓ · a% + Rₓ · 0.2 / s　<span>提高 s 可显著降低第二项读数误差</span></p>
+    </div>
+
+    <div class="card prep-unit" data-panel="3" hidden>
+      <small>实验原理 · 二</small>
+      <h2>开尔文双臂电桥（四端接入法）与金属棒电阻率</h2>
+      <p>当待测电阻小于 <b>1 Ω</b> 时，测量线路中的接线电阻与接触电阻（约为 <b>10⁻⁴ ~ 10⁻² Ω</b>）已不可忽略，必须改用采用四端钮电阻的开尔文双臂电桥。</p>
+      <div class="figgrid">
+        <figure>
+          <img src="instruments/lab4/kelvin-four-terminal.svg" alt="四端钮电阻与实际开尔文双臂电桥原理电路" style="width:100%;border-radius:10px;border:1px solid #cdd8ce">
+          <figcaption>图 2　四端钮电阻消除附加电阻及实际双臂电桥电路</figcaption>
+        </figure>
+      </div>
+      <h3>① 比率臂与平衡公式推导</h3>
+      <ol class="mathsteps">
+        <li><b>四端钮电阻接线：</b>外侧电流端钮 <i>C</i><sub>1</sub>、<i>C</i><sub>2</sub> 接主电流回路，将附加电阻 <i>r</i><sub>1</sub>、<i>r</i><sub>2</sub> 转移出被测段 <i>R</i><sub>x</sub>；内侧电位端钮 <i>P</i><sub>1</sub>、<i>P</i><sub>2</sub> 接高阻比率臂，附加电阻 <i>r</i><sub>1</sub>'、<i>r</i><sub>2</sub>' 相对比率臂电阻可忽略。</li>
+        <li>利用 <i>B</i>、<i>D</i> 两点电位相等条件，可解得实际双臂电桥的平衡方程：</li>
+      </ol>
+      <p class="equ">Rₓ = (R₁ / R₂)·R₀ + [r R₄ / (R₃ + R₄ + r)] · (R₁/R₂ − R₃/R₄)</p>
+      <ol class="mathsteps" start="3">
+        <li>仪器内部通过联动旋钮同步保持两组比率臂相等，即 <b><i>R</i><sub>1</sub> / <i>R</i><sub>2</sub> = <i>R</i><sub>3</sub> / <i>R</i><sub>4</sub></b>，此时含跨线电阻 <i>r</i> 的第二项恒为零，得到凯尔文电桥平衡公式：</li>
+      </ol>
+      <p class="equ">Rₓ = (R₁ / R₂) · R₀ = C × (粗调值 + 细调值)</p>
+
+      <h3>② QJ44 准确度等级指数表与不确定度、电阻率计算</h3>
+      <table class="range-table" aria-label="QJ44 型双臂电桥有效量程与准确度等级指数表">
+        <thead>
+          <tr><th>倍率 C</th><th>有效量程 / Ω</th><th>准确度等级指数 (a)</th><th>最大可测电阻 R<sub>max</sub> / Ω</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>100</td><td>1 – 11</td><td>0.2</td><td>11</td></tr>
+          <tr><td>10</td><td>0.1 – 1.1</td><td>0.2</td><td>1.1</td></tr>
+          <tr><td>1</td><td>0.01 – 0.11</td><td>0.2</td><td>0.11</td></tr>
+          <tr><td>0.1</td><td>0.001 – 0.011</td><td>0.5</td><td>0.011</td></tr>
+          <tr><td>0.01</td><td>0.0001 – 0.0011</td><td>1</td><td>0.0011</td></tr>
+        </tbody>
+      </table>
+      <p class="equ">ΔRₓ = a% × R<sub>max</sub>　　<span>金属棒电阻率：ρ = R̄ₓ · πd² / (4l)</span></p>
+      <details>
+        <summary>对照 PPT 第 20 页示范算例检查数量级与单位换算</summary>
+        <p><strong>开尔文示范算例：</strong>倍率 <i>C</i> = 0.1，粗调 0.02 Ω，细调 0.00292 Ω ⇒ <b><i>R̄</i><sub>x</sub> = 0.1 × (0.02 + 0.00292) = 0.002292 Ω</b>；查表得 <i>a</i> = 0.5，<i>R</i><sub>max</sub> = 0.011 Ω ⇒ Δ<sub><i>R</i><sub>x</sub></sub> = 0.5% × 0.011 = 0.000055 Ω → <b>0.00006 Ω</b>（结果：<i>R</i><sub>x</sub> = (0.00229 ± 0.00006) Ω）。</p>
+        <p><strong>金属棒电阻率：</strong>测量长度 <i>l</i> = 400 mm = 0.400 m，千分尺读数均值 3.942 mm，零点误差 <i>d</i><sub>0</sub> = −0.025 mm ⇒ 修正后直径 <i>d̄</i> = 3.942 − (−0.025) = <b>3.967 mm</b> = 3.967 × 10⁻³ m，代入得 <b><i>ρ</i> ≈ 7.08 × 10⁻⁸ Ω·m</b>（接近黄铜参考值）。</p>
+      </details>
+    </div>
+
+    <div data-panel="4" hidden>
+      <div class="layout">
+        <article>
+          <div class="stage">
+            <div class="scenehead">
+              <small>电桥交互演示台</small>
+              <span id="number"></span>
+            </div>
+            <h2 id="title"></h2>
+            <canvas id="scene" width="880" height="330" aria-label="惠斯通电桥调平衡、电桥灵敏度与开尔文四端钮教学动画"></canvas>
+            <p id="caption"></p>
+            <div class="controls">
+              <button id="play">播放演示</button>
+              <button id="back">上一步</button>
+              <button id="next">下一步</button>
+              <label>进度 <input type="range" id="timeline" min="0" max="100" value="0"></label>
+            </div>
+          </div>
+          <div class="card">
+            <small>动手验证</small>
+            <h3 id="question"></h3>
+            <div id="answers"></div>
+            <p id="feedback" role="status"></p>
+          </div>
+        </article>
+        <aside>
+          <div class="card menu">
+            <small>本次预习</small>
+            <h2>演示目录</h2>
+            <div id="lessons"></div>
+          </div>
+          <div class="card">
+            <small>教材导读</small>
+            <h3 id="pageName"></h3>
+            <p id="guide"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <details class="card" id="materials">
+      <summary>补充教学图</summary>
+      <label>添加补充教学图 <input type="file" id="material" accept="image/jpeg,image/png,image/webp"></label>
+      <img id="materialView" hidden alt="补充教学图">
+      <label>图片导读或观察任务<textarea id="materialText" placeholder="请学生在这张图上找到什么？"></textarea></label>
+      <button id="exportLesson">导出图文教学包</button>
+      <label>打开教师分享的图文教学包<input id="importLesson" type="file" accept=".json"></label>
+      <p id="packStatus" role="status"></p>
+    </details>
+  </section>
+
+  <section id="measure" hidden>
+    <section id="record">
+      <h2>数据记录（表 4-1、表 4-2 与表 4-3）</h2>
+      <label>数据来源 <select id="mode"><option value="real">课堂实测</option><option value="demo">模拟练习（PPT 示范算例）</option></select></label>
+      <label>实验日期 <input id="labDate" type="date"></label>
+      <label>专业 <input id="major"></label>
+      <label>仪器组号 <input id="instrument"></label>
+      <div id="readingHint" role="status"></div>
+
+      <h3>表 4-1　惠斯通电桥测中值电阻</h3>
+      <div class="scroll">
+        <table id="wheatstoneTable" class="lab4-table">
+          <thead>
+            <tr>
+              <th>待测电阻</th>
+              <th>粗测值 / Ω</th>
+              <th>倍率 C=R₁/R₂</th>
+              <th>等级 a (%)</th>
+              <th>R₀ / Ω（不乘倍率）</th>
+              <th>ΔR₀ / Ω</th>
+              <th>Δn / 格</th>
+              <th>s = Δn/(ΔR₀/R₀)</th>
+              <th>Rₓ / Ω</th>
+              <th>ΔRₓ / Ω</th>
+              <th>Rₓ ± ΔRₓ / Ω</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><small>注：内置检流计准确度等级 a 在仪器背面表 2 中读数；选择倍率使 R₀ 读满 4 位有效数字，表格会自动提示是否不足 4 位。</small></p>
+
+      <h3>表 4-2　开尔文电桥测低值电阻</h3>
+      <div class="scroll">
+        <table id="kelvinTable" class="lab4-table">
+          <thead>
+            <tr>
+              <th>倍率 C</th>
+              <th>粗调值 / Ω</th>
+              <th>细调值 / Ω</th>
+              <th>总电阻 R̄ₓ / Ω</th>
+              <th>有效量程</th>
+              <th>等级 a / R<sub>max</sub></th>
+              <th>Rₓ ± ΔRₓ / Ω</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3>表 4-3　测量金属棒的直径</h3>
+      <div class="zero-row">
+        <label>零点值 d₀ = <input id="dZeroMm" type="number" step="0.001" min="-2" max="2" value="0.000"> mm</label>
+        <label>金属棒测量长度 l = <input id="rodLenMm" type="number" step="0.5" min="10" max="2000" placeholder="400"> mm</label>
+        <span>修正公式：dᵢ = d'ᵢ − d₀（注意负零点误差负负得正！）</span>
+      </div>
+      <div class="scroll">
+        <table id="rodTable" class="lab4-table">
+          <thead>
+            <tr>
+              <th>测量次数</th>
+              <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th>
+              <th>平均值</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <details>
+        <summary>数据处理与核对（查看参考答案前完成）</summary>
+        <p>请根据表 4-1 ~ 4-3 数据手工计算以下关键结果（电阻率 <i>ρ</i> 以 10⁻⁸ Ω·m 为单位填入）：</p>
+        <label for="procedurePlan">测量方案与注意事项：简述如何使电桥较快平衡，以及 B、G 按钮的使用规范。</label>
+        <textarea id="procedurePlan"></textarea>
+        <label for="work">写出 R̄ₓ、灵敏度 s、不确定度 ΔRₓ 及金属棒电阻率 ρ 的完整代入计算过程：</label>
+        <textarea id="work"></textarea>
+        <div class="check-grid">
+          <label>电阻 1 的 R̄ₓ₁ / Ω <input id="checkRx1" type="number" step="any" placeholder="240.2"></label>
+          <label>电阻 1 灵敏度 s₁ <input id="checkS1" type="number" step="any" placeholder="1000.8"></label>
+          <label>开尔文电桥总电阻 R̄ₓ / Ω <input id="checkKelvinRx" type="number" step="any" placeholder="0.002292"></label>
+          <label>金属棒电阻率 ρ / (10⁻⁸ Ω·m) <input id="checkRho" type="number" step="any" placeholder="7.08"></label>
+        </div>
+        <button id="check">核对计算结果</button>
+        <output id="mathFeedback" aria-live="polite"></output>
+        <details>
+          <summary>需要计算提示</summary>
+          惠斯通：R̄ₓᵢ = Cᵢ · R₀ᵢ，sᵢ = Δnᵢ / (ΔR₀ᵢ / R₀ᵢ)，ΔRₓᵢ = Rₓᵢ·a% + Rₓᵢ·0.2/sᵢ。<br>
+          开尔文：R̄ₓ = C × (粗调 + 细调)，ΔRₓ = a% × R<sub>max</sub>。<br>
+          电阻率：ρ = R̄ₓ · πd̄² / (4l)，d̄ = 读数均值 − d₀，将 d̄ 与 l 统一换算为 m 后代入。
+        </details>
+      </details>
+    </section>
+
+    <section>
+      <details>
+        <summary>不确定度分解与金属棒电阻率对照图</summary>
+        <div id="plot">填写表 4-1 或表 4-2、表 4-3 测量数据后显示误差分解与电阻率对照图。</div>
+        <h3>计算结果汇总</h3>
+        <div id="stats"></div>
+      </details>
+    </section>
+
+    <section>
+      <h2>实验现象观察与误差分析</h2>
+      <label for="note">记录单臂电桥调平衡体验、不同倍率下灵敏度变化，以及低值电阻测量中热效应或接触电阻对结果的影响。</label>
+      <textarea id="note"></textarea>
+    </section>
+  </section>
+
+  <section id="extension" hidden aria-labelledby="extensionTitle">
+    <div class="card coming-soon">
+      <span class="badge">暂未开放</span>
+      <h2 id="extensionTitle">扩展模块 · 未开放</h2>
+      <p>实验四「惠斯通电桥测中值电阻和开尔文电桥测低值电阻」的扩展演示与拓展讨论内容正在准备中，目前暂未开放。</p>
+      <p>你可以直接点击下方「下一环节 →」前往第 8 环节预览、打印或导出实验报告（不影响报告解锁）。</p>
+    </div>
+  </section>
+
+  <section id="report" hidden>
+    <div class="layout">
+      <article class="card">
+        <h2>导出实验报告</h2>
+        <fieldset id="thinking">
+          <legend>教材思考题</legend>
+        </fieldset>
+        <label>分析与讨论<textarea id="analysis" placeholder="可以从实验结果、实验背景、实验原理、实验仪器、实验方法、实验应用等方面进行分析与拓展讨论。"></textarea></label>
+        <label>上传电桥电路草图或计算推导过程照片<input type="file" id="figure" accept="image/jpeg,image/png,image/webp"></label>
+        <img id="figureView" hidden alt="学生上传的作品">
+        <button id="submit">生成作业文件</button>
+        <p id="submitStatus" role="status"></p>
+      </article>
+      <aside class="card">
+        <small>作业交接</small>
+        <h3>查看批注与订正</h3>
+        <p>草稿保存在当前浏览器。把生成的作业文件交给老师；收到批改文件后在此打开。需要订正时修改报告，再提交新版。</p>
+        <input id="receive" type="file" accept=".json">
+        <p id="returned" role="status"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="teacher" hidden>
+    <div class="card">
+      <small>教师工作台</small>
+      <h2>批改一份实验报告</h2>
+      <p>打开学生交来的电桥实验作业文件，查看预习作答、表 4-1 至表 4-3 原始数据、计算汇总与思考题。批改文件可发回学生。</p>
+      <input id="incoming" type="file" accept=".json">
+      <p id="teacherMessage" role="status"></p>
+      <div id="grading" hidden>
+        <h3 id="studentName"></h3>
+        <div id="evidence"></div>
+        <label>批注位置
+          <select id="target">
+            <option>预习作答</option>
+            <option>表 4-1~4-3 原始数据</option>
+            <option>电桥电路原理图</option>
+            <option>数据处理与不确定度</option>
+            <option>教材思考题</option>
+            <option>分析与讨论</option>
+          </select>
+        </label>
+        <label>给学生的批注<textarea id="comment"></textarea></label>
+        <label>成绩（0–100）<input id="score" type="number" min="0" max="100"></label>
+        <label>处理结果
+          <select id="decision">
+            <option>退回订正</option>
+            <option>通过</option>
+          </select>
+        </label>
+        <button id="grade">导出批改文件</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="card" id="advance" hidden>
+    <button id="continue">下一环节 →</button>
+  </div>
+</main>
+
+<div id="pasteNotice" role="status" hidden></div>
+
+<template id="processingTemplate">
+  <section class="processing-sheet" aria-label="数据处理模板">
+    <p><strong>2. 数据处理（写数据处理过程；注意测量结果及其不确定度的有效位数）</strong></p>
+    <div>
+      <p><strong>（1）惠斯通电桥测中值电阻：</strong></p>
+      <p class="sheet-equation">① 电阻平均值：<math><msub><mover><mi>R</mi><mo>¯</mo></mover><msub><mi>x</mi><mi>i</mi></msub></msub><mo>=</mo><msub><mi>C</mi><mi>i</mi></msub><msub><mi>R</mi><msub><mn>0</mn><mi>i</mi></msub></msub></math>（<i>C</i><sub>i</sub> 为倍率，<i>R</i><sub>0i</sub> 为四位比较臂读数）</p>
+      <p class="sheet-equation">② 灵敏度：<math><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mi>Δ</mi><msub><mi>n</mi><mi>i</mi></msub></mrow><mrow><mi>Δ</mi><msub><mi>R</mi><msub><mn>0</mn><mi>i</mi></msub></msub><mo>/</mo><msub><mi>R</mi><msub><mn>0</mn><mi>i</mi></msub></msub></mrow></mfrac></math>（偏离格数 Δ<i>n</i> 通常取 5.0 格）</p>
+      <p class="sheet-equation">③ 不确定度：<math><msub><mi>Δ</mi><msub><mi>R</mi><msub><mi>x</mi><mi>i</mi></msub></msub></msub><mo>=</mo><msub><mi>R</mi><msub><mi>x</mi><mi>i</mi></msub></msub><mo>·</mo><mi>a</mi><mo>%</mo><mo>+</mo><msub><mi>R</mi><msub><mi>x</mi><mi>i</mi></msub></msub><mo>·</mo><mn>0.2</mn><mo>/</mo><msub><mi>s</mi><mi>i</mi></msub></math></p>
+      <p>④ 最终结果表达式：<i>R</i><sub>x1</sub> = <i>R̄</i><sub>x1</sub> ± Δ<sub><i>R</i><sub>x1</sub></sub>，<i>R</i><sub>x2</sub> = <i>R̄</i><sub>x2</sub> ± Δ<sub><i>R</i><sub>x2</sub></sub>，<i>R</i><sub>x3</sub> = <i>R̄</i><sub>x3</sub> ± Δ<sub><i>R</i><sub>x3</sub></sub></p>
+    </div>
+    <div>
+      <p><strong>（2）开尔文电桥测金属棒电阻及其电阻率：</strong></p>
+      <p class="sheet-equation">① <i>R̄</i><sub>x</sub> = <i>C</i> × (粗调值 + 细调值)　　② <math><msub><mi>Δ</mi><msub><mi>R</mi><mi>x</mi></msub></msub><mo>=</mo><mi>a</mi><mo>%</mo><mo>×</mo><msub><mi>R</mi><mtext>max</mtext></msub></math></p>
+      <p class="sheet-equation">③ <i>R</i><sub>x</sub> = <i>R̄</i><sub>x</sub> ± Δ<sub><i>R</i><sub>x</sub></sub>　　④ <math><mi>ρ</mi><mo>=</mo><msub><mover><mi>R</mi><mo>¯</mo></mover><mi>x</mi></msub><mfrac><mrow><mi>π</mi><msup><mi>d</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>l</mi></mrow></mfrac></math>（<i>d</i>、<i>l</i> 统一换算为 m）</p>
+    </div>
+  </section>
+</template>
+
+<footer>大学物理实验 · 电磁测量与电桥实验室</footer>
+
+<dialog id="login">
+  <form>
+    <h2>进入电桥测电阻实验室</h2>
+    <label>姓名<input name="student" required maxlength="50"></label>
+    <label>学号<input name="number" required maxlength="50"></label>
+    <label>课堂密码<input name="password" type="password" required></label>
+    <p role="status"></p>
+    <button>进入实验</button>
+    <button type="button" id="cancelLogin">返回书架</button>
+  </form>
+</dialog>
+
+<script src="course-config.js?v=20270101-lab4"></script>
+<script src="lab4-data.js?v=20270101-lab4"></script>
+<script src="lab4-validation.js?v=20270101-lab4"></script>
+<script src="lab4-sim.js?v=20270101-lab4"></script>
+<script src="lab4-measurement.js?v=20270101-lab4"></script>
+<script src="lab4-app.js?v=20270101-lab4"></script>
+</body>
+</html>
