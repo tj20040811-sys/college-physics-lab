@@ -1,0 +1,348 @@
+/* 大学物理实验绪论 · P22-23 作业专用补充样式（复用 classroom.css 与 workbook.css） */
+.intro-hero-demo{
+  display:grid;
+  gap:10px;
+  margin:14px 0;
+  padding:14px;
+  border-radius:10px;
+  background:#10272d;
+  border:1px solid #2e5156;
+  color:#e4f3ea;
+}
+.intro-align-box{
+  display:grid;
+  gap:6px;
+  padding:12px 14px;
+  border-radius:8px;
+  background:#0c2025;
+  border:1px solid #355d61;
+  font-family:ui-monospace,Consolas,monospace;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.intro-align-raw{
+  font-size:13px;
+  color:#9dc4b7;
+}
+.intro-align-arrow{
+  font-size:14px;
+  color:#ffcf75;
+  animation:intro-pulse 3.2s ease-in-out infinite;
+}
+.intro-align-final{
+  font-size:17px;
+  font-weight:700;
+  color:#cced99;
+}
+.intro-align-final mark{
+  background:rgba(255,207,117,0.22);
+  color:#ffe39a;
+  padding:0 3px;
+  border-radius:4px;
+}
+.intro-pill-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.intro-pill{
+  padding:8px 10px;
+  border-radius:8px;
+  background:#17373d;
+  border:1px solid #31595d;
+  font-size:12px;
+  color:#d7ebe1;
+  line-height:1.45;
+}
+.intro-pill strong{
+  display:block;
+  color:#ffdc8c;
+  font-size:12.5px;
+  margin-bottom:2px;
+}
+.spectrum.paused .intro-align-arrow{animation-play-state:paused}
+@keyframes intro-pulse{
+  0%,100%{opacity:.65;transform:translateY(0)}
+  50%{opacity:1;transform:translateY(2px)}
+}
+@media(prefers-reduced-motion:reduce){.intro-align-arrow{animation:none}}
+
+.hw-banner{
+  border-left:5px solid #c84b31;
+  background:#fdf6ef;
+  border-radius:10px;
+  padding:14px 18px;
+  margin:14px 0;
+  border-top:1px solid #ebd7c4;
+  border-right:1px solid #ebd7c4;
+  border-bottom:1px solid #ebd7c4;
+}
+.hw-banner-title{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 14px;
+  font-size:16px;
+  font-weight:700;
+  color:#9c2f1a;
+  margin:0 0 6px;
+}
+.hw-banner .badge{
+  display:inline-block;
+  padding:2px 10px;
+  border-radius:999px;
+  background:#c84b31;
+  color:#fff;
+  font-size:12.5px;
+  font-weight:700;
+}
+.hw-banner p{
+  margin:4px 0 0;
+  color:#4a332a;
+  font-size:14px;
+}
+
+.rule-box{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:12px;
+  margin:14px 0;
+}
+.rule-card{
+  background:#f4f7f1;
+  border:1px solid #d4ded3;
+  border-radius:10px;
+  padding:14px 16px;
+}
+.rule-card h4{margin:0 0 6px;color:#1b4d3e;font-size:15px}
+.rule-card p{margin:.35em 0;font-size:14px;line-height:1.55}
+.rule-card code{
+  background:#e6ede2;
+  padding:1px 5px;
+  border-radius:4px;
+  font-size:13px;
+}
+
+.hw-card{
+  background:#fff;
+  border:1px solid #cfd9cf;
+  border-radius:12px;
+  padding:18px 20px;
+  margin:16px 0;
+  box-shadow:0 2px 6px rgba(24,52,43,0.04);
+}
+.hw-card-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:10px;
+  padding-bottom:8px;
+  border-bottom:1px dashed #d6e0d6;
+}
+.hw-card-head h3{
+  margin:0;
+  font-size:17px;
+  color:#173e33;
+}
+.hw-score-tag{
+  display:inline-block;
+  padding:2px 10px;
+  border-radius:999px;
+  background:#e7f1e8;
+  color:#1b5241;
+  font-size:12.5px;
+  font-weight:700;
+  border:1px solid #bdd1c0;
+}
+.hw-stem{
+  font-size:15px;
+  color:#1f332c;
+  margin:0 0 12px;
+  line-height:1.65;
+}
+.hw-stem .math-inline{
+  font-family:"Cambria Math",Georgia,serif;
+  font-size:16px;
+  background:#f4f7f1;
+  padding:2px 7px;
+  border-radius:5px;
+  border:1px solid #dbe4da;
+}
+.hw-given{
+  background:#f6faf4;
+  border:1px solid #d7e2d7;
+  border-radius:8px;
+  padding:10px 14px;
+  margin:8px 0 12px;
+  font-family:"Cambria Math",Georgia,serif;
+  font-size:15.5px;
+  color:#1d3f34;
+}
+
+.sym-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin:6px 0 8px;
+  font-size:12.5px;
+  color:#48635a;
+}
+.sym-bar button{
+  padding:3px 9px;
+  font-size:13px;
+  background:#eef4ec;
+  color:#1b4d3e;
+  border:1px solid #c6d6c8;
+  border-radius:6px;
+  font-family:"Cambria Math",Georgia,system-ui,sans-serif;
+}
+.sym-bar button:hover{
+  background:#dceadf;
+}
+
+.q7-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+  gap:10px 14px;
+  margin:10px 0 12px;
+}
+.q7-grid label{
+  display:block;
+  margin:0;
+  padding:10px 12px;
+  background:#f5f8f2;
+  border:1px solid #d5dfd5;
+  border-radius:8px;
+  font-size:14px;
+  color:#1e3d33;
+}
+.q7-grid input{
+  width:100%;
+  margin-top:6px;
+  font-variant-numeric:tabular-nums;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:15px;
+  text-align:center;
+}
+.q7-status{
+  display:block;
+  font-size:12px;
+  margin-top:4px;
+  min-height:1.2em;
+}
+.q7-status.ok{color:#1c6b43;font-weight:600}
+.q7-status.warn{color:#b54724}
+
+.check-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:10px 18px;
+  margin:12px 0;
+}
+.check-grid label{
+  display:block!important;
+  margin:0!important;
+  font-size:14px;
+}
+.check-grid input{
+  width:100%!important;
+  max-width:260px!important;
+  font-variant-numeric:tabular-nums;
+}
+
+.sim-tool-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 14px;
+  margin:10px 0;
+  padding:10px 12px;
+  border-radius:8px;
+  background:#17363c;
+  border:1px solid #35585e;
+  color:#d8ece2;
+  font-size:13px;
+}
+.sim-tool-row label{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin:0;
+}
+.sim-tool-row select{
+  padding:3px 6px;
+  border-radius:6px;
+  border:1px solid #4e7470;
+  background:#11292e;
+  color:#eaf6ee;
+  font-size:12.5px;
+  margin:0;
+}
+.sim-tool-row input[type=range]{
+  width:130px;
+}
+.sim-tool-row button{
+  padding:4px 10px;
+  font-size:12.5px;
+  background:#22484d;
+  color:#e4f5ea;
+  border:1px solid #4e7470;
+}
+.sim-tool-row button[aria-pressed=true]{
+  background:#ceec9e;
+  color:#19392d;
+  border-color:#ceec9e;
+  font-weight:700;
+}
+
+.score-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:14px 0;
+  font-size:13.5px;
+}
+.score-table th,.score-table td{
+  border:1px solid #96aba0;
+  padding:7px 10px;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.score-table th{
+  background:#eef4ea;
+  color:#1b4639;
+}
+
+.hw-solution{
+  background:#f8faf6;
+  border:1px solid #d5e0d5;
+  border-left:4px solid #2b7b63;
+  border-radius:8px;
+  padding:10px 14px;
+  margin:10px 0;
+  white-space:pre-wrap;
+  line-height:1.6;
+  font-size:14px;
+  color:#1e362e;
+}
+
+.teacher-score-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:8px 14px;
+  margin:10px 0;
+}
+.teacher-score-grid label{
+  margin:0;
+  font-size:13.5px;
+}
+
+@media(max-width:650px){
+  .intro-pill-row{grid-template-columns:1fr}
+}
+@media print{
+  .hw-solution{break-inside:avoid;border-color:#888;background:#fff}
+  .score-table th,.score-table td{padding:5px 8px;font-size:9.5pt}
+}

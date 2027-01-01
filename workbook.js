@@ -4,7 +4,7 @@ const el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text
 const action=(text,fn)=>{const button=el("button",text);button.onclick=fn;return button;};
 
 const catalogItems=[
-  ["绪论","大学物理实验绪论",null,null],
+  ["绪论","大学物理实验绪论",null,"intro.html#learn"],
   ["实验一","长度的测量",1,"lab1.html#learn"],
   ["实验二","金属弹性模量的测量",11,"lab2.html#learn"],
   ["实验三","用扭摆法测定物体的转动惯量",19,"lab3.html#learn"],
@@ -21,7 +21,7 @@ catalogItems.forEach(([num,title,page,href])=>{
   const open=Boolean(href);
   const item=el(open?"a":"span",open?title+" →":title+" · 未开放");
   if(open)item.href=href;
-  item.title=page?"教材第 "+page+" 页":"绪论 · 暂未开放";
+  item.title=page?"教材第 "+page+" 页":"大学物理实验绪论 · P22–23 作业";
   li.append(item);
   by("catalog").append(li);
 });

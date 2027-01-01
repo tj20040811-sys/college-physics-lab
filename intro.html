@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23194d40'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23c6f894' font-size='16' font-weight='700' font-family='serif'%3E%CE%94%3C/text%3E%3C/svg%3E">
+<title>大学物理实验绪论 · 不确定度、有效数字与 P22–23 作业</title>
+<meta name="description" content="大学物理实验绪论：系统复习不确定度传播、数字修约（四舍六入五凑偶）与结果规范表达，在线完成 P22~23 必交作业（3(1)、3(2)、7、8 题，共 8 分），支持核对、打印与教师批改。">
+<link rel="stylesheet" href="classroom.css?v=20261217-lab8">
+<link rel="stylesheet" href="workbook.css?v=20261231-catalog">
+<link rel="stylesheet" href="intro.css?v=20270101-intro">
+</head>
+<body>
+<header>
+  <a class="brand" href="intro.html#step-1"><b>◎</b> 大学物理实验 · 绪论</a>
+  <nav>
+    <a href="index.html#shelf">实验书架</a>
+    <a href="#teacher">教师批改</a>
+    <button id="logout" hidden>退出课堂</button>
+  </nav>
+</header>
+<nav id="journey" aria-label="绪论环节" hidden></nav>
+<main>
+  <div class="mast">
+    <div>
+      <small>大学物理实验　/　绪论</small>
+      <h1>不确定度、有效数字与绪论作业（P22–23）</h1>
+    </div>
+    <div>
+      <span id="who"></span>
+      <p id="saveStatus" role="status" aria-live="polite">学习内容自动保存在本浏览器，同一学号登录可继续。</p>
+      <div id="draftTools">
+        <button type="button" id="backupDraft">备份草稿</button>
+        <button type="button" id="restoreDraft">恢复草稿</button>
+        <input type="file" id="draftFile" accept=".json,application/json" hidden>
+        <div id="draftStatus" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 1: 绪论要点与作业通知 -->
+  <section id="overview">
+    <div class="hw-banner" role="note" aria-label="绪论作业提交要求">
+      <p class="hw-banner-title"><span class="badge">必交作业</span> P22 ~ 23：3 (1)、3 (2)、7、8 题（每题 2 分，共 8 分）</p>
+      <p>绪论作业在<strong>下一次上课时交给实验任课老师</strong>，由各实验班任课老师批改并记录成绩。</p>
+    </div>
+
+    <div class="goal-sheet">
+      <div>
+        <small>大学物理实验 · 绪论核心</small>
+        <h2>测量结果表达、不确定度与有效数字</h2>
+        <ol>
+          <li><b>掌握不确定度传递公式。</b>学会对一般函数 <i>N</i> = <i>f</i>(<i>x</i>, <i>y</i>, <i>z</i>, …) 用偏导数求方差（方和根）合成不确定度，对乘除幂次函数优先取对数再求偏导。</li>
+          <li><b>熟练运用数字修约规则。</b>严格执行“四舍六入五凑偶”（奇进偶舍，五后非零必进）及有效数字末位零的保留规范。</li>
+          <li><b>规范写出测量结果表达式。</b>不确定度首位为 1、2、3 时取 2 位有效数字，首位为 4–9 时取 1 位有效数字（只进不舍），测量值末位必须与不确定度末位严格对齐。</li>
+        </ol>
+      </div>
+      <figure class="spectrum">
+        <figcaption>示例 · P23 第 8 题单摆测量结果对齐规范</figcaption>
+        <div class="intro-hero-demo">
+          <div class="intro-align-box">
+            <div class="intro-align-raw">ḡ = 9.849896 m/s²　|　Δg = 0.019704 m/s²</div>
+            <div class="intro-align-arrow">↓ 首位 1 取 2 位进一 · 对齐至千分位 ↓</div>
+            <div class="intro-align-final">g = (<mark>9.850</mark> ± <mark>0.020</mark>) m/s²</div>
+          </div>
+          <div class="intro-pill-row">
+            <div class="intro-pill"><strong>绝对传递公式</strong>ΔN = √[∑(∂f/∂xᵢ · Δxᵢ)²]</div>
+            <div class="intro-pill"><strong>四舍六入五凑偶</strong>奇进偶舍 · 五后非零必进</div>
+          </div>
+        </div>
+        <p>掌握绪论三大基本功后，后续实验一至实验九的数据处理将统一遵循本规范。</p>
+      </figure>
+    </div>
+
+    <div class="rule-box">
+      <div class="rule-card">
+        <h4>① 绝对不确定度传递（加减型）</h4>
+        <p>适用于和差函数 <code>N = x ± y ± kz</code>：</p>
+        <p><code>ΔN = √[ (∂N/∂x·Δx)² + (∂N/∂y·Δy)² + … ]</code></p>
+        <p>常数系数 <i>k</i> 在平方项中变为 <b><i>k</i>²</b>（如 2<i>z</i> → 4Δ<sub>z</sub>²）。</p>
+      </div>
+      <div class="rule-card">
+        <h4>② 相对不确定度传递（乘除幂次型）</h4>
+        <p>先取自然对数 <code>ln f</code> 再求偏导数，运算最简洁：</p>
+        <p>例：<code>g = 4π² l / T²</code> ⇒ <code>Δg/g = √[ (Δl/l)² + (2ΔT/T)² ]</code></p>
+        <p>幂次 <i>p</i> 在相对误差中化为权重因子 <b><i>p</i>²</b>。</p>
+      </div>
+      <div class="rule-card">
+        <h4>③ 有效数字判定要点</h4>
+        <p>非零数字左边的 0 <b>不是</b>有效数字（定位用）；数字中间与末尾的 0 <b>是</b>有效数字。</p>
+        <p>例：<code>0.000 1 cm</code> 是 1 位；<code>1.000 kg</code> 是 4 位；<code>2.40×10⁴ Ω</code> 是 3 位。</p>
+      </div>
+      <div class="rule-card">
+        <h4>④ 修约规则速记</h4>
+        <p><b>测量值</b>：四舍六入五凑偶（五后有非零必进一；五后全零看前位，奇进偶舍）。</p>
+        <p><b>不确定度</b>：首位 1、2、3 取 2 位，4–9 取 1 位；尾数只进不舍（隔零不进）。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <small>教材 P22–23 精选参考（供预习对照，不计入本次 8 分）</small>
+      <h3>常见题型速览</h3>
+      <p><strong>第 2 题思路：</strong>比较测量准确度高低不能只看绝对不确定度，要比较<b>相对不确定度 Δ<i>l</i> / <i>l</i></b>：
+      (a) 0.020/54.980 ≈ 0.036%（最高）；(b) 0.0020/0.4980 ≈ 0.40%；(c) 0.00020/0.00980 ≈ 2.0%。</p>
+      <p><strong>第 4 题有效位数参考：</strong>(1) 1 位；(2) 5 位；(3) 4 位；(4) 4 位；(5) 位数不明确（宜用科学计数法表示）；(6) 3 位。</p>
+    </div>
+  </section>
+
+  <!-- Step 2: 互动演示与自测 -->
+  <section id="practice" hidden>
+    <div class="layout">
+      <article>
+        <div class="stage">
+          <div class="scenehead">
+            <small>绪论互动演示台</small>
+            <span id="number"></span>
+          </div>
+          <h2 id="title"></h2>
+          <canvas id="scene" width="880" height="330" aria-label="有效数字修约器与方差传递模拟器"></canvas>
+        </div>
+        <div class="card">
+          <small>动手验证</small>
+          <h3 id="question"></h3>
+          <div id="answers"></div>
+          <p id="feedback" role="status"></p>
+        </div>
+      </article>
+      <aside>
+        <div class="card menu">
+          <small>演示目录</small>
+          <h2>核心互动工具</h2>
+          <div id="lessons"></div>
+        </div>
+        <div class="card">
+          <small>学习提示</small>
+          <h3 id="pageName"></h3>
+          <p>拖动模拟器中的参数或切换第 7 题示例，直观观察有效数字截断位、奇进偶舍判定以及幂次项对不确定度的放大作用。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Step 3: 绪论作业（P22~23：3(1)、3(2)、7、8） -->
+  <section id="homework" hidden>
+    <div class="hw-banner">
+      <p class="hw-banner-title"><span class="badge">满分 8 分</span> P22 ~ 23：3 (1)、3 (2)、7、8 题（每题 2 分）</p>
+      <p>请逐题手动完成以下 4 道作业题。正确率超过 50%（至少完成并符合 3 题）后可解锁参考答案与 A4 打印功能。</p>
+    </div>
+
+    <div class="zero-row" style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:10px 14px;background:#f4f7f1;border:1px solid #d4ded3;border-radius:10px;margin:12px 0;">
+      <label style="margin:0;display:inline-flex;align-items:center;gap:6px;">专业 <input id="hwMajor" placeholder="例如 光电信息科学与工程" style="width:14rem;margin:0;"></label>
+      <label style="margin:0;display:inline-flex;align-items:center;gap:6px;">完成日期 <input id="hwDate" type="date" style="width:10.5rem;margin:0;"></label>
+    </div>
+
+    <!-- 3(1) -->
+    <article class="hw-card">
+      <div class="hw-card-head">
+        <h3>一、P22 第 3 (1) 题</h3>
+        <span class="hw-score-tag">2 分</span>
+      </div>
+      <p class="hw-stem">写出下列函数的不确定度的传递公式：<span class="math-inline"><i>N</i> = <i>x</i> + <i>y</i> + 2<i>z</i></span>（请分别写出绝对不确定度 Δ<sub><i>N</i></sub> 及相对不确定度 Δ<sub><i>N</i></sub>/<i>N</i>）</p>
+      <label for="ansQ3_1">作答区（可点击下方常用符号快捷插入）：</label>
+      <textarea id="ansQ3_1" rows="3" placeholder="例如：ΔN = √(Δx² + Δy² + ...)；ΔN/N = ..."></textarea>
+    </article>
+
+    <!-- 3(2) -->
+    <article class="hw-card">
+      <div class="hw-card-head">
+        <h3>二、P22 第 3 (2) 题</h3>
+        <span class="hw-score-tag">2 分</span>
+      </div>
+      <p class="hw-stem">写出下列函数的不确定度的传递公式：<span class="math-inline"><i>f</i> = <i>ab</i> / (<i>a</i> − <i>b</i>)　(<i>a</i> ≠ <i>b</i>)</span>（建议先分别求偏导 ∂<i>f</i>/∂<i>a</i>、∂<i>f</i>/∂<i>b</i>，再写 Δ<sub><i>f</i></sub> 与 Δ<sub><i>f</i></sub>/<i>f</i>）</p>
+      <label for="ansQ3_2">作答区：</label>
+      <textarea id="ansQ3_2" rows="4" placeholder="例如：∂f/∂a = ...；∂f/∂b = ...；Δf = √(...) = ..."></textarea>
+    </article>
+
+    <!-- 7 -->
+    <article class="hw-card">
+      <div class="hw-card-head">
+        <h3>三、P23 第 7 题</h3>
+        <span class="hw-score-tag">2 分</span>
+      </div>
+      <p class="hw-stem">把下列各数按数字修约规则取为 <strong>4 位有效数字</strong>（特别注意末尾的 <code>0</code> 是否需要保留）：</p>
+      <div id="q7Grid" class="q7-grid"></div>
+      <button type="button" id="checkQ7Btn">核对第 7 题修约结果</button>
+      <output id="q7Feedback" aria-live="polite" style="margin-left:10px;font-weight:600;color:#1b4d3e;"></output>
+    </article>
+
+    <!-- 8 -->
+    <article class="hw-card">
+      <div class="hw-card-head">
+        <h3>四、P23 第 8 题</h3>
+        <span class="hw-score-tag">2 分</span>
+      </div>
+      <p class="hw-stem">在单摆测重力加速度实验中，用 <span class="math-inline"><i>g</i> = 4π² · <i>l</i> / <i>T</i>²</span> 计算重力加速度。已获得摆长 <i>l</i> 与周期 <i>T</i> 的测量结果为：</p>
+      <div class="hw-given">
+        <i>l</i> = (100.010 ± 0.010) cm<br>
+        <i>T</i> = (2.002 1 ± 0.002 0) s
+      </div>
+      <p class="hw-stem">写出表示重力加速度 <i>g</i> 的测量结果，要求推导出不确定度的方差传递公式 Δ<sub><i>g</i></sub>/<i>g</i>，计算出不确定度 Δ<sub><i>g</i></sub>，最后写出测量结果 <i>g</i> = <i>ḡ</i> ± Δ<sub><i>g</i></sub>。</p>
+      <label for="ansQ8Deriv">① 写出相对不确定度（方差传递）公式 Δ<sub><i>g</i></sub> / <i>g</i>：</label>
+      <textarea id="ansQ8Deriv" rows="2" placeholder="例如：Δg/g = √((Δl/l)² + ...)"></textarea>
+      <div class="check-grid">
+        <label>② 相对不确定度 Δ<sub><i>g</i></sub> / <i>g</i>（%）<input id="ansQ8RelPct" type="number" step="any" placeholder="0.20"></label>
+        <label>③ 重力加速度平均值 <i>ḡ</i>（m/s²）<input id="ansQ8G" type="number" step="any" placeholder="9.850"></label>
+        <label>④ 修约后不确定度 Δ<sub><i>g</i></sub>（m/s²）<input id="ansQ8Dg" type="number" step="any" placeholder="0.020"></label>
+      </div>
+      <label for="ansQ8Work">⑤ 完整代入计算过程与最终表达（选填，将完整显示在打印作业纸上）：</label>
+      <textarea id="ansQ8Work" rows="4" placeholder="代入 l = 1.00010 m、T = 2.0021 s 计算 ḡ、Δg 并按有效数字修约写出最终结果……"></textarea>
+      <button type="button" id="checkQ8Btn">核对第 8 题计算结果</button>
+      <output id="q8Feedback" aria-live="polite" style="margin-left:10px;font-weight:600;color:#1b4d3e;"></output>
+    </article>
+
+    <div class="card">
+      <label>选填 · 上传手写推导过程照片（将附在作业纸末尾）<input type="file" id="figure" accept="image/jpeg,image/png,image/webp"></label>
+      <img id="figureView" hidden alt="手写推导照片" style="max-width:100%;margin-top:8px;border-radius:8px;border:1px solid #cdd8ce;">
+    </div>
+
+    <section id="references" class="card">
+      <button type="button" id="showReferences" disabled aria-controls="referenceContent" aria-expanded="false" aria-describedby="referenceScore">查看参考答案</button>
+      <p id="referenceScore" role="status"></p>
+      <div id="referenceContent" hidden></div>
+    </section>
+  </section>
+
+  <!-- Step 4: 导出与打印作业 -->
+  <section id="report" hidden>
+    <div class="layout">
+      <article class="card">
+        <h2>导出与打印绪论作业</h2>
+        <div class="hw-banner">
+          <p class="hw-banner-title"><span class="badge">提交提醒</span> 下一次上课时交给实验任课老师</p>
+          <p>请打印以下 A4 作业纸（或导出 PDF / 电子 JSON），由各实验班任课老师按每题 2 分、满分 8 分批改并记录成绩。</p>
+        </div>
+        <div id="reportActions">
+          <button type="button" id="previewHomework">刷新预览</button>
+          <button type="button" id="printHomework" disabled>打印 / 导出 PDF</button>
+          <button type="button" id="submit">生成作业 JSON 文件</button>
+        </div>
+        <p id="printProgress" role="status"></p>
+        <p id="submitStatus" role="status"></p>
+      </article>
+      <aside class="card">
+        <small>作业交接</small>
+        <h3>查看教师批注与得分</h3>
+        <p>如果老师通过电子渠道收发作业，可在此打开老师发回的批改 JSON 文件查看每题得分与总分。</p>
+        <input id="receive" type="file" accept=".json">
+        <p id="returned" role="status"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 教师批改工作台 -->
+  <section id="teacher" hidden>
+    <div class="card">
+      <small>教师工作台 · 满分 8 分</small>
+      <h2>批改一份绪论作业</h2>
+      <p>打开学生交来的绪论作业 JSON 文件（<code>intro-homework-1</code>），按每题 2 分逐题打分并导出批改文件。</p>
+      <input id="incoming" type="file" accept=".json">
+      <p id="teacherMessage" role="status"></p>
+      <div id="grading" hidden>
+        <h3 id="studentName"></h3>
+        <div id="evidence"></div>
+        <div class="teacher-score-grid">
+          <label>3(1) 得分 (0–2)<input id="s_q31" type="number" min="0" max="2" step="0.5"></label>
+          <label>3(2) 得分 (0–2)<input id="s_q32" type="number" min="0" max="2" step="0.5"></label>
+          <label>第 7 题得分 (0–2)<input id="s_q7" type="number" min="0" max="2" step="0.5"></label>
+          <label>第 8 题得分 (0–2)<input id="s_q8" type="number" min="0" max="2" step="0.5"></label>
+        </div>
+        <label>给学生的批注<textarea id="comment"></textarea></label>
+        <label>处理结果
+          <select id="decision">
+            <option>通过</option>
+            <option>退回订正</option>
+          </select>
+        </label>
+        <button type="button" id="grade">导出批改文件</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="card" id="advance" hidden>
+    <button id="continue">下一环节 →</button>
+  </div>
+</main>
+
+<div id="pasteNotice" role="status" hidden></div>
+
+<footer>大学物理实验 · 绪论与误差分析教学模块</footer>
+
+<dialog id="login">
+  <form>
+    <h2>进入大学物理实验绪论</h2>
+    <label>姓名<input name="student" required maxlength="50"></label>
+    <label>学号<input name="number" required maxlength="50"></label>
+    <label>课堂密码<input name="password" type="password" required></label>
+    <p role="status"></p>
+    <button>进入绪论</button>
+    <button type="button" id="cancelLogin">返回书架</button>
+  </form>
+</dialog>
+
+<script src="course-config.js?v=20270101-intro"></script>
+<script src="intro-data.js?v=20270101-intro"></script>
+<script src="intro-app.js?v=20270101-intro"></script>
+</body>
+</html>
